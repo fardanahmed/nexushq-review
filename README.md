@@ -6,6 +6,8 @@ Your AI reads the document. A person checks only what it wasn't sure about.
 
 A page that opens the answer of a document reader (Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain JSON) beside the page it came from. It asks a person only for the fields that need one, keeps a record of every answer, and gives the result back as JSON or CSV. It runs in the browser: no server, no account, nothing is uploaded.
 
+Try it: https://nexushq-review.vercel.app
+
 ## Who is asked for what
 
 A field goes to a person when
