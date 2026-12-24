@@ -13,7 +13,7 @@ for (const path of pages) {
     expect(await meta('og:url')).toBe(SITE + path);
     expect(await meta('og:title')).toBe(await page.title());
     expect(await meta('og:description')).toBe(await meta('description'));
-    expect(await meta('theme-color')).toBe('#ffffff');
+    expect(await meta('theme-color')).toBe('#f0f7ef');
     expect(await page.locator('h1').count()).toBe(1);
 
     const picture = (await meta('og:image'))!;

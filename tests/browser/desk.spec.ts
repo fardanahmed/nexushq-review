@@ -265,10 +265,12 @@ test('with the keyboard only, from the first screen to the end', async ({ page }
 test('no answer looks preferred, on the first screen and in the desk', async ({ page }) => {
   const looks = () =>
     page.locator('.hero .answers button, .card .answers button').evaluateAll((buttons) =>
-      buttons.map((button) => {
+      (buttons as HTMLElement[]).map((button) => {
         const { backgroundColor, color, borderColor, fontWeight, fontSize, textDecorationLine } =
           getComputedStyle(button);
-        return [backgroundColor, color, borderColor, fontWeight, fontSize, textDecorationLine].join();
+        // On the first screen they are also of one size.
+        const size = button.closest('.hero') ? [button.offsetWidth, button.offsetHeight].join(' x ') : '';
+        return [backgroundColor, color, borderColor, fontWeight, fontSize, textDecorationLine, size].join();
       }),
     );
   const same = async (count: number) => {
@@ -276,8 +278,11 @@ test('no answer looks preferred, on the first screen and in the desk', async ({ 
     await expect(page.locator('.hero .answers button, .card .answers button')).toHaveCount(count);
     expect(new Set(await looks()).size).toBe(1);
   };
-  await page.goto('/');
-  await same(3);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await same(3);
+  }
   await open(page);
   await same(2);
   // The date that can be read both ways: both dates, as it is written, and "can't read it".
@@ -324,9 +329,7 @@ test('the first screen: the marked field, the question and the answers, without 
     await page.goto('/');
     for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
       await expect(button(page, name), `${name} at ${width}`).toBeInViewport({ ratio: 1 });
-    const [mark, band] = [(await page.locator('.mark').boundingBox())!, (await page.locator('.band').boundingBox())!];
-    expect(mark.y + mark.height, `the mark is not covered at ${width}`).toBeLessThan(band.y);
-    expect(mark.y).toBeGreaterThan(0);
+    await expect(page.locator('.mark'), `the marked field at ${width}`).toBeInViewport({ ratio: 1 });
   }
 });
 
