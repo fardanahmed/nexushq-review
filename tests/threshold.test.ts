@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { caution, parsePairs, table, unsure, type Pair } from '../src/lib/threshold.ts';
+import { byKind, caution, parsePairs, table, unsure, type Pair } from '../src/lib/threshold.ts';
 
 // Ten fields, three of them wrong: at 0.40, 0.70 and 0.95.
 const ten: Pair[] = [
@@ -86,4 +86,20 @@ test('pairs as people paste them', () => {
   });
   assert.deepEqual(pairs('0.9 %, wrong'), [[0.9 / 100, false]]);
   assert.deepEqual(parsePairs(''), { pairs: [], skipped: [] });
+});
+
+test('the kind may stand at the end of a line, and each kind is counted for itself', () => {
+  const { pairs: all, skipped } = parsePairs(
+    '0.9, right, code\n0.8; wrong; Code\n"0.97","right","date"\n0.5, right\n0.4 wrong,\n0.3, wrong, a, b',
+  );
+  assert.deepEqual(skipped, [6]);
+  assert.deepEqual(
+    byKind(all).map(([kind, own]) => [kind, own.length]),
+    [
+      ['code', 2],
+      ['date', 1],
+    ],
+  );
+  assert.deepEqual(all[3], { confidence: 0.5, right: true });
+  assert.deepEqual(byKind(parsePairs('0.5, right').pairs), []);
 });

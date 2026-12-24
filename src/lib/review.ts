@@ -18,14 +18,20 @@ export function bothDates(value: string): [string, string] | null {
 /** Cut and not rounded: 89.9 % must not look like 90 % beside a limit of 90 %. */
 export const percent = (share: number) => `${Math.floor(Number((share * 100).toFixed(6)))} %`;
 
-export const KINDS = ['date', 'time', 'number', 'email'] as const;
+export const KINDS = ['date', 'time', 'amount', 'number', 'code', 'email'] as const;
 export type Kind = (typeof KINDS)[number];
 
-/** False when the value cannot be what the field is for: 09:90 is no time. An empty value is not judged here. */
+/**
+ * False when the value cannot be what the field is for: 09:90 is no time. An empty value is not judged here.
+ * An amount has two decimals, 1,791.93. A code has capitals and digits, CZ-97993, and at least one digit.
+ */
 export function possible(kind: Kind, value: string): boolean {
   const text = value.trim();
   if (!text) return true;
   if (kind === 'time') return /^([01]?\d|2[0-3])[:.][0-5]\d(\s?[ap]\.?m\.?)?$/i.test(text);
+  if (kind === 'amount')
+    return /^\D{0,4}[+-]?(\d+|\d{1,3}(?:([ .,'\u00a0])\d{3})(?:\2\d{3})*(?!\2))[.,]\d\d(\s?[^\d\s]{1,3})?$/.test(text);
+  if (kind === 'code') return /^(?=.*\d)[A-Z\d]+([-/. ][A-Z\d]+)*$/.test(text);
   if (kind === 'number') return /^[+-]?\d+([ .,'\u00a0]\d+)*$/.test(text);
   if (kind === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
   const day = (y: number, m: number, d: number) =>
@@ -43,10 +49,12 @@ export function possible(kind: Kind, value: string): boolean {
 
 /** Why a person has to look at this field. Empty: nobody has to. `kind` comes from whoever set up the form, never from a guess. */
 export function doubts(field: Field, limit: number, kind?: Kind): string[] {
+  // Nobody found anything there. Whatever number comes with it, a person has to look.
+  if (!field.value.trim()) return ['not found'];
   const reasons = [];
   if (field.confidence === null) reasons.push('the reader gives no number');
   else if (unsure(field, limit)) reasons.push(`the reader says ${percent(field.confidence)}`);
-  if (kind && !possible(kind, field.value)) reasons.push(`this is not ${kind === 'email' ? 'an' : 'a'} ${kind}`);
+  if (kind && !possible(kind, field.value)) reasons.push(`this is not ${/^[ae]/.test(kind) ? 'an' : 'a'} ${kind}`);
   if (bothDates(field.value)) reasons.push('day and month could be swapped');
   return reasons;
 }
@@ -63,6 +71,24 @@ export function picked(id: string, every: number, seed: number): boolean {
   n = Math.imul(n ^ (n >>> 16), 2246822507);
   n = Math.imul(n ^ (n >>> 13), 3266489909);
   return ((n ^ (n >>> 16)) >>> 0) / 2 ** 32 < 1 / every;
+}
+
+const MISSING = 'missing:';
+
+/**
+ * Adds the fields that have to be there and are not. A reader may say nothing at all about a field that it did not find.
+ * One that somebody has answered stays, also when its name is taken off the list again.
+ */
+export function withExpected(reading: Reading, names: string[], log: Entry[] = []): Reading {
+  const there = new Set(reading.fields.map(({ name }) => person(name)));
+  const answered = log.filter((e) => e.field.startsWith(MISSING)).map((e) => e.field.slice(MISSING.length));
+  // The answers belong to the name as it was first written.
+  const first = (name: string) => answered.find((other) => person(other) === person(name)) ?? name;
+  const wanted = [...names.map(first), ...answered];
+  const missing = wanted.map(tidy).filter((name) => name && !there.has(person(name)) && there.add(person(name)));
+  if (!missing.length) return reading;
+  const fields = missing.map((name) => ({ id: MISSING + name, name, value: '', confidence: null, page: 1, box: null }));
+  return { ...reading, fields: [...reading.fields, ...fields] };
 }
 
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -98,6 +124,8 @@ const kind = (field: Field, entry: Entry) =>
 export type Job = {
   reading: Reading;
   limit: number;
+  /** For one kind of field, instead of `limit`: a reader can be right and still never say more than 93 % for a code. */
+  limits?: Partial<Record<Kind, number>>;
   two: string[];
   /** What a field is for, by its id. */
   kinds?: Record<string, Kind>;
@@ -107,12 +135,16 @@ export type Job = {
   seed: number;
 };
 
+export const limitFor = (kind: Kind | undefined, { limit, limits }: Pick<Job, 'limit' | 'limits'>) =>
+  (kind && limits?.[kind]) ?? limit;
+
 /** Why a person is asked. Doubt comes first: a spot check is only for what would have gone through. */
 export function asked(
   field: Field,
-  { limit, two, kinds, every, seed }: Omit<Job, 'reading' | 'log'>,
+  { limit, limits, two, kinds, every, seed }: Omit<Job, 'reading' | 'log'>,
 ): 'doubt' | 'two people' | 'spot check' | null {
-  if (doubts(field, limit, kinds?.[field.id]).length) return 'doubt';
+  const kind = kinds?.[field.id];
+  if (doubts(field, limitFor(kind, { limit, limits }), kind).length) return 'doubt';
   if (two.includes(field.id)) return 'two people';
   return picked(field.id, every, seed) ? 'spot check' : null;
 }
@@ -139,6 +171,7 @@ export function results(job: Job) {
     const done = status === 'done' ? answers[0]! : null;
     return {
       name: field.name,
+      kind: job.kinds?.[field.id] ?? null,
       value: done ? done.answer && tidy(done.answer) : passed ? field.value : null,
       state: done ? kind(field, done) : passed ? 'not checked by a person' : 'waits for a person',
       asked_because: why,
@@ -171,6 +204,7 @@ export const toJson = (job: Job) =>
     {
       reader: job.reading.reader,
       limit: job.limit,
+      limits: job.limits,
       spot_checks: spotChecks(job),
       pages: job.reading.pages,
       fields: results(job),
@@ -190,6 +224,7 @@ const cell = (value: unknown) => {
 export function toCsv(job: Job): string {
   const columns = [
     'name',
+    'kind',
     'value',
     'state',
     'asked_because',

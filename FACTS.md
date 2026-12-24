@@ -32,7 +32,7 @@ Six made-up forms, filled in with fonts that look like handwriting (no person wr
 | Below 80 %, or without a number                                | 32 fields to check, 4 mistakes pass   |
 | Below 90 %, or without a number                                | 42 fields to check, none passes       |
 
-"Exactly right" is strict: "From a friend" instead of "from a friend" counts as wrong. The desk asks for more than the limit does: dates that can be read both ways, values that cannot be what the field is for, and spot checks.
+"Exactly right" is strict: "From a friend" instead of "from a friend" counts as wrong. The desk asks for more than the limit does: nothing found, dates that can be read both ways, values that cannot be what the field is for, and spot checks. With the kinds in `src/demo/kinds.ts` and without spot checks it asks for 36 of 58 fields at 80 %, and two of the four mistakes pass (Parcels 29, and Tomds Rivera). At 90 % it is 42, and none passes.
 
 The four empty fields. Tesseract found no word there, so there is no number either:
 
@@ -64,3 +64,5 @@ These forms are few and our own. They say nothing about how good a reader is on 
 | Google Document AI                  | Everything that is zero is left out: x, y, the page, the start of a text. A confidence of 0 can look like no confidence.  | Places and pages are filled in. A missing confidence stays "not given".                                                            |
 | Tesseract                           | Fields: it knows words and lines. In Tesseract.js also the size of the picture, and it cuts the number to whole percents. | Every word is a field. Places are shown when the picture is there and they fit on it. A larger copy of the picture is not noticed. |
 | Plain JSON                          | Whatever was not written                                                                                                  | Shown as "not given". Such a field always goes to a person.                                                                        |
+
+A field that is `null` or empty in the file is shown as "not found" and goes to a person, in every format. A field that the reader leaves out altogether cannot be seen in its answer: write the names that have to be there into the settings of the desk, and it asks for them.

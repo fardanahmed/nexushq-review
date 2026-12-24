@@ -1,13 +1,16 @@
 ---
 import { Threshold } from '../components/Threshold.tsx';
 import demo from '../demo/forms.json';
+import { kinds } from '../demo/kinds.ts';
 import Page from '../layouts/Page.astro';
 
 const all = demo.forms.flatMap((form) =>
-  form.fields.map(({ value, confidence }, i) => ({ confidence, right: value === form.written[i] })),
+  form.fields.map(({ name, value, confidence }, i) => ({ confidence, right: value === form.written[i], kind: kinds[name] })),
 );
 const given = all.filter(({ confidence }) => confidence !== null);
-const example = given.map(({ confidence, right }) => `${confidence}, ${right ? 'right' : 'wrong'}`).join('\n');
+const example = given
+  .map(({ confidence, right, kind }) => [confidence, right ? 'right' : 'wrong', ...(kind ? [kind] : [])].join(', '))
+  .join('\n');
 ---
 
 <Page
@@ -26,6 +29,14 @@ const example = given.map(({ confidence, right }) => `${confidence}, ${right ? '
     our forms, not yours.
   </p>
   <Threshold client:load example={example} />
+  <h2>One limit for each kind of field</h2>
+  <p>
+    A reader's number depends on what it reads. Tesseract never gives more than 93.3 % to a word that is in none of its
+    lists, such as a code, however clean the page is: with a limit of 95 %, a person gets every code. The rule and the
+    measurements are in <a href="https://github.com/fardanahmed/tesseract-confidence">Can you trust Tesseract's confidence?</a>{' '}
+    So write the kind at the end of the line, such as <code>0.92, right, code</code>, and each kind is worked out for
+    itself.
+  </p>
   <h2>Look at a few of the sure ones too</h2>
   <p>
     A limit only holds while the pages look the same. With another scanner, or darker pictures, a reader can be sure and

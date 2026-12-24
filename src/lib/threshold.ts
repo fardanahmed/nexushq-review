@@ -1,7 +1,11 @@
 import type { Field } from './readers/shape.ts';
 
 /** One field that was read, and whether it was right. */
-export type Pair = { confidence: number; right: boolean };
+export type Pair = {
+  confidence: number;
+  right: boolean;
+  /** What the field is for, such as date or code. */ kind?: string;
+};
 export type Row = {
   limit: number;
   /** Fields below the limit: a person looks at them. */
@@ -45,22 +49,41 @@ export function caution(pairs: Pair[]): string | null {
 }
 
 const LINE =
-  /^\s*"?\s*(\d+(?:[.,]\d+)?)\s*(%?)\s*"?\s*[,;\t ]\s*"?\s*(right|correct|true|yes|ok|1|wrong|incorrect|false|no|0)\s*"?\s*$/i;
+  /^\s*"?\s*(\d+(?:[.,]\d+)?)\s*(%?)\s*"?\s*[,;\t ]\s*"?\s*(right|correct|true|yes|ok|1|wrong|incorrect|false|no|0)\s*"?\s*(?:[,;\t]\s*"?([^",;\t]*?)"?\s*)?$/i;
 
-/** One field a line, "0.93, right" or "93 %; wrong". `skipped` are the numbers of the lines that say something else. */
+/** One field a line, "0.93, right" or "93 %; wrong; code". `skipped` are the numbers of the lines that say something else. */
 export function parsePairs(text: string): { pairs: Pair[]; skipped: number[] } {
   const skipped: number[] = [];
   const found = text.split(/\r?\n/).flatMap((line, i) => {
     if (!line.trim()) return [];
-    const [, number, percent, word] = LINE.exec(line) ?? [];
+    const [, number, percent, word, kind] = LINE.exec(line) ?? [];
     const value = Number(number?.replace(',', '.'));
     if (!number || value > 100) {
       // The first line may be the names of the columns.
       if (i > 0 || /\d/.test(line)) skipped.push(i + 1);
       return [];
     }
-    return { value, percent: !!percent, right: /^(right|correct|true|yes|ok|1)$/i.test(word!) };
+    return {
+      value,
+      percent: !!percent,
+      right: /^(right|correct|true|yes|ok|1)$/i.test(word!),
+      kind: kind?.trim().toLowerCase() || undefined,
+    };
   });
   const inPercent = found.some(({ value, percent }) => percent || value > 1);
-  return { pairs: found.map(({ value, right }) => ({ confidence: inPercent ? value / 100 : value, right })), skipped };
+  return {
+    pairs: found.map(({ value, right, kind }) => ({
+      confidence: inPercent ? value / 100 : value,
+      right,
+      ...(kind && { kind }),
+    })),
+    skipped,
+  };
+}
+
+/** The kinds that were named, each with its fields, the one with most fields first. */
+export function byKind(pairs: Pair[]): [string, Pair[]][] {
+  const kinds = new Map<string, Pair[]>();
+  for (const pair of pairs) if (pair.kind) kinds.set(pair.kind, [...(kinds.get(pair.kind) ?? []), pair]);
+  return [...kinds].sort(([, a], [, b]) => b.length - a.length);
 }

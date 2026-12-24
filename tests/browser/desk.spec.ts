@@ -81,6 +81,8 @@ test("accept, correct, can't read, spot check, and what is downloaded", async ({
   await expect(page.getByRole('heading', { level: 3 })).toHaveText('Signature');
   await button(page, "Can't read it").click();
   await expect(page.getByText('Not sure: this is not a time.')).toBeVisible();
+  // The wrong guess of the reader is not shown as if it were the value.
+  await expect(button(page, /^Signature no value/)).toBeVisible();
   await page.keyboard.type('09:40');
   await page.keyboard.press('Enter');
   await expect(page.getByText('Nothing is left to check.')).toBeFocused();
@@ -101,7 +103,7 @@ test("accept, correct, can't read, spot check, and what is downloaded", async ({
   expect(file.spot_checks).toEqual({ looked_at: 1, wrong: 1 });
   expect(file.changes).toHaveLength(5);
   const csv = await download(page, 'Download CSV');
-  expect(csv.split('\r\n')[4]).toMatch(/^Parcels,24,corrected,spot check,29,0\.89,Person 1,/);
+  expect(csv.split('\r\n')[4]).toMatch(/^Parcels,number,24,corrected,spot check,29,0\.89,Person 1,/);
 });
 
 test('an answer can be changed, and both stay in the record', async ({ page }) => {
@@ -169,6 +171,45 @@ test('the limit, the spot checks and the kind of a field decide who is asked', a
   await page.getByLabel('This field is').selectOption('number');
   await expect(page.getByText('Not sure: this is not a number.')).toBeVisible();
   await expect(page.getByRole('heading', { name: '3 fields need a person, 1 done' })).toBeVisible();
+});
+
+test('a kind of field can have a limit of its own', async ({ page }) => {
+  await open(page);
+  await page.locator('.settings summary').click();
+  await page.getByLabel('A person checks everything below').fill('90');
+  // The two codes, read right at 87 %, go to a person now. With a limit of their own they do not.
+  await expect(page.getByRole('heading', { name: '7 fields need a person, 1 done' })).toBeVisible();
+  await page.getByLabel('code', { exact: true }).fill('85');
+  await expect(page.getByRole('heading', { name: '5 fields need a person, 1 done' })).toBeVisible();
+  const file = JSON.parse(await download(page, 'Download JSON'));
+  expect([file.limit, file.limits]).toEqual([0.9, { code: 0.85 }]);
+});
+
+test('what was not found is asked for, also when the reader says nothing about it', async ({ page }) => {
+  await open(page);
+  await page.getByLabel(/^Form/).selectOption('Visitor survey');
+  await expect(button(page, /^What was missing\? not found/)).toBeVisible();
+  await button(page, /^Come again/).click();
+  await expect(page.getByText('Not found. Type what it says.')).toBeVisible();
+  await expect(button(page, "It's empty")).toBeVisible();
+  await input(page).fill('maybe');
+  await input(page).press('Enter');
+  await expect(button(page, /^Come again\? maybe/)).toBeVisible();
+
+  await page.locator('.settings summary').click();
+  await page.getByLabel(/^Fields that have to be there/).fill('Age\nTicket number');
+  await page.getByLabel('Checked by').click();
+  await button(page, /^Ticket number not found/).click();
+  await input(page).fill('A-17');
+  await input(page).press('Enter');
+  // Taken off the list again: the answer stays, in the desk and in the file.
+  await page.getByLabel(/^Fields that have to be there/).fill('');
+  await page.getByLabel('Checked by').click();
+  const { fields } = JSON.parse(await download(page, 'Download JSON'));
+  expect(fields.filter((f: { name: string }) => f.name === 'Ticket number')).toMatchObject([
+    { value: 'A-17', state: 'corrected', read: '' },
+  ]);
+  expect(fields.filter((f: { name: string }) => f.name === 'Age')).toHaveLength(1);
 });
 
 test('another form starts from the beginning', async ({ page }) => {

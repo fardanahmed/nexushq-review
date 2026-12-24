@@ -4,6 +4,7 @@ import { read } from '../src/lib/readers/index.ts';
 import {
   latest,
   repeats,
+  withExpected,
   asked,
   bothDates,
   changes,
@@ -68,7 +69,10 @@ test('doubt: below the limit, or no number at all', () => {
   assert.deepEqual(doubts(parcels, 0.9), ['the reader says 54 %']);
   assert.deepEqual(doubts(parcels, 0.54), []);
   assert.deepEqual(doubts(receiver!, 0.9), []);
-  assert.deepEqual(doubts(signature!, 0), ['the reader gives no number']);
+  assert.deepEqual(doubts({ ...signature!, value: 'x' }, 0), ['the reader gives no number']);
+  // Nothing there: a person types it, whatever number came with the nothing.
+  assert.deepEqual(doubts(signature!, 0), ['not found']);
+  assert.deepEqual(doubts({ ...signature!, value: ' ', confidence: 0.99 }, 0), ['not found']);
   assert.deepEqual([percent(0.8999), percent(0.57), percent(1), percent(0)], ['89 %', '57 %', '100 %', '0 %']);
 });
 
@@ -172,14 +176,14 @@ test('CSV: quotes, line breaks, and nothing that a spreadsheet would run', () =>
     toCsv(job([say(parcels, answer)]))
       .split('\r\n')[1]!
       .split(',corrected')[0];
-  assert.equal(csv('a "b", c'), 'Parcels,"a ""b"", c"');
-  assert.equal(csv('=HYPERLINK("x")'), `Parcels,"'=HYPERLINK(""x"")"`);
-  assert.equal(csv('+44 20 7946 0958'), "Parcels,'+44 20 7946 0958");
-  assert.equal(csv('-12.50'), 'Parcels,-12.50');
-  assert.equal(csv('@x'), "Parcels,'@x");
+  assert.equal(csv('a "b", c'), 'Parcels,,"a ""b"", c"');
+  assert.equal(csv('=HYPERLINK("x")'), `Parcels,,"'=HYPERLINK(""x"")"`);
+  assert.equal(csv('+44 20 7946 0958'), "Parcels,,'+44 20 7946 0958");
+  assert.equal(csv('-12.50'), 'Parcels,,-12.50');
+  assert.equal(csv('@x'), "Parcels,,'@x");
   assert.ok(
     toCsv(job([])).startsWith(
-      '\uFEFFname,value,state,asked_because,read,confidence,checked_by,checked_at,page\r\nParcels,,waits for a person,doubt,29,0.54,,,1\r\n',
+      '\uFEFFname,kind,value,state,asked_because,read,confidence,checked_by,checked_at,page\r\nParcels,,,waits for a person,doubt,29,0.54,,,1\r\n',
     ),
   );
 });
@@ -228,6 +232,10 @@ test('an impossible value goes to a person, however sure the reader is', () => {
   ];
   yes('time', '09:40', '9.40', '23:59', '9:40 am', '');
   no('time', '09:90', '24:00', '0940', 'al', '9:4');
+  yes('amount', '1,791.93', '612.00', '-0.50', '1.791,93', '1 791,93', "1'791.93", 'PKR 65.00', '$140.00', '612,00 €');
+  no('amount', '1.234,567,89', '734.490', '612', '612.0', '6l2.00', '12,34.56', '1,791,93', 'al', '09:40');
+  yes('code', 'CZ-97993', 'PO-7731', '2026-0193', 'R 88-1403', 'BA13 4QZ', '5512');
+  no('code', '5512 |', 'Be =0193 :', 'CZ-9799]', 'cz-97993', 'CZ-', 'ABC', '-12');
   yes('number', '41', '-12.50', '1,234.50', '1 234,50', "1'234");
   no('number', 'al', '4l', '1,', '62.5 kg', '1..2');
   yes('email', 't.rivera@example.org');
@@ -269,4 +277,87 @@ test('an impossible value goes to a person, however sure the reader is', () => {
     results({ ...job([]), reading: { ...reading, fields: [time] }, kinds: { [time.id]: 'time' } })[0]!.value,
     null,
   );
+});
+
+test('a kind has a limit of its own, the others keep the general one', () => {
+  const code = { ...receiver!, value: 'CZ-97993', confidence: 0.92 };
+  const date = { ...receiver!, id: 'd', value: '27/11/2026', confidence: 0.92 };
+  const rule = { ...job([]), limit: 0.95, kinds: { [code.id]: 'code', d: 'date' } as const };
+  assert.deepEqual([asked(code, rule), asked(date, rule)], ['doubt', 'doubt']);
+  assert.deepEqual(
+    [asked(code, { ...rule, limits: { code: 0.9 } }), asked(date, { ...rule, limits: { code: 0.9 } })],
+    [null, 'doubt'],
+  );
+  assert.equal(asked(code, { ...rule, limit: 0.5, limits: { code: 0.93 } }), 'doubt');
+  assert.equal(asked(code, { ...rule, limits: { code: 0 } }), null);
+});
+
+test('fields that have to be there', () => {
+  const all = withExpected(reading, [' Total ', 'total', '', 'RECEIVER', 'Tax  no.']);
+  assert.deepEqual(
+    all.fields.slice(4).map((f) => [f.id, f.name, f.value, f.confidence]),
+    [
+      ['missing:Total', 'Total', '', null],
+      ['missing:Tax no.', 'Tax no.', '', null],
+    ],
+  );
+  assert.equal(withExpected(reading, []), reading);
+  const rule = { ...job([]), reading: all };
+  assert.deepEqual(
+    results(rule)
+      .slice(4)
+      .map((r) => [r.name, r.value, r.state]),
+    [
+      ['Total', null, 'waits for a person'],
+      ['Tax no.', null, 'waits for a person'],
+    ],
+  );
+  // Answered, and then the name is taken off the list: the answer stays.
+  const log = [say(all.fields[4]!, '12.00')];
+  const later = withExpected(reading, [], log);
+  assert.deepEqual(
+    changes({ reading: later, log }).map((c) => [c.field, c.did, c.answer]),
+    [['Total', 'corrected', '12.00']],
+  );
+});
+
+test('an answer stays when the name of its field is written in another way', () => {
+  const [field] = withExpected(reading, ['Ticket number']).fields.slice(4);
+  const log = [say(field!, 'A-17')];
+  const later = withExpected(reading, ['Tax', 'TICKET  number'], log);
+  assert.deepEqual(
+    results({ ...job(log), reading: later })
+      .slice(4)
+      .map((r) => [r.name, r.value]),
+    [
+      ['Tax', null],
+      ['Ticket number', 'A-17'],
+    ],
+  );
+});
+
+for (const [kind, fits, not] of [
+  ['time', '09:40', '09:90'],
+  ['date', '27/11/2026', '31/02/2026'],
+  ['amount', '1,791.93', '1,791.9'],
+  ['code', 'CZ-97993', 'CZ-9799]'],
+  ['number', '24', '2A'],
+] as const) {
+  test(`${kind}: a value that does not fit goes to a person, whatever the reader and the limit say`, () => {
+    const rule = { ...job([]), limit: 0, limits: { [kind]: 0 }, every: 0, kinds: { [receiver!.id]: kind } };
+    assert.equal(asked({ ...receiver!, value: fits, confidence: 1 }, rule), null);
+    assert.equal(asked({ ...receiver!, value: not, confidence: 1 }, rule), 'doubt');
+  });
+}
+
+test('the file says what each field is for, and which limits were set', () => {
+  const rule = { ...job([]), kinds: { [receiver!.id]: 'code' as const }, limits: { code: 0.85 } };
+  const file = JSON.parse(toJson(rule));
+  assert.deepEqual(file.limits, { code: 0.85 });
+  const kinds = file.fields.map((f: { name: string; kind: string }) => [f.name, f.kind]);
+  assert.deepEqual(kinds.slice(0, 2), [
+    ['Parcels', null],
+    ['Receiver', 'code'],
+  ]);
+  assert.match(toCsv(rule), /\r\nReceiver,code,/);
 });

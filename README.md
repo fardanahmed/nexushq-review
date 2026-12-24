@@ -8,8 +8,9 @@ A page that opens the answer of a document reader (Amazon Textract, Azure Docume
 
 A field goes to a person when
 
-- the reader is less sure than the limit, or gave no number,
-- the value cannot be what the field is for (09:90 is no time), if somebody has said what it is for,
+- the reader is less sure than the limit, or gave no number. A kind of field can have a limit of its own,
+- nothing was found there, or the field has to be there and the reader says nothing about it,
+- the value cannot be what the field is for (09:90 is no time), if somebody has said what it is for: a date, a time, an amount, a number, a code or an email address,
 - it is a date that can be read both ways, such as 03/04/2026,
 - somebody marked it for two people: then two different people have to give the same answer,
 - it is a spot check: a random share of the sure fields. A reader can be sure and wrong, most of all when the pages change.
@@ -34,7 +35,7 @@ pnpm test:browser   # needs the build, and: pnpm exec playwright install chromiu
 | ------------------------------- | ----------------------------------------------------------------------------- |
 | `src/lib/readers/`              | One file for each reader, all to one shape. What was not given stays `null`.  |
 | `src/lib/review.ts`             | Who is asked, when a field is done, what leaves the desk                      |
-| `src/lib/threshold.ts`          | What a limit costs, and what it lets through                                  |
+| `src/lib/threshold.ts`          | What a limit costs and what it lets through, also for each kind of field      |
 | `src/components/ReviewDesk.tsx` | The desk. Give it a `reading` and pictures, `onChange` tells what people did. |
 | `src/styles/desk.css`           | All colours are named at the top. Amber means doubt and nothing else.         |
 | `FACTS.md`                      | What the readers really say, with the exact places                            |
@@ -45,3 +46,5 @@ pnpm test:browser   # needs the build, and: pnpm exec playwright install chromiu
 - Textract: forms only, not its answers for invoices and identity cards. Azure: not the old 2.x format.
 - PDFs: the first 20 pages. TIFF and HEIC pictures only where the browser can show them.
 - The names of the people are what they type. This is a record of work, not a proof of who did it.
+
+The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) (SIL Open Font License 1.1), served from our own address.

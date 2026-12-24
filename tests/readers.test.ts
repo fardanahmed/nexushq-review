@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { withExpected } from '../src/lib/review.ts';
 import { CannotRead, read, type Field, type Reading } from '../src/lib/readers/index.ts';
 
 const sample = (name: string) => readFileSync(new URL(`samples/${name}`, import.meta.url), 'utf8');
@@ -151,6 +152,7 @@ test('Azure: key-value pairs, the points of the SDK, and marks', () => {
     [
       ['Agreed', 'selected', 0.9],
       ['Rows 1, Price', '3', 0],
+      ['Missing', '', null],
     ],
   );
   at(sdk.fields[0]!, 0, 0, 0.1, 0.05);
@@ -286,6 +288,7 @@ test('plain JSON: our own shape, and the flat one that language models write', (
       ['total', '12', null, null],
       ['paid', 'true', null, null],
       ['note', '', null, null],
+      ['rows 1', '1', null, null],
     ],
   );
   says(
@@ -329,6 +332,54 @@ test('a wrong file gets a plain sentence', () => {
   says({ text: 'a', blocks: null }, /found no words.*blocks: true/);
   says('level\tpage_num\tblock_num\n1\t1\t0', /found no words/);
   says('level\tpage_num\tconf\ttext\n5\t1\t95\t ', /found no words/);
+});
+
+test('a field that was not found is there, empty and without a number, in all five formats', () => {
+  const azure = (fields: unknown) => json({ analyzeResult: { pages: [], documents: [{ fields }] } });
+  const wanted = ['Total', '', null];
+  const seen = (reading: Reading) => reading.fields.map((f) => [f.name, f.value, f.confidence]);
+  const textract = json({
+    Blocks: [
+      { Id: 'k', BlockType: 'KEY_VALUE_SET', EntityTypes: ['KEY'], Relationships: [{ Type: 'CHILD', Ids: ['w'] }] },
+      { Id: 'w', BlockType: 'WORD', Text: 'Total' },
+    ],
+  });
+  assert.deepEqual(seen(textract), [wanted]);
+  for (const nothing of [
+    null,
+    {},
+    { type: 'string' },
+    { type: 'array', valueArray: [] },
+    { type: 'object', valueObject: {} },
+  ]) {
+    assert.deepEqual(seen(azure({ Total: nothing })), [wanted]);
+  }
+  assert.deepEqual(seen(json({ document: { entities: [{ type: 'Total' }] } })), [wanted]);
+  const google = { pages: [{ formFields: [{ fieldName: { textAnchor: { content: 'Total' } } }] }] };
+  assert.deepEqual(seen(json({ document: google })), [wanted]);
+  assert.deepEqual(seen(json({ fields: [{ name: 'Total', value: null }] })), [wanted]);
+  assert.deepEqual(seen(json({ Total: null })), [wanted]);
+  // Tesseract knows words and no fields, so the names have to come from a person. That works for every format.
+  for (const reading of [read(sample('tesseract.json')), read(sample('tesseract.tsv')), textract]) {
+    const all = withExpected(reading, ['Discount']).fields;
+    assert.equal(all.length, reading.fields.length + 1);
+    assert.deepEqual([all.at(-1)!.name, all.at(-1)!.value, all.at(-1)!.confidence], ['Discount', '', null]);
+  }
+});
+
+test('flat JSON: groups and lists are taken apart, nothing is left out', () => {
+  const nested = json({ Total: 12, Address: { City: 'York', Lines: ['8 Quay St', null] }, Items: [], Notes: {} });
+  assert.deepEqual(
+    nested.fields.map((f) => [f.name, f.value]),
+    [
+      ['Total', '12'],
+      ['Address, City', 'York'],
+      ['Address, Lines 1', '8 Quay St'],
+      ['Address, Lines 2', ''],
+      ['Items', ''],
+      ['Notes', ''],
+    ],
+  );
 });
 
 test('a damaged page number does not make a billion pages', () => {

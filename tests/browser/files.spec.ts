@@ -138,12 +138,15 @@ test('answers that are not downloaded are not lost by accident', async ({ page }
   let answer = false;
   page.on('dialog', (dialog) => (asked.push(dialog.type()), answer ? dialog.accept() : dialog.dismiss()));
   await choose(page, first);
+  await expect(page.getByText('Open: first.json')).toBeVisible();
   // Nothing answered yet: nothing is asked.
-  await choose(page, first);
+  await choose(page, { ...first, name: 'again.json' });
+  await expect(page.getByText('Open: again.json')).toBeVisible();
   expect(asked).toEqual([]);
   await page.getByRole('button', { name: 'Accept', exact: true }).click();
   await choose(page, second);
-  expect(asked).toEqual(['confirm']);
+  // The page reads the file before it asks.
+  await expect.poll(() => asked).toEqual(['confirm']);
   await expect(page.locator('.record li')).toHaveCount(1);
   await page.close({ runBeforeUnload: true });
   await expect.poll(() => asked).toEqual(['confirm', 'beforeunload']);
@@ -240,4 +243,32 @@ test('the threshold page counts what is pasted, and says which lines it did not 
   await expect(page.getByText('Only 2 of these 3 fields are wrong.')).toBeVisible();
   await page.getByRole('button', { name: 'Back to the example' }).click();
   await expect(page.getByText('54 fields, 26 wrong.')).toBeVisible();
+});
+
+test('the threshold page works out each kind for itself, when there is enough of it', async ({ page }) => {
+  await page.goto('/threshold/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await expect(page.getByText('Too few for a limit of their own:')).toContainText('code (');
+  await expect(page.getByRole('table')).toHaveCount(1);
+  const codes = Array.from({ length: 60 }, (_, i) => (i < 40 ? '0.92, right, code' : '0.7, wrong, code'));
+  await page.getByLabel(/Your fields/).fill([...codes, '0.96, right, date', '0.5, wrong, date'].join('\n'));
+  const table = page.getByRole('table', { name: 'Only code' });
+  await expect(table.getByRole('row', { name: '80 % 20 of 60 (33 %) 0 of 20 (0 %)' })).toBeVisible();
+  await expect(table.getByRole('row', { name: '95 % 60 of 60 (100 %) 0 of 20 (0 %)' })).toBeVisible();
+  await expect(page.getByText('Too few for a limit of their own: date (2, 1 wrong).')).toBeVisible();
+});
+
+test('the typeface is one file from our own address, and the header is one row on a phone', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const own = new URL(page.url()).origin;
+  expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);
+  expect(asked.filter((url) => url.includes('.woff2'))).toHaveLength(1);
+  expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"'))).toBe(true);
+  const brand = (await page.getByRole('link', { name: 'NexusHQ' }).boundingBox())!;
+  const last = (await page.getByRole('link', { name: 'Find your limit' }).first().boundingBox())!;
+  expect(Math.abs(brand.y + brand.height / 2 - last.y - last.height / 2)).toBeLessThan(4);
 });

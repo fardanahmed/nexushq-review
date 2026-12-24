@@ -6,6 +6,7 @@ import {
   changes,
   doubts,
   latest,
+  limitFor,
   outcome,
   percent,
   repeats,
@@ -14,6 +15,7 @@ import {
   spotChecks,
   toCsv,
   toJson,
+  withExpected,
   type Entry,
   type Job,
   type Kind,
@@ -30,6 +32,8 @@ type Props = {
   two?: string[];
   /** What a field is for, by its id. An impossible value goes to a person, however sure the reader is. */
   kinds?: Record<string, Kind>;
+  /** Another limit for a kind of field. */
+  limits?: Partial<Record<Kind, number>>;
   /** One in how many sure fields a person looks at as well. 0 for none. */
   every?: number;
   /** Which ones: by chance, unless a number is given. */
@@ -45,6 +49,21 @@ type Props = {
 };
 
 const STEP = 200;
+const WORDS: Record<Kind, string> = {
+  date: 'a date',
+  time: 'a time',
+  amount: 'an amount, like 1,791.93',
+  number: 'a number',
+  code: 'a code, like CZ-97993',
+  email: 'an email address',
+};
+
+/** An empty or a silly limit: nobody is sure, so everything is checked. */
+const share = (text: string) => {
+  const number = text.trim() === '' ? NaN : Number(text);
+  return number >= 0 && number <= 100 ? number / 100 : 1.01;
+};
+
 const SPOTS = [0, 3, 5, 10, 20, 50];
 
 function save(name: string, type: string, text: string) {
@@ -56,13 +75,14 @@ function save(name: string, type: string, text: string) {
 }
 
 export function ReviewDesk({
-  reading,
+  reading: given,
   pictures = [],
   limit: first = 0.9,
   two: marked = [],
   kinds: known = {},
+  limits: own = {},
   every: often = 20,
-  seed: given,
+  seed: fixed,
   start = [],
   focus = false,
   onChange,
@@ -73,27 +93,34 @@ export function ReviewDesk({
   const [limitText, setLimitText] = useState(String(Math.round(first * 100)));
   const [two, setTwo] = useState(marked);
   const [kinds, setKinds] = useState(known);
+  const [limitTexts, setLimitTexts] = useState(() =>
+    Object.fromEntries(Object.entries(own).map(([kind, share]) => [kind, String(Math.round(share * 100))])),
+  );
+  const [expected, setExpected] = useState<string[]>([]);
   const [every, setEvery] = useState(often);
-  const [seed] = useState(() => given ?? Math.floor(Math.random() * 2 ** 32));
+  const [seed] = useState(() => fixed ?? Math.floor(Math.random() * 2 ** 32));
   const [shown, setShown] = useState(STEP);
   const [setup, setSetup] = useState(false);
   const [said, setSaid] = useState('');
 
-  // An empty or a silly limit: nobody is sure, so everything is checked.
-  const number = limitText.trim() === '' ? NaN : Number(limitText);
-  const limit = number >= 0 && number <= 100 ? number / 100 : 1.01;
+  const limit = share(limitText);
   // Kept while somebody types: a long result has thousands of words.
-  const { job, needed, passed, rows } = useMemo(() => {
-    const job: Job = { reading, limit, two, kinds, log, every, seed };
+  const { reading, job, needed, passed, rows } = useMemo(() => {
+    const reading = withExpected(given, expected, log);
+    const limits = Object.fromEntries(
+      Object.entries(limitTexts).flatMap(([kind, text]) => (text.trim() ? [[kind, share(text)]] : [])),
+    );
+    const job: Job = { reading, limit, limits, two, kinds, log, every, seed };
     const answered = new Set(log.map((e) => e.field));
     const asks = (f: Field) => !!asked(f, job) || answered.has(f.id);
     return {
+      reading,
       job,
       needed: reading.fields.filter(asks),
       passed: reading.fields.filter((f) => !asks(f)),
       rows: new Map(results(job).map((row, i) => [reading.fields[i]!.id, row])),
     };
-  }, [reading, limit, two, kinds, log, every, seed]);
+  }, [given, expected, limit, limitTexts, two, kinds, log, every, seed]);
   const where = (field: Field, record = log) => outcome(field, record, two.includes(field.id));
   /** What this person can still do: a field that waits for somebody else is not theirs. */
   const mine = (field: Field, record = log, name = who) => {
@@ -191,7 +218,8 @@ export function ReviewDesk({
       differ: 'answers differ',
     }[status];
   };
-  const valueOf = (f: Field) => rows.get(f.id)!.value ?? f.value;
+  const valueOf = (f: Field) => (where(f).status === 'done' ? rows.get(f.id)!.value : f.value);
+  const used = KINDS.filter((kind) => Object.values(kinds).includes(kind));
 
   const line = (f: Field) => (
     <li key={f.id} className={chosen === f.id ? 'chosen' : ''}>
@@ -200,7 +228,7 @@ export function ReviewDesk({
       ) : (
         <button type="button" className="field" onClick={() => choose(f)}>
           <span className="name">{f.name}</span>
-          <span className="value">{valueOf(f) || <i>empty</i>}</span>
+          <span className="value">{valueOf(f) || <i>{where(f).status === 'done' ? 'no value' : 'not found'}</i>}</span>
           <span className={`state ${where(f).status} ${asked(f, job) === 'spot check' ? 'spot' : ''}`}>
             {needed.includes(f) ? stateOf(f) : `reader: ${percent(f.confidence!)}`}
           </span>
@@ -211,7 +239,7 @@ export function ReviewDesk({
 
   const form = (f: Field) => {
     const { status, answers } = where(f);
-    const reasons = doubts(f, limit, kinds[f.id]);
+    const reasons = doubts(f, limitFor(kinds[f.id], job), kinds[f.id]);
     const dates = bothDates(f.value);
     const same = typed.trim() === f.value.trim();
     const kept = repeats(log, f, who, two.includes(f.id), typed);
@@ -230,10 +258,12 @@ export function ReviewDesk({
         </h3>
         <p className="why" id={`${id}why`}>
           {asked(f, job) === 'spot check' && <b className="spot">Spot check. </b>}
-          {reasons.length
-            ? `Not sure: ${reasons.join(', and ')}.`
-            : f.confidence !== null && `The reader says ${percent(f.confidence)}.`}
-          {!f.box && ' The reader does not say where it stands.'}
+          {!f.value.trim()
+            ? 'Not found. Type what it says.'
+            : reasons.length
+              ? `Not sure: ${reasons.join(', and ')}.`
+              : f.confidence !== null && `The reader says ${percent(f.confidence)}.`}
+          {!f.box && f.value.trim() && ' The reader does not say where it stands.'}
         </p>
         {status === 'done' && (
           <p className="state done">
@@ -295,7 +325,7 @@ export function ReviewDesk({
               <option value="">anything</option>
               {KINDS.map((kind) => (
                 <option key={kind} value={kind}>
-                  {kind === 'email' ? 'an email address' : `a ${kind}`}
+                  {WORDS[kind]}
                 </option>
               ))}
             </select>
@@ -335,14 +365,16 @@ export function ReviewDesk({
           </label>
           <label>
             A person checks everything below{' '}
-            <input
-              type="number"
-              min="0"
-              max="100"
-              value={limitText}
-              onChange={(event) => setLimitText(event.target.value)}
-            />{' '}
-            %
+            <span className="unit">
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={limitText}
+                onChange={(event) => setLimitText(event.target.value)}
+              />{' '}
+              %
+            </span>
           </label>
           <label>
             Spot checks{' '}
@@ -353,6 +385,28 @@ export function ReviewDesk({
                 </option>
               ))}
             </select>
+          </label>
+          {used.length > 0 && (
+            <fieldset>
+              <legend>Another limit for one kind of field, in %</legend>
+              {used.map((kind) => (
+                <label key={kind}>
+                  {kind}{' '}
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder={limitText}
+                    value={limitTexts[kind] ?? ''}
+                    onChange={(event) => setLimitTexts({ ...limitTexts, [kind]: event.target.value })}
+                  />
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <label className="expected">
+            Fields that have to be there, one a line
+            <textarea rows={2} onBlur={(event) => setExpected(event.target.value.split('\n'))} spellCheck={false} />
           </label>
         </div>
       </details>

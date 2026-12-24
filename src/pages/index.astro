@@ -2,31 +2,8 @@
 import { Home, type Form } from '../components/Home.tsx';
 import demo from '../demo/forms.json';
 import Page from '../layouts/Page.astro';
-import type { Kind } from '../lib/review.ts';
+import { kinds } from '../demo/kinds.ts';
 
-// Set by us, as whoever sets up a form would.
-const kinds: Record<string, Kind> = {
-  'Delivered on': 'date',
-  Time: 'time',
-  Parcels: 'number',
-  Age: 'number',
-  'People in your group': 'number',
-  'Email 1': 'email',
-  'Email 2': 'email',
-  'Email 3': 'email',
-  'Email 4': 'email',
-  'Course date': 'date',
-  'Date of birth': 'date',
-  'Invoice date': 'date',
-  'Pay by': 'date',
-  Hours: 'number',
-  'Net amount': 'number',
-  'VAT 20 %': 'number',
-  Total: 'number',
-  'Brought in': 'date',
-  'Agreed price': 'number',
-  'Ready on': 'date',
-};
 
 const forms: Form[] = demo.forms.map(({ id, title, pages, fields }) => ({
   id,

@@ -1,5 +1,14 @@
 import { boxAround, CannotRead, list, reading, share, words, type Json, type Reading } from './shape.ts';
 
+/** Groups and lists are taken apart, so that nothing is left out: "Address, City", "Item 1, Price". */
+const apart = (name: string, value: Json): [string, Json][] => {
+  const inside = value && typeof value === 'object' ? Object.entries(value) : [];
+  if (!inside.length) return [[name, typeof value === 'object' ? null : value]];
+  return inside.flatMap(([key, part]) =>
+    apart(Array.isArray(value) ? `${name} ${Number(key) + 1}` : `${name}, ${key}`, part),
+  );
+};
+
 /**
  * Our own shape, for every other reader: { fields: [{ name, value, confidence, page, box: { x, y, w, h } }] }.
  * Only `name` and `value` are needed. A flat { "name": "value" }, as language models write it, is read too.
@@ -16,7 +25,9 @@ export function readPlain(json: Json): Reading {
     return reading(
       'JSON',
       [],
-      flat.map(([name, value]) => ({ name, value: words(value), confidence: null, page: 1, box: null })),
+      Object.entries(json)
+        .flatMap(([name, value]) => apart(name, value))
+        .map(([name, value]) => ({ name, value: words(value), confidence: null, page: 1, box: null })),
     );
   }
   if (!given.length) throw new CannotRead('There are no fields in this file.');

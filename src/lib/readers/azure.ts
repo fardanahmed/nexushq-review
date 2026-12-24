@@ -30,11 +30,13 @@ export function readAzure(json: Json): Reading {
 
   const rows: Omit<Field, 'id'>[] = [];
   const add = (name: string, field: Json) => {
-    if (!field || typeof field !== 'object') return;
+    // A field of the model that is not on the page is `null`, or an empty list. It has to be seen, so it stays.
+    field = field && typeof field === 'object' ? field : {};
     const items = field.valueArray ?? field.values;
     const inside = field.valueObject ?? field.properties;
-    if (Array.isArray(items)) return items.forEach((item, i) => add(`${name} ${i + 1}`, item));
-    if (inside) return Object.entries(inside).forEach(([key, part]) => add(`${name}, ${key}`, part));
+    if (Array.isArray(items) && items.length) return items.forEach((item, i) => add(`${name} ${i + 1}`, item));
+    if (inside && Object.keys(inside).length)
+      return Object.entries(inside).forEach(([key, part]) => add(`${name}, ${key}`, part));
     // What is worked out and not printed on the page, such as the language, has no `content`.
     const typed = Object.entries(field).find(
       ([key, value]) => key.startsWith('value') && typeof value !== 'object',
