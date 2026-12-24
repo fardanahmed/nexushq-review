@@ -56,6 +56,10 @@ test('a missing page is not for search engines', async ({ page }) => {
 
 test('the test address stays out of Google, the real one does not', () => {
   const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  // Nobody may show the desk inside their own page and catch the clicks.
+  expect(
+    JSON.stringify(headers.find((rule: { source: string; has?: unknown }) => rule.source === '/(.*)' && !rule.has)),
+  ).toContain('{"key":"X-Frame-Options","value":"DENY"}');
   const robots = headers.filter((rule: { headers: { key: string }[] }) =>
     rule.headers.some((h) => h.key === 'X-Robots-Tag'),
   );
