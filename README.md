@@ -1,5 +1,7 @@
 # NexusHQ review desk
 
+![A delivery note with one marked date. The question under it: not sure, 03/04/2026, which date is it?](public/og.png)
+
 Your AI reads the document. A person checks only what it wasn't sure about.
 
 A page that opens the answer of a document reader (Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain JSON) beside the page it came from. It asks a person only for the fields that need one, keeps a record of every answer, and gives the result back as JSON or CSV. It runs in the browser: no server, no account, nothing is uploaded.
@@ -26,6 +28,8 @@ pnpm test           # readers, limit, review
 pnpm build
 pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium
 ```
+
+`node scripts/pictures.mjs` makes the picture above and the PNG icon again, from the built page.
 
 `node scripts/make-forms.mjs` makes the six demo forms again and reads them with Tesseract. The numbers in `FACTS.md` come from the forms as they are, so they change with it.
 

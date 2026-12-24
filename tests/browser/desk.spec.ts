@@ -86,7 +86,7 @@ test("accept, correct, can't read, spot check, and what is downloaded", async ({
   await page.keyboard.type('09:40');
   await page.keyboard.press('Enter');
   await expect(page.getByText('Nothing is left to check.')).toBeFocused();
-  await expect(page.getByText(/still wait/)).toHaveCount(0);
+  await expect(page.locator('.desk').getByText(/still wait/)).toHaveCount(0);
 
   const file = JSON.parse(await download(page, 'Download JSON'));
   const fields = Object.fromEntries(
@@ -262,6 +262,31 @@ test('with the keyboard only, from the first screen to the end', async ({ page }
   await expect(record(page)).toHaveCount(5);
 });
 
+test('no answer looks preferred, on the first screen and in the desk', async ({ page }) => {
+  const looks = () =>
+    page.locator('.hero .answers button, .card .answers button').evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { backgroundColor, color, borderColor, fontWeight, fontSize, textDecorationLine } =
+          getComputedStyle(button);
+        return [backgroundColor, color, borderColor, fontWeight, fontSize, textDecorationLine].join();
+      }),
+    );
+  const same = async (count: number) => {
+    await page.mouse.move(0, 0);
+    await expect(page.locator('.hero .answers button, .card .answers button')).toHaveCount(count);
+    expect(new Set(await looks()).size).toBe(1);
+  };
+  await page.goto('/');
+  await same(3);
+  await open(page);
+  await same(2);
+  // The date that can be read both ways: both dates, as it is written, and "can't read it".
+  await page.getByLabel(/^Form/).selectOption('Visitor survey');
+  await page.getByLabel(/^Form/).selectOption('Delivery note');
+  await button(page, /^Delivered on/).click();
+  await same(4);
+});
+
 test('light for everyone, also when the computer is set to dark', async ({ page, context }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   const counter = await context.newPage();
@@ -287,7 +312,7 @@ test('light for everyone, also when the computer is set to dark', async ({ page,
   expect(await dark(), 'desk').toBeLessThan(0.05);
 });
 
-test('the first screen: the marked field, the question and one main button, without scrolling', async ({ page }) => {
+test('the first screen: the marked field, the question and the answers, without scrolling', async ({ page }) => {
   for (const [width, height] of [
     [1440, 900],
     [1366, 650],
@@ -299,7 +324,6 @@ test('the first screen: the marked field, the question and one main button, with
     await page.goto('/');
     for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
       await expect(button(page, name), `${name} at ${width}`).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('.hero button.main')).toHaveCount(1);
     const [mark, band] = [(await page.locator('.mark').boundingBox())!, (await page.locator('.band').boundingBox())!];
     expect(mark.y + mark.height, `the mark is not covered at ${width}`).toBeLessThan(band.y);
     expect(mark.y).toBeGreaterThan(0);

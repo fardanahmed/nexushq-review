@@ -23,4 +23,47 @@ const forms: Form[] = demo.forms.map(({ id, title, pages, fields }) => ({
 >
   <script is:inline src="/early.js"></script>
   <Home client:load forms={forms} field="Delivered on" />
+  <section class="more">
+    <div>
+      <h2>What goes in, and what comes out</h2>
+      <p>
+        In goes the answer of your reader, as it is: the JSON of Amazon Textract, Azure Document Intelligence, Google
+        Document AI or Tesseract, or a plain list of names and values. Add the picture or PDF of the page.
+      </p>
+      <p>
+        Out comes a JSON or CSV file: every field with its value, what the reader had read, how sure it was, who checked it
+        and when. A field that still waits for a person is in there without a value.
+      </p>
+    </div>
+    <div>
+      <h2>Who is asked for what</h2>
+      <p>A field goes to a person when</p>
+      <ul>
+        <li>the reader is less sure than your limit, or gave no number,</li>
+        <li>nothing was found there,</li>
+        <li>the value can't be right for that kind of field: 09:90 is no time,</li>
+        <li>it is a date that can be read both ways, such as 03/04/2026,</li>
+        <li>you want two people to check it: then both have to give the same answer,</li>
+        <li>it is a spot check, picked at random from the fields the reader was sure about.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Why now</h2>
+      <p>
+        Amazon has a service for "human review of low-confidence predictions or random prediction samples". Its page now
+        says: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+          >"Amazon SageMaker A2I is no longer open to new customers."</a
+        >
+      </p>
+      <p>
+        Google lists "Human in the Loop (HITL)" with the{' '}
+        <a href="https://docs.cloud.google.com/document-ai/docs/deprecation">deprecated features of Document AI</a>, dated
+        January 16, 2024.
+      </p>
+      <p>
+        Want this inside your own system?{' '}
+        <a href="https://fardanahmed.github.io/paper-forms-to-data/">From paper form to checked data</a>
+      </p>
+    </div>
+  </section>
 </Page>

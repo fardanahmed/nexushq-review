@@ -299,7 +299,7 @@ export function ReviewDesk({
               {date}
             </button>
           ))}
-          <button type="submit" className="main">
+          <button type="submit">
             {kept
               ? 'Keep it'
               : !typed.trim()

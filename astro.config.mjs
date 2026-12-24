@@ -1,10 +1,12 @@
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://www.nexushq.tech',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [react()],
+  integrations: [react(), sitemap()],
   devToolbar: { enabled: false },
   security: {
     // "Nothing is uploaded" is a rule here and not only a sentence: the browser refuses every other address.

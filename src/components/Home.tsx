@@ -110,18 +110,18 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
         {/* Only the left half of the line has writing on it. */}
         <Lens picture={form.picture} box={{ ...box, w: box.w / 2 }} />
         <div className="answers">
-          {bothDates(field.value)!.map((date, i) => (
+          {bothDates(field.value)!.map((date) => (
             <button
               key={date}
               type="button"
-              className={i ? undefined : 'main'}
+
               data-answer={date}
               onClick={() => press(date)}
             >
               {date}
             </button>
           ))}
-          <button type="button" className="quiet" data-answer={UNREADABLE} onClick={() => press(UNREADABLE)}>
+          <button type="button" data-answer={UNREADABLE} onClick={() => press(UNREADABLE)}>
             Can't read it
           </button>
         </div>

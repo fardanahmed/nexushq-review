@@ -1,6 +1,6 @@
 /* Colours are only named here. Amber means doubt and nothing else. On light paper it needs its darker line to be seen. */
 :root {
-  /* The one main button of a screen. */
+  /* The one main button of a page. Answers are all alike: nobody is pushed towards one. */
   --main: #22304f;
   --on-main: #fff;
   --ground: #fff;
@@ -181,10 +181,6 @@ button:hover {
 button:active {
   transform: translateY(1px);
 }
-button.main {
-  background: var(--main);
-  color: var(--on-main);
-}
 ::file-selector-button {
   font: inherit;
   font-weight: 700;
@@ -201,13 +197,6 @@ button.main {
 main:not(:has(.desk)) ::file-selector-button {
   background: var(--main);
   color: var(--on-main);
-}
-button.quiet {
-  border-color: transparent;
-  background: none;
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .answers {
   display: flex;
@@ -256,7 +245,7 @@ button.quiet {
   max-width: none;
 }
 
-/* First screen: the amber question first, then the sentence, then the button. The rest is small. */
+/* First screen: the amber question first, then the sentence. The rest is small. */
 .hero {
   /* As wide as the window has room for, so that the answers stay on the first screen. */
   --sheet: min(46rem, 100vw - 2rem, max(18rem, (100svh - 25rem) / 0.57));
@@ -335,6 +324,7 @@ button.quiet {
     padding-inline: clamp(1rem, 4vw, 3.5rem);
   }
   .hero h1 {
+    font-size: clamp(2rem, 4.4vw - 1rem, 3rem);
     padding-block: clamp(1.25rem, 7vh, 4.5rem) 2rem;
   }
   .works {
@@ -369,6 +359,48 @@ button.quiet {
   .band .answers {
     justify-content: flex-end;
   }
+}
+
+/* No room for three answers in a row: under each other, all as wide as the widest. */
+@media (min-width: 60rem) and (max-width: 88rem) {
+  .band .answers {
+    display: grid;
+    justify-self: end;
+  }
+}
+
+/* Under the first screen, for people who scroll */
+.more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.5rem 3rem;
+  padding: 2rem clamp(1rem, 4vw, 3.5rem) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.more h2 {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.more ul {
+  padding-left: 1.2rem;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.5rem clamp(1rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+footer p {
+  margin: 0;
+}
+footer a {
+  display: inline-block;
+  padding-block: 0.65rem;
 }
 
 /* The one piece of glass: the lens over the value in doubt. A rim, a highlight from the top left, a warm edge from the band. No blur, so a cheap phone does no work. */
