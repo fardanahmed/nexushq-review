@@ -7,12 +7,39 @@ export type Status = 'open' | 'second' | 'differ' | 'done';
 
 const months = 'January February March April May June July August September October November December'.split(' ');
 
+/** `first`: what comes first in the text, when it could have been the other one. */
+export type Day = { y?: number; m: number; d: number; first?: 'day' | 'month' };
+
+/** Every day that a text can mean. Only a date such as 03/04/2026 has two of them. */
+export function days(value: string): Day[] {
+  const text = value.trim();
+  const real = ({ y = 2024, m, d }: Day) =>
+    m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y < 100 ? y + 2000 : y, m, 0)).getUTCDate();
+  const [, y, m, d] = /^(\d{4})-(\d\d?)-(\d\d?)$/.exec(text)?.map(Number) ?? [];
+  if (y) return [{ y, m: m!, d: d! }].filter(real);
+  const [, a, b, c] = /^(\d\d?)[/.-](\d\d?)[/.-](\d{4}|\d\d)$/.exec(text)?.map(Number) ?? [];
+  if (a !== undefined) {
+    if (a === b) return [{ y: c!, m: a, d: a }].filter(real);
+    return [
+      { y: c!, m: b!, d: a, first: 'day' as const },
+      { y: c!, m: a, d: b!, first: 'month' as const },
+    ].filter(real);
+  }
+  // shortcut: English names of months only, others go to a person, add names when somebody needs them
+  const [, before, name, after, year] =
+    /^(\d\d?)?\.?[ -]?([a-z]{3,9})\.?[ -]?(\d\d?)?,?(?:[ -](\d{4}|\d\d))?$/i.exec(text) ?? [];
+  const month = name ? months.findIndex((full) => full.toLowerCase().startsWith(name.toLowerCase())) + 1 : 0;
+  if (!before === !after) return [];
+  return [{ ...(year && { y: Number(year) }), m: month, d: Number(before ?? after) }].filter(real);
+}
+
+export const say = ({ y, m, d }: Day) =>
+  `${d} ${months[m - 1]}${y === undefined ? '' : ` ${String(y).padStart(2, '0')}`}`;
+
 /** 03/04/2026 is two dates. Returns both, or `null` when there is only one way to read it. */
 export function bothDates(value: string): [string, string] | null {
-  const [, a, , b, year] = /^\s*(\d{1,2})([/.-])(\d{1,2})\2(\d{4}|\d{2})\s*$/.exec(value) ?? [];
-  const [x, y] = [Number(a), Number(b)];
-  if (!year || x === y || x < 1 || y < 1 || x > 12 || y > 12) return null;
-  return [`${x} ${months[y - 1]} ${year}`, `${y} ${months[x - 1]} ${year}`];
+  const [one, two] = /^\s*\d+([/.-])\d+\1\d+\s*$/.test(value) ? days(value) : [];
+  return one && two ? [say(one), say(two)] : null;
 }
 
 /** Cut and not rounded: 89.9 % must not look like 90 % beside a limit of 90 %. */
@@ -34,17 +61,7 @@ export function possible(kind: Kind, value: string): boolean {
   if (kind === 'code') return /^(?=.*\d)[A-Z\d]+([-/. ][A-Z\d]+)*$/.test(text);
   if (kind === 'number') return /^[+-]?\d+([ .,'\u00a0]\d+)*$/.test(text);
   if (kind === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
-  const day = (y: number, m: number, d: number) =>
-    m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y < 100 ? y + 2000 : y, m, 0)).getUTCDate();
-  const [, y, m, d] = /^(\d{4})-(\d\d?)-(\d\d?)$/.exec(text)?.map(Number) ?? [];
-  if (y) return day(y, m!, d!);
-  const [, a, b, c] = /^(\d\d?)[/.-](\d\d?)[/.-](\d{4}|\d\d)$/.exec(text)?.map(Number) ?? [];
-  if (a !== undefined) return day(c!, b!, a) || day(c!, a, b!);
-  // shortcut: English names of months only, others go to a person, add names when somebody needs them
-  const [, before, name, after, year] =
-    /^(\d\d?)?\.? ?([a-z]{3,9})\.? ?(\d\d?)?,?(?: (\d{4}|\d\d))?$/i.exec(text) ?? [];
-  const month = name ? months.findIndex((full) => full.toLowerCase().startsWith(name.toLowerCase())) + 1 : 0;
-  return !before !== !after && day(Number(year ?? 2024), month, Number(before ?? after));
+  return days(text).length > 0;
 }
 
 /** Why a person has to look at this field. Empty: nobody has to. `kind` comes from whoever set up the form, never from a guess. */
@@ -215,7 +232,7 @@ export const toJson = (job: Job) =>
   );
 
 /** A spreadsheet runs cells that start with = + - or @. What stands on a page must not do that, plain numbers may stay. */
-const cell = (value: unknown) => {
+export const cell = (value: unknown) => {
   let text = Array.isArray(value) ? value.join(' and ') : String(value ?? '');
   if (/^[=+\-@\t\r]/.test(text) && !/^[+-]?\d+([.,]\d+)?$/.test(text)) text = `'${text}`;
   return /[",\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
@@ -234,6 +251,8 @@ export function toCsv(job: Job): string {
     'checked_at',
     'page',
   ] as const;
-  // The mark at the start tells Excel that this is UTF-8.
-  return `\uFEFF${[columns, ...results(job).map((row) => columns.map((c) => row[c]))].map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
+  return csv([[...columns], ...results(job).map((row) => columns.map((c) => row[c]))]);
 }
+
+/** The mark at the start tells Excel that this is UTF-8. */
+export const csv = (rows: unknown[][]) => `\uFEFF${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;

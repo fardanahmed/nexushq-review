@@ -21,12 +21,27 @@ A field goes to a person when
 
 A field that still waits is in the download without a value.
 
+## Many filled PDF forms into one table
+
+The engine is there, no page uses it yet. `readForms(files)` reads the form fields in the browser, `toTables(forms)` gives one row for each file, `tableCsv` and `xlsx` write the download. Several kinds of forms get a table each.
+
+It looks at the whole column before it asks. A person is asked when
+
+- a date has two meanings and no other form in the stack settles it: 24/03 in one says how 03/04 is meant,
+- an amount has two meanings, 1.234, and the rest of the column doesn't tell,
+- the field says one thing and the page shows another,
+- one value is no date, or no amount, and at least half of the column is.
+
+Empty fields are a list: where, and in which files. Dates become 2026-04-03 and amounts 1050.00, everything else stays as it was typed. A cell that waits for an answer is empty in the download, and the last column says why.
+
+100 forms of 6 fields took 0.6 seconds, and 100 filled forms W-9 (6 pages, 23 fields) 1.4 seconds, in Chromium on one Windows PC.
+
 ## Run it
 
 ```
 pnpm install
 pnpm dev            # http://localhost:4321
-pnpm test           # readers, limit, review
+pnpm test           # readers, limit, review, forms
 pnpm build
 pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium
 ```
@@ -37,17 +52,23 @@ pnpm test:browser   # needs the build, and: pnpm exec playwright install chromiu
 
 ## Where things are
 
-|                                 |                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------- |
-| `src/lib/readers/`              | One file for each reader, all to one shape. What was not given stays `null`.  |
-| `src/lib/review.ts`             | Who is asked, when a field is done, what leaves the desk                      |
-| `src/lib/threshold.ts`          | What a limit costs and what it lets through, also for each kind of field      |
-| `src/components/ReviewDesk.tsx` | The desk. Give it a `reading` and pictures, `onChange` tells what people did. |
-| `src/styles/desk.css`           | All colours are named at the top. Amber means doubt and nothing else.         |
-| `FACTS.md`                      | What the readers really say, with the exact places                            |
+|                                           |                                                                               |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| `src/lib/readers/`                        | One file for each reader, all to one shape. What was not given stays `null`.  |
+| `src/lib/review.ts`                       | Who is asked, when a field is done, what leaves the desk                      |
+| `src/lib/forms.ts`, `table.ts`, `xlsx.ts` | Filled PDF forms, the table with its questions, the Excel file                |
+| `src/lib/threshold.ts`                    | What a limit costs and what it lets through, also for each kind of field      |
+| `src/components/ReviewDesk.tsx`           | The desk. Give it a `reading` and pictures, `onChange` tells what people did. |
+| `src/styles/desk.css`                     | All colours are named at the top. Amber means doubt and nothing else.         |
+| `FACTS.md`                                | What the readers really say, with the exact places                            |
 
 ## What it does not do
 
+- Forms: only PDFs with form fields. No scans, no printed PDFs, no password, no forms of Adobe LiveCycle that have no normal fields.
+- Forms: the page is compared for text fields, not for lists. A date needs an English month name or numbers. Two digits for a year are read as Excel does: 29 is 2029, 30 is 1930.
+- Forms: a wrong name that looks like a name gets through.
+- Forms: a column has the name that the form gives the field, and some forms have names such as `f1_01[0]`.
+- Excel drops the zeros of 00417 when it opens a CSV. The .xlsx keeps them.
 - No storage: close the tab, and answers that were not downloaded are gone. The viewer warns before that.
 - Textract: forms only, not its answers for invoices and identity cards. Azure: not the old 2.x format.
 - PDFs: the first 20 pages. TIFF and HEIC pictures only where the browser can show them.

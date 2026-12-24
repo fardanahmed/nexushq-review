@@ -57,6 +57,10 @@ export function boxAround(points: { x: Json; y: Json }[], size: Size = { width: 
 /** Fields on one line of a form are never at exactly the same height, so 2 % of the page counts as one line. */
 const line = ({ box }: Pick<Field, 'box'>) => (box ? Math.round((box.y + box.h / 2) * 50) : 99);
 
+/** Down the page and from left to right, as people read. Readers have an order of their own. Without a place: last. */
+export const byPlace = (a: Pick<Field, 'page' | 'box'>, b: Pick<Field, 'page' | 'box'>) =>
+  a.page - b.page || line(a) - line(b) || (a.box?.x ?? 0) - (b.box?.x ?? 0);
+
 export function reading(reader: string, pages: Size[], rows: Omit<Field, 'id'>[]): Reading {
   const fields = rows
     .map((row, i) => ({
@@ -67,8 +71,7 @@ export function reading(reader: string, pages: Size[], rows: Omit<Field, 'id'>[]
       // A damaged number must not make a list of a billion pages.
       page: Number.isInteger(row.page) && row.page > 0 && row.page <= 100_000 ? row.page : 1,
     }))
-    // Down the page and from left to right, as people read. Readers have an order of their own. Without a place: last.
-    .sort((a, b) => a.page - b.page || line(a) - line(b) || (a.box?.x ?? 0) - (b.box?.x ?? 0));
+    .sort(byPlace);
   const count = Math.max(1, pages.length, fields.at(-1)?.page ?? 1);
   return { reader, pages: Array.from({ length: count }, (_, i) => pages[i] ?? { width: null, height: null }), fields };
 }
