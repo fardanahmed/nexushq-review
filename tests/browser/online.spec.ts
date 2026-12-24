@@ -26,10 +26,13 @@ for (const path of pages) {
   });
 }
 
-test('who made it, and the code: on the first page only', async ({ page }) => {
+test('what stood here before, the code, and who made it: on the first page only', async ({ page }) => {
   await page.goto('/');
-  const links = page.getByRole('contentinfo').getByRole('link');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('Looking for the booking page for tutors? It is now called Till Paid.');
+  const links = footer.getByRole('link');
   expect(await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([
+    ['Till Paid', 'https://till-paid.vercel.app/'],
     ['Code on GitHub', 'https://github.com/fardanahmed/nexushq-review'],
     ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
   ]);
