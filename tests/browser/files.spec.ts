@@ -257,18 +257,3 @@ test('the threshold page works out each kind for itself, when there is enough of
   await expect(table.getByRole('row', { name: '95 % 60 of 60 (100 %) 0 of 20 (0 %)' })).toBeVisible();
   await expect(page.getByText('Too few for a limit of their own: date (2, 1 wrong).')).toBeVisible();
 });
-
-test('the typeface is one file from our own address, and the header is one row on a phone', async ({ page }) => {
-  const asked: string[] = [];
-  page.on('request', (request) => asked.push(request.url()));
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  const own = new URL(page.url()).origin;
-  expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);
-  expect(asked.filter((url) => url.includes('.woff2'))).toHaveLength(1);
-  expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"'))).toBe(true);
-  const brand = (await page.getByRole('link', { name: 'NexusHQ' }).boundingBox())!;
-  const last = (await page.getByRole('link', { name: 'Find your limit' }).first().boundingBox())!;
-  expect(Math.abs(brand.y + brand.height / 2 - last.y - last.height / 2)).toBeLessThan(4);
-});

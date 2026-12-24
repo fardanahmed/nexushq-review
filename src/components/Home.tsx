@@ -81,10 +81,6 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
   return (
     <div className="hero">
       {sentence}
-      <p className="works">
-        Works with the output of Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain
-        JSON. No sign-up. Nothing is uploaded.
-      </p>
       <div className="document">
         <div className="sheet">
           <img
@@ -106,21 +102,34 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
       </div>
       <div className="band" role="group" aria-label="One value in doubt">
         <p>
-          Not sure: <b>{field.value}</b>
+          <span>
+            Not sure: <b>{field.value}</b>.
+          </span>{' '}
+          <span>Which date is it?</span>
         </p>
         {/* Only the left half of the line has writing on it. */}
         <Lens picture={form.picture} box={{ ...box, w: box.w / 2 }} />
         <div className="answers">
-          {bothDates(field.value)!.map((date) => (
-            <button key={date} type="button" data-answer={date} onClick={() => press(date)}>
+          {bothDates(field.value)!.map((date, i) => (
+            <button
+              key={date}
+              type="button"
+              className={i ? undefined : 'main'}
+              data-answer={date}
+              onClick={() => press(date)}
+            >
               {date}
             </button>
           ))}
-          <button type="button" data-answer={UNREADABLE} onClick={() => press(UNREADABLE)}>
+          <button type="button" className="quiet" data-answer={UNREADABLE} onClick={() => press(UNREADABLE)}>
             Can't read it
           </button>
         </div>
       </div>
+      <p className="works">
+        Works with the output of Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain
+        JSON. No sign-up. Nothing is uploaded.
+      </p>
     </div>
   );
 }

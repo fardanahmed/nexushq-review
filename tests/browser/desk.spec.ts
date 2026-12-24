@@ -262,6 +262,64 @@ test('with the keyboard only, from the first screen to the end', async ({ page }
   await expect(record(page)).toHaveCount(5);
 });
 
+test('light for everyone, also when the computer is set to dark', async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const counter = await context.newPage();
+  /** The share of dark dots in a picture of the window, text and buttons included. */
+  const dark = async () => {
+    const picture = (await page.screenshot()).toString('base64');
+    return counter.evaluate(async (data) => {
+      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const element = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
+      const canvas = element.getContext('2d')!;
+      canvas.drawImage(bitmap, 0, 0);
+      const dots = canvas.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      let count = 0;
+      for (let i = 0; i < dots.length; i += 4) if (dots[i]! + dots[i + 1]! + dots[i + 2]! < 300) count++;
+      return count / (dots.length / 4);
+    }, picture);
+  };
+  for (const path of ['/', '/viewer/', '/threshold/']) {
+    await page.goto(path);
+    expect(await dark(), path).toBeLessThan(0.05);
+  }
+  await open(page);
+  expect(await dark(), 'desk').toBeLessThan(0.05);
+});
+
+test('the first screen: the marked field, the question and one main button, without scrolling', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [1366, 650],
+    [1000, 700],
+    [768, 1024],
+    [360, 740],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
+      await expect(button(page, name), `${name} at ${width}`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.hero button.main')).toHaveCount(1);
+    const [mark, band] = [(await page.locator('.mark').boundingBox())!, (await page.locator('.band').boundingBox())!];
+    expect(mark.y + mark.height, `the mark is not covered at ${width}`).toBeLessThan(band.y);
+    expect(mark.y).toBeGreaterThan(0);
+  }
+});
+
+test('the typeface is one file from our own address, and the header is one row on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  const own = new URL(page.url()).origin;
+  await page.waitForLoadState('networkidle');
+  const asked = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
+  expect(asked.filter((url) => url.includes('.woff2'))).toHaveLength(1);
+  expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);
+  expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"'))).toBe(true);
+  const brand = (await page.getByRole('link', { name: 'NexusHQ' }).boundingBox())!;
+  const last = (await page.getByRole('link', { name: 'Find your limit' }).first().boundingBox())!;
+  expect(Math.abs(brand.y + brand.height / 2 - last.y - last.height / 2)).toBeLessThan(4);
+});
+
 test('on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up', async ({
   browser,
 }) => {

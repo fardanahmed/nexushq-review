@@ -1,19 +1,24 @@
-/* Colours are only named here. Amber means doubt and nothing else. */
+/* Colours are only named here. Amber means doubt and nothing else. On light paper it needs its darker line to be seen. */
 :root {
-  --main: #1e1d1a;
+  /* The one main button of a screen. */
+  --main: #22304f;
   --on-main: #fff;
-  --on-main-soft: #cdcac1;
-  --ground: #f0efeb;
+  --ground: #fff;
   --paper: #fff;
-  --ink: #191815;
-  --soft: #5a5850;
-  --line: #d3d0c7;
-  --edge: #7d7a70;
+  /* The left half of the first screen, and whatever the pointer is on. */
+  --tint: #f1f3f7;
+  --ink: #22304f;
+  --soft: #55617a;
+  --line: #d5dae4;
+  --edge: #76829a;
+  /* Only ever a fill with ink on it, never text. */
   --doubt: #ffb000;
   --doubt-soft: #fff3d1;
+  --doubt-line: #a86400;
   --bad: #b3261e;
   --round: 10px;
-  color-scheme: light;
+  /* `only`: some phones darken light pages by themselves. */
+  color-scheme: only light;
 }
 
 /* Atkinson Hyperlegible Next was made so that letters are not taken for one another. Until it is there, Arial in the same measures, so nothing jumps. */
@@ -141,8 +146,9 @@ main:not(.wide) > :is(p, ul) {
   max-width: 44rem;
 }
 main:not(.wide) h1 {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   margin: 0.5rem 0 1rem;
 }
 
@@ -170,14 +176,38 @@ button {
   cursor: pointer;
 }
 button:hover {
-  background: var(--ground);
+  background: var(--tint);
 }
 button:active {
   transform: translateY(1px);
 }
 button.main {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--main);
+  color: var(--on-main);
+}
+::file-selector-button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 2.75rem;
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+/* Until a file is open, choosing one is the main thing. Then it is the answer. */
+main:not(:has(.desk)) ::file-selector-button {
+  background: var(--main);
+  color: var(--on-main);
+}
+button.quiet {
+  border-color: transparent;
+  background: none;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .answers {
   display: flex;
@@ -200,6 +230,7 @@ button.main {
 }
 .mark.doubt {
   background: color-mix(in srgb, var(--doubt) 22%, transparent);
+  box-shadow: 0 0 0 1px var(--doubt-line);
 }
 .mark:hover {
   box-shadow: 0 0 0 2px var(--edge);
@@ -208,7 +239,8 @@ button.main {
   box-shadow: 0 0 0 3px var(--ink);
 }
 .mark.chosen.doubt {
-  box-shadow: 0 0 0 3px var(--doubt);
+  background: color-mix(in srgb, var(--doubt) 34%, transparent);
+  box-shadow: 0 0 0 3px var(--doubt-line);
 }
 .lens {
   position: relative;
@@ -224,105 +256,118 @@ button.main {
   max-width: none;
 }
 
-/* First screen: the sentence, the document, and one value in doubt across both */
+/* First screen: the amber question first, then the sentence, then the button. The rest is small. */
 .hero {
+  /* As wide as the window has room for, so that the answers stay on the first screen. */
+  --sheet: min(46rem, 100vw - 2rem, max(18rem, (100svh - 25rem) / 0.57));
   display: grid;
   grid-template-columns: 100%;
-  align-content: start;
-}
-.hero h1,
-.works {
-  background: var(--main);
-  margin: 0;
-  padding-inline: clamp(1rem, 4vw, 3.5rem);
+  justify-items: center;
 }
 .hero h1 {
-  color: var(--on-main);
-  font-size: clamp(1.7rem, 7.4vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  padding-block: 1.25rem;
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0;
+  padding: 1.25rem 1rem;
 }
-.works {
-  color: var(--on-main-soft);
-  padding-block: 1.25rem;
-  order: 1;
+.hero h1 span {
+  display: block;
 }
 .document {
   overflow: hidden;
-  /* Low enough for the marked date, which stands at two fifths of the page. */
-  max-height: min(17.5rem, 62vw);
-  padding: 1rem 1rem 0;
+  /* Down to just under the marked date, which stands at two fifths of the page. */
+  height: calc(var(--sheet) * 0.57);
+  padding-inline: 1rem;
 }
 .document .sheet {
-  max-width: 30rem;
-  margin: auto;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+  width: var(--sheet);
+  border: 1px solid var(--line);
 }
 .band {
-  background: var(--doubt);
+  position: relative;
+  width: min(100%, var(--sheet) + 4rem);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
+  gap: 0.75rem 1.5rem;
   align-items: center;
-  padding: 0.75rem 1rem 1rem;
-  position: relative;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--doubt);
 }
 .band p {
   margin: 0;
-  font-size: 1.15rem;
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.band p span {
+  display: inline-block;
 }
 .band .lens {
   flex: 0 1 17rem;
 }
-.band .answers button {
-  padding-inline: 0.55rem;
+.band .answers {
+  justify-content: center;
+}
+.works {
+  margin: 0;
+  max-width: 46rem;
+  padding: 1.25rem 1rem 2rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 @media (min-width: 60rem) {
   .hero {
+    --sheet: min(36rem, 50vw - 4rem);
     min-height: calc(100svh - 3.5rem);
-    align-content: stretch;
     grid-template: minmax(24rem, 1fr) auto minmax(8rem, auto) / 1fr 1fr;
-    background: linear-gradient(90deg, var(--main) 50%, transparent 50%);
+    justify-items: stretch;
+    background: linear-gradient(90deg, var(--tint) 50%, transparent 50%);
   }
   .hero h1,
   .works {
-    background: none;
+    text-align: left;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
   }
   .hero h1 {
-    grid-area: 1 / 1;
     padding-block: clamp(1.25rem, 7vh, 4.5rem) 2rem;
   }
   .works {
     grid-area: 3 / 1;
     align-self: end;
     padding-block: 1.5rem 2rem;
-    max-width: 44rem;
   }
   .document {
     grid-area: 1 / 2 / 4 / 3;
-    max-height: none;
     height: 0;
     min-height: 100%;
     padding: 2rem 2rem 0;
   }
+  .document .sheet {
+    margin: auto;
+  }
   .band {
     grid-area: 2 / 1 / 3 / 3;
+    width: auto;
     margin-left: 22%;
     display: grid;
-    grid-template-columns: auto minmax(12rem, 22rem) 1fr;
+    grid-template-columns: 13rem minmax(12rem, 22rem) 1fr;
     padding: 1.1rem clamp(1rem, 4vw, 3.5rem) 1.1rem 1.6rem;
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.2);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.16);
+  }
+  .band p {
+    text-align: left;
   }
   .band .lens {
     max-width: none;
   }
   .band .answers {
     justify-content: flex-end;
-  }
-  .band .answers button {
-    padding-inline: 0.9rem;
   }
 }
 
@@ -332,8 +377,8 @@ button.main {
   border-radius: 18px;
   box-shadow:
     inset 0 2px 0 rgb(255 255 255 / 0.9),
-    0 0 0 1px rgb(120 80 0 / 0.28),
-    0 10px 26px rgb(70 45 0 / 0.34);
+    0 0 0 1px color-mix(in srgb, var(--doubt-line) 35%, transparent),
+    0 10px 26px color-mix(in srgb, var(--doubt-line) 45%, transparent);
 }
 .band .lens::after {
   content: '';
@@ -343,7 +388,7 @@ button.main {
   pointer-events: none;
   background:
     linear-gradient(135deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 36%),
-    linear-gradient(315deg, rgb(255 176 0 / 0.2), rgb(255 176 0 / 0) 42%);
+    linear-gradient(315deg, color-mix(in srgb, var(--doubt) 20%, transparent), transparent 42%);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.55),
     inset 0 -10px 16px rgb(255 255 255 / 0.3);
@@ -362,8 +407,8 @@ button.main {
     translate: 0 -3px;
     box-shadow:
       inset 0 2px 0 rgb(255 255 255 / 0.9),
-      0 0 0 1px rgb(120 80 0 / 0.28),
-      0 16px 34px rgb(70 45 0 / 0.4);
+      0 0 0 1px color-mix(in srgb, var(--doubt-line) 35%, transparent),
+      0 16px 34px color-mix(in srgb, var(--doubt-line) 55%, transparent);
   }
   .band:hover .lens img {
     scale: 1.04;
@@ -394,11 +439,9 @@ button.main {
 
 /* The desk */
 .opened h1 {
-  background: var(--main);
-  color: var(--on-main);
   font-size: clamp(1rem, 2.4vw, 1.25rem);
   margin: 0;
-  padding: 0.7rem clamp(1rem, 4vw, 3.5rem);
+  padding: 1rem clamp(1rem, 4vw, 3.5rem) 0;
 }
 .intro,
 .opened .desk {
@@ -550,7 +593,7 @@ legend {
   gap: 0.6rem;
 }
 .card.doubt {
-  border-color: var(--doubt);
+  border-color: var(--doubt-line);
   background: var(--doubt-soft);
 }
 .card.spotted {
