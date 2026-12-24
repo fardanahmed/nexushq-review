@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { pages } from './pages.ts';
 
 /** Goes through all pages and states at this width. Nothing may be cut off or reach over the edge. */
 export async function fits(page: Page, width: number) {
@@ -32,7 +33,7 @@ export async function fits(page: Page, width: number) {
   await check('desk');
   await page.getByRole('button', { name: /^Delivered on/ }).click();
   await check('date');
-  for (const path of ['/viewer/', '/threshold/', '/404.html']) {
+  for (const path of [...pages.slice(1), '/404.html']) {
     await page.goto(path);
     await check(path);
   }

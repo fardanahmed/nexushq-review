@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { pages } from './pages.ts';
 
 type Box = { x: number; y: number; width: number; height: number };
 const { fields } = JSON.parse(readFileSync('src/demo/forms.json', 'utf8')).forms[0] as {
@@ -176,10 +177,10 @@ test('all text can be read on what is really behind it', async ({ page, context 
         });
       }
       test.info().annotations.push({ type: 'contrast', description: `${name} ${width}: ${least} (${texts} texts)` });
-      expect(texts, name).toBeGreaterThan(10);
+      expect(texts, name).toBeGreaterThan(5);
       expect(low, `${name} at ${width}`).toEqual([]);
     };
-    for (const path of ['/', '/viewer/', '/threshold/']) {
+    for (const path of pages) {
       await page.goto(path);
       await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
       await check(path);

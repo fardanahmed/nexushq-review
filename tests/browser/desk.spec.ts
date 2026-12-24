@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { pages } from './pages.ts';
 import { fits } from './fits.ts';
 
 const button = (page: Page, name: string | RegExp) =>
@@ -311,7 +312,7 @@ test('light for everyone, also when the computer is set to dark', async ({ page,
       return count / (dots.length / 4);
     }, picture);
   };
-  for (const path of ['/', '/viewer/', '/threshold/']) {
+  for (const path of pages) {
     await page.goto(path);
     expect(await dark(), path).toBeLessThan(0.05);
   }
@@ -386,7 +387,7 @@ test('no fault that axe can find', async ({ page }) => {
       where,
     ).toEqual([]);
   };
-  for (const path of ['/', '/viewer/', '/threshold/', '/404.html']) {
+  for (const path of [...pages, '/404.html']) {
     await page.goto(path);
     await check(path);
   }

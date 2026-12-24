@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import { articles, day, iso } from '../../lib/articles.ts';
+
+// Written this way and not as index.astro: without an article there is no list either.
+export const getStaticPaths = async () => ((await articles()).length ? [{ params: { list: undefined } }] : []);
+const list = await articles();
+---
+
+<Page
+  title="Articles about checking what software has read | NexusHQ"
+  description="What document readers get wrong, how sure is sure enough, and what a person has to see. With our own measurements, and code to try."
+>
+  <h1>Articles</h1>
+  <div class="articles">
+    {
+      list.map(({ path, data }) => (
+        <div>
+          <h2>
+            <a href={path}>{data.title}</a>
+          </h2>
+          <p>{data.description}</p>
+          <p class="by">
+            <time datetime={iso(data.date)}>{day(data.date)}</time>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Page>

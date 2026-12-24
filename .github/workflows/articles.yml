@@ -1,0 +1,17 @@
+name: Articles
+
+# An article appears on its date, and nothing else builds the site on that day.
+on:
+  schedule:
+    - cron: '20 6 * * 2'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -o /dev/null -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK }}

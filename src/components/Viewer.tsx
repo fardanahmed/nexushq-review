@@ -107,7 +107,7 @@ export function Viewer() {
     >
       <div className={`drop ${over ? 'over' : ''}`}>
         <label>
-          <b>{answer ? 'Open another file, or add the page' : 'Choose files'}</b>
+          <b>{answer ? 'Open another file, or add the page' : 'Your files'}</b>
           <input
             type="file"
             multiple

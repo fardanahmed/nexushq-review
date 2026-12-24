@@ -454,6 +454,30 @@ main:not(:has(.desk)) ::file-selector-button {
   }
 }
 
+article,
+.articles {
+  max-width: 44rem;
+}
+:is(article, .articles) h2 {
+  font-size: 1.35rem;
+  margin: 2.25rem 0 0.5rem;
+}
+article ul {
+  padding-left: 1.2rem;
+}
+article li + li {
+  margin-top: 0.5rem;
+}
+/* Two columns of large letters do not fit on a phone: one under the other. */
+@media (max-width: 24rem) {
+  article :is(table, thead, tbody, tr, th, td) {
+    display: block;
+  }
+}
+.by {
+  color: var(--soft);
+}
+
 /* Under the first screen, for people who scroll */
 .more {
   display: grid;

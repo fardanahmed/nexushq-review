@@ -27,8 +27,8 @@ A field that still waits is in the download without a value.
 pnpm install
 pnpm dev            # http://localhost:4321
 pnpm test           # readers, limit, review
-pnpm build
-pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium
+ARTICLES_UNTIL=2100-01-01 pnpm build   # with the articles whose date is still to come
+pnpm test:browser   # needs that build, and: pnpm exec playwright install chromium
 ```
 
 `node scripts/pictures.mjs` makes the picture above and the PNG icon again, from the built page.
@@ -43,6 +43,7 @@ pnpm test:browser   # needs the build, and: pnpm exec playwright install chromiu
 | `src/lib/review.ts`             | Who is asked, when a field is done, what leaves the desk                      |
 | `src/lib/threshold.ts`          | What a limit costs and what it lets through, also for each kind of field      |
 | `src/components/ReviewDesk.tsx` | The desk. Give it a `reading` and pictures, `onChange` tells what people did. |
+| `src/content/articles/`         | One file for each article. It appears on its date.                            |
 | `src/styles/desk.css`           | All colours are named at the top. Amber means doubt and nothing else.         |
 | `FACTS.md`                      | What the readers really say, with the exact places                            |
 

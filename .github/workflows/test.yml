@@ -22,5 +22,7 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm build
+        env:
+          ARTICLES_UNTIL: '2100-01-01'
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:browser

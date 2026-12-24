@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { articles, pages } from './pages.ts';
 
 const SITE = 'https://www.nexushq.tech';
-const pages = ['/', '/viewer/', '/threshold/'];
 
 for (const path of pages) {
   test(`what search engines and chats read: ${path}`, async ({ page, request }) => {
@@ -31,9 +31,10 @@ test('who made it, and the code: on the first page only', async ({ page }) => {
   const links = page.getByRole('contentinfo').getByRole('link');
   expect(await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([
     ['Code on GitHub', 'https://github.com/fardanahmed/nexushq-review'],
+    ['Articles', '/articles/'],
     ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
   ]);
-  for (const path of ['/viewer/', '/threshold/', '/404.html']) {
+  for (const path of [...pages.slice(1), '/404.html']) {
     await page.goto(path);
     await expect(page.locator('footer'), path).toHaveCount(0);
   }
@@ -46,6 +47,43 @@ test('robots.txt leads to the sitemap, the sitemap to every page and to nothing 
   expect(index).toBe(`${SITE}/sitemap-index.xml`);
   const [first] = places(await text(new URL(index).pathname));
   expect(places(await text(new URL(first!).pathname)).sort()).toEqual(pages.map((path) => SITE + path).sort());
+});
+
+test('articles: who wrote it, when and how, the same in the page, the list and the feed', async ({ page, request }) => {
+  const feed = await (await request.get('/rss.xml')).text();
+  for (const path of articles) {
+    await page.goto('/articles/');
+    await page.locator(`main a[href="${path}"]`).click();
+    await expect(page).toHaveURL(path);
+    const title = await page.locator('h1').innerText();
+    const date = await page.locator('time').getAttribute('datetime');
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect([data['@type'], data.headline, data.datePublished, data.mainEntityOfPage]).toEqual([
+      'Article',
+      title,
+      date,
+      SITE + path,
+    ]);
+    await expect(page.locator('main').getByRole('link', { name: data.author.name })).toHaveAttribute(
+      'href',
+      data.author.url,
+    );
+    await expect(page.locator('main')).toContainText('I use AI tools');
+    expect(await page.title()).toBe(`${title} | NexusHQ`);
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+    expect(feed).toContain(`<link>${SITE}${path}</link>`);
+    expect(feed).toContain(`<pubDate>${new Date(date!).toUTCString()}</pubDate>`);
+    // Links to our own pages have to lead somewhere. The others are checked by hand: their servers may be slow.
+    for (const href of await page
+      .locator('main a[href^="/"]')
+      .evaluateAll((all) => all.map((a) => a.getAttribute('href')!)))
+      expect((await request.get(href)).status(), href).toBe(200);
+  }
+  const broken = await page.evaluate(
+    (xml) => !!new DOMParser().parseFromString(xml, 'text/xml').querySelector('parsererror'),
+    feed,
+  );
+  expect(broken).toBe(false);
 });
 
 test('a missing page is not for search engines', async ({ page }) => {

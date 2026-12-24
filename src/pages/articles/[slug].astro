@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { articles, day, iso } from '../../lib/articles.ts';
+
+export const getStaticPaths = async () =>
+  (await articles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+const { article } = Astro.props;
+const { title, description, date } = article.data;
+const { Content } = await render(article);
+const author = { '@type': 'Person', name: 'Fardan Ahmed Khan', url: 'https://fardanahmed.github.io/about/' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: iso(date),
+  image: new URL('/og.png', Astro.site).href,
+  mainEntityOfPage: new URL(article.path, Astro.site).href,
+  author,
+};
+---
+
+<Page title={`${title} | NexusHQ`} description={description} article>
+  <article>
+    <h1>{title}</h1>
+    <p class="by">
+      <a href={author.url}>{author.name}</a>, <time datetime={iso(date)}>{day(date)}</time>
+    </p>
+    <Content />
+    <p class="by">I use AI tools for code and text. What is described here was run, and the code is linked.</p>
+    <p><a href="/articles/">All articles</a></p>
+  </article>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</Page>
