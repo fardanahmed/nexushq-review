@@ -1,0 +1,285 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { fits } from './fits.ts';
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' });
+const input = (page: Page) => page.getByLabel('What does it say?');
+const record = (page: Page) => page.locator('.record li');
+
+async function open(page: Page, answer = '3 April 2026') {
+  await page.goto('/');
+  await page.waitForFunction(() => window.ready);
+  await button(page, answer).click();
+  await expect(page.getByRole('region', { name: 'Review desk' })).toBeVisible();
+}
+async function download(page: Page, name: string) {
+  const [file] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+  return readFileSync(await file.path(), 'utf8');
+}
+
+test('the first answer opens the desk, and "back" leads where the visitor came from', async ({ page }) => {
+  await page.goto('/threshold/');
+  await page.getByRole('link', { name: 'NexusHQ' }).click();
+  await page.waitForFunction(() => window.ready);
+  await button(page, '4 March 2026').click();
+  await expect(record(page)).toHaveText([
+    /Person 1, Delivered on: corrected, from “?03\/04\/2026”? to “?4 March 2026”?/,
+  ]);
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Receiver');
+  await input(page).press('Enter');
+  await expect(record(page)).toHaveCount(2);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/threshold\/$/);
+});
+
+test('"Can\'t read it" on the first screen is an answer too', async ({ page }) => {
+  await open(page, "Can't read it");
+  await expect(record(page)).toHaveText([/Delivered on: can't be read/]);
+});
+
+test('a press before the script is there is not lost', async ({ page }) => {
+  let go = () => {};
+  const wait = new Promise<void>((done) => (go = done));
+  await page.route('**/_astro/*.js', async (route) => (await wait, route.continue()));
+  await page.goto('/', { waitUntil: 'commit' });
+  await button(page, '3 April 2026').click();
+  await expect(page.getByRole('region', { name: 'Review desk' })).toHaveCount(0);
+  go();
+  await expect(record(page)).toHaveText([/Delivered on: corrected/]);
+});
+
+test("accept, correct, can't read, spot check, and what is downloaded", async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('heading', { name: '5 fields need a person, 1 done' })).toBeVisible();
+  await expect(page.getByText('Not sure: the reader says 64 %.')).toBeVisible();
+  await expect(input(page)).toBeFocused();
+
+  // Before anything is finished: what waits has no value in the file.
+  const early = JSON.parse(await download(page, 'Download JSON'));
+  expect(early.fields.find((f: { name: string }) => f.name === 'Signature')).toMatchObject({
+    value: null,
+    state: 'waits for a person',
+    read: 'A. Leman',
+  });
+  await expect(page.getByText('4 fields still wait.')).toBeVisible();
+
+  await input(page).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Receiver: accepted.');
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Parcels');
+  await expect(page.getByText('Spot check.', { exact: false }).first()).toBeVisible();
+  await expect(input(page)).toHaveValue('29');
+  await page.keyboard.type('24');
+  await expect(button(page, 'Save correction')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Parcels: corrected to 24.');
+  await expect(page.getByText('Spot checks: 1 looked at, 1 was wrong.')).toContainText(
+    'The reader was sure and still wrong',
+  );
+
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Signature');
+  await button(page, "Can't read it").click();
+  await expect(page.getByText('Not sure: this is not a time.')).toBeVisible();
+  await page.keyboard.type('09:40');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Nothing is left to check.')).toBeFocused();
+  await expect(page.getByText(/still wait/)).toHaveCount(0);
+
+  const file = JSON.parse(await download(page, 'Download JSON'));
+  const fields = Object.fromEntries(
+    file.fields.map((f: { name: string; value: string; state: string }) => [f.name, [f.value, f.state]]),
+  );
+  expect(fields).toMatchObject({
+    Receiver: ['Sam Rehman', 'accepted'],
+    Parcels: ['24', 'corrected'],
+    'Delivered on': ['3 April 2026', 'corrected'],
+    Signature: [null, "can't be read"],
+    Time: ['09:40', 'corrected'],
+    Weight: ['62.5 kg', 'not checked by a person'],
+  });
+  expect(file.spot_checks).toEqual({ looked_at: 1, wrong: 1 });
+  expect(file.changes).toHaveLength(5);
+  const csv = await download(page, 'Download CSV');
+  expect(csv.split('\r\n')[4]).toMatch(/^Parcels,24,corrected,spot check,29,0\.89,Person 1,/);
+});
+
+test('an answer can be changed, and both stay in the record', async ({ page }) => {
+  await open(page);
+  await button(page, /^Delivered on/).click();
+  await button(page, '4 March 2026').click();
+  await expect(record(page)).toHaveCount(2);
+  await expect(button(page, /^Delivered on 4 March 2026/)).toBeVisible();
+
+  // Looking at it again and pressing Enter keeps the correction, and writes nothing down.
+  await button(page, /^Delivered on/).click();
+  await expect(input(page)).toHaveValue('4 March 2026');
+  await expect(page.getByText('corrected by Person 1')).toBeVisible();
+  await expect(button(page, 'Keep it')).toBeVisible();
+  await input(page).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Delivered on: no change.');
+  await expect(record(page)).toHaveCount(2);
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Signature');
+});
+
+test('two people: not done after one, not done by the same person, done when they agree', async ({ page }) => {
+  await open(page);
+  await button(page, /^Weight/).click();
+  await page.getByText('Set up this field').click();
+  await page.getByLabel('Two people have to check this field').check();
+  await input(page).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Weight: accepted. A second person has to check it too.');
+  await expect(button(page, /^Weight/)).toContainText('waits for a second person');
+
+  // The rest, by the same person.
+  for (let n = 0; n < 4; n++) await input(page).press('Enter');
+  await expect(page.getByText('1 field waits for a second person.')).toBeVisible();
+  // The place for the name has opened by itself.
+  await page.getByLabel('Checked by').fill('Person 2');
+  await button(page, /^Weight/).click();
+  await expect(page.getByText('You do not see the answer')).toBeVisible();
+  await expect(input(page)).toHaveValue('62.5 kg');
+  await input(page).fill('52.5 kg');
+  await input(page).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Weight: corrected to 52.5 kg. The two answers differ.');
+  await expect(page.getByText('The answers differ: Person 1: 62.5 kg, Person 2: 52.5 kg.')).toBeVisible();
+  await input(page).fill('62.5 kg');
+  await input(page).press('Enter');
+  await expect(page.getByText('Nothing is left to check.')).toBeVisible();
+  const { fields } = JSON.parse(await download(page, 'Download JSON'));
+  expect(fields.find((f: { name: string }) => f.name === 'Weight')).toMatchObject({
+    value: '62.5 kg',
+    checked_by: ['Person 1', 'Person 2'],
+  });
+});
+
+test('the limit, the spot checks and the kind of a field decide who is asked', async ({ page }) => {
+  await open(page);
+  await page.getByText('Person 1 checks everything below 80 %').click();
+  await page.getByLabel('A person checks everything below').fill('90');
+  await expect(page.getByRole('heading', { name: '7 fields need a person, 1 done' })).toBeVisible();
+  await page.getByLabel('A person checks everything below').fill('');
+  await expect(page.getByRole('heading', { name: '11 fields need a person, 1 done' })).toBeVisible();
+  await page.getByLabel('A person checks everything below').fill('0');
+  await page.getByLabel('Spot checks').selectOption('0');
+  // The date can be read both ways, and 09:90 is no time.
+  await expect(page.getByRole('heading', { name: '2 fields need a person, 1 done' })).toBeVisible();
+  await button(page, /^Weight/).click();
+  await page.getByText('Set up this field').click();
+  await page.getByLabel('This field is').selectOption('number');
+  await expect(page.getByText('Not sure: this is not a number.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '3 fields need a person, 1 done' })).toBeVisible();
+});
+
+test('another form starts from the beginning', async ({ page }) => {
+  await open(page);
+  await page.getByLabel(/^Form/).selectOption('Visitor survey');
+  await expect(page.getByText('Nothing yet.')).toBeVisible();
+  await expect(page.getByText('picked by us')).toHaveCount(0);
+  await expect(button(page, /^Age al/)).toBeVisible();
+});
+
+test('choosing a field shows its place, on the page and in the list', async ({ page }) => {
+  await open(page);
+  const mark = page.locator('.mark.chosen');
+  const place = async () => {
+    const [sheet, box] = [(await page.locator('.sheet').boundingBox())!, (await mark.boundingBox())!];
+    return (box.y - sheet.y) / sheet.height;
+  };
+  const { fields } = JSON.parse(readFileSync('src/demo/forms.json', 'utf8')).forms[0];
+  const y = (name: string) => fields.find((f: { name: string }) => f.name === name).box.y;
+  expect(await place()).toBeCloseTo(y('Receiver'), 2);
+  await button(page, /^Carrier/).click();
+  await expect(mark).toBeInViewport({ ratio: 1 });
+  expect(await place()).toBeCloseTo(y('Carrier'), 2);
+  // A press on the page chooses the field in the list.
+  await page.locator('.mark').first().click();
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Delivery note no.');
+});
+
+test('with the keyboard only, from the first screen to the end', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.ready);
+  const tabTo = async (name: string) => {
+    for (let n = 0; n < 15; n++) {
+      await page.keyboard.press('Tab');
+      if ((await page.evaluate(() => document.activeElement?.textContent)) === name) return;
+    }
+    throw new Error(`Tab never reached "${name}"`);
+  };
+  await tabTo("Can't read it");
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('24');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Signature');
+  await tabTo("Can't read it");
+  await page.keyboard.press('Enter');
+  await expect(input(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Nothing is left to check.')).toBeFocused();
+  await expect(record(page)).toHaveCount(5);
+});
+
+test('on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.waitForFunction(() => window.ready);
+  for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
+    await expect(button(page, name)).toBeInViewport({ ratio: 1 });
+  await button(page, '3 April 2026').tap();
+  // From the last field it goes on with the first one, further up. That must not end up behind the page.
+  await button(page, /^Time/).tap();
+  for (const next of ['Time', 'Receiver', 'Parcels', 'Signature']) {
+    const heading = page.getByRole('heading', { level: 3, name: next });
+    await expect(heading).toBeFocused();
+    await expect(page.locator('.mark.chosen')).toBeInViewport({ ratio: 1 });
+    const [paper, card] = [(await page.locator('.paper').boundingBox())!, (await heading.boundingBox())!];
+    expect(paper.y).toBeGreaterThanOrEqual(0);
+    expect(card.y).toBeGreaterThanOrEqual(paper.y + paper.height);
+    const accept = button(page, 'Accept');
+    await expect(accept).toBeInViewport({ ratio: 1 });
+    await accept.tap();
+  }
+  await expect(page.getByText('Nothing is left to check.')).toBeInViewport();
+  await context.close();
+});
+
+test('320 px: nothing is cut off, nothing scrolls sideways', async ({ page }) => fits(page, 320));
+
+test('no fault that axe can find', async ({ page }) => {
+  const check = async (where: string) => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
+      where,
+    ).toEqual([]);
+  };
+  for (const path of ['/', '/viewer/', '/threshold/', '/404.html']) {
+    await page.goto(path);
+    await check(path);
+  }
+  await open(page);
+  await page.locator('.settings summary').click();
+  await page.getByText('Set up this field').click();
+  await check('desk');
+  await button(page, /^Delivered on/).click();
+  await check('done');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the pages say what they are', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      "Your AI reads the document. A person checks only what it wasn't sure about.",
+    );
+    await page.goto('/viewer/');
+    await expect(page.locator('noscript p')).toBeVisible();
+    await page.goto('/threshold/');
+    await expect(page.getByRole('row', { name: '80 % 28 of 54 (52 %) 4 of 26 (15 %)' })).toBeVisible();
+  });
+});

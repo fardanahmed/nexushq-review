@@ -1,0 +1,35 @@
+---
+import '../styles/desk.css';
+const { title, description, wide = false } = Astro.props as { title: string; description: string; wide?: boolean };
+const pages = [
+  ['/viewer/', 'Your own file'],
+  ['/threshold/', 'Find your limit'],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="brand" href="/">NexusHQ</a>
+      <nav aria-label="Pages">
+        {
+          pages.map(([href, name]) => (
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+              {name}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="main" class={wide ? 'wide' : ''}><slot /></main>
+  </body>
+</html>

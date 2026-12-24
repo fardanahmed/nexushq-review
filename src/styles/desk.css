@@ -1,0 +1,592 @@
+/* Colours are only named here. Amber means doubt and nothing else. */
+:root {
+  --main: #0e4b43;
+  --on-main: #fff;
+  --on-main-soft: #a6dccd;
+  --ground: #eef2f0;
+  --paper: #fff;
+  --ink: #14201d;
+  --soft: #51615c;
+  --line: #c9d3cf;
+  --edge: #74827d;
+  --doubt: #ffb000;
+  --doubt-soft: #fff3d1;
+  --spot: #0b6bcb;
+  --good: #0a6b48;
+  --bad: #b3261e;
+  --round: 10px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    100%/1.5 system-ui,
+    'Segoe UI',
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  z-index: 9;
+  background: var(--paper);
+  padding: 0.75rem 1rem;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.25rem clamp(1rem, 4vw, 3.5rem);
+}
+header a {
+  display: inline-block;
+  padding: 0.65rem 0;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+nav [aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+main:not(.wide) {
+  max-width: 82rem;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 4rem;
+}
+main:not(.wide) > :is(p, ul) {
+  max-width: 44rem;
+}
+main:not(.wide) h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 1rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input:not([type='checkbox'], [type='file']),
+textarea {
+  min-height: 2.75rem;
+  max-width: 100%;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 0.45rem 0.8rem;
+}
+button {
+  border-color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--ground);
+}
+button:active {
+  transform: translateY(1px);
+}
+button.main {
+  background: var(--ink);
+  color: var(--paper);
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The page, the marks on it, and the part of it that is shown large */
+.sheet {
+  position: relative;
+}
+.sheet img {
+  width: 100%;
+  height: auto;
+}
+.mark {
+  position: absolute;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.mark.doubt {
+  background: color-mix(in srgb, var(--doubt) 22%, transparent);
+}
+.mark:hover {
+  box-shadow: 0 0 0 2px var(--edge);
+}
+.mark.chosen {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.mark.chosen.doubt {
+  box-shadow: 0 0 0 3px var(--doubt);
+}
+.lens {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  border: 1.5px solid var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
+}
+.lens img {
+  position: absolute;
+  max-width: none;
+}
+
+/* First screen: the sentence, the document, and one value in doubt across both */
+.hero {
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: start;
+}
+.hero h1,
+.works {
+  background: var(--main);
+  margin: 0;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+.hero h1 {
+  color: var(--on-main);
+  font-size: clamp(1.7rem, 7.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  padding-block: 1.25rem;
+}
+.hero h1 span {
+  color: var(--on-main-soft);
+}
+.works {
+  color: var(--on-main-soft);
+  padding-block: 1.25rem;
+  order: 1;
+}
+.document {
+  overflow: hidden;
+  /* Low enough for the marked date, which stands at two fifths of the page. */
+  max-height: min(17.5rem, 62vw);
+  padding: 1rem 1rem 0;
+}
+.document .sheet {
+  max-width: 30rem;
+  margin: auto;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+}
+.band {
+  background: var(--doubt);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem 1rem;
+  position: relative;
+}
+.band p {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.band .lens {
+  flex: 0 1 17rem;
+}
+.band .answers button {
+  padding-inline: 0.55rem;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    min-height: calc(100svh - 3.5rem);
+    align-content: stretch;
+    grid-template: minmax(24rem, 1fr) auto minmax(8rem, auto) / 1fr 1fr;
+    background: linear-gradient(90deg, var(--main) 50%, transparent 50%);
+  }
+  .hero h1,
+  .works {
+    background: none;
+  }
+  .hero h1 {
+    grid-area: 1 / 1;
+    padding-block: clamp(1.25rem, 7vh, 4.5rem) 2rem;
+  }
+  .works {
+    grid-area: 3 / 1;
+    align-self: end;
+    padding-block: 1.5rem 2rem;
+    max-width: 44rem;
+  }
+  .document {
+    grid-area: 1 / 2 / 4 / 3;
+    max-height: none;
+    height: 0;
+    min-height: 100%;
+    padding: 2rem 2rem 0;
+  }
+  .band {
+    grid-area: 2 / 1 / 3 / 3;
+    margin-left: 22%;
+    display: grid;
+    grid-template-columns: auto minmax(12rem, 22rem) 1fr;
+    padding: 1.1rem clamp(1rem, 4vw, 3.5rem) 1.1rem 1.6rem;
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.2);
+  }
+  .band .lens {
+    max-width: none;
+  }
+  .band .answers {
+    justify-content: flex-end;
+  }
+  .band .answers button {
+    padding-inline: 0.9rem;
+  }
+}
+
+/* The desk */
+.opened h1 {
+  background: var(--main);
+  color: var(--on-main);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  margin: 0;
+  padding: 0.7rem clamp(1rem, 4vw, 3.5rem);
+}
+.opened h1 span {
+  color: var(--on-main-soft);
+}
+.intro,
+.opened .desk {
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1rem;
+}
+.intro p {
+  margin: 0;
+  color: var(--soft);
+  flex: 1 1 20rem;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+.settings {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  padding-block: 0.65rem;
+  min-height: 2.75rem;
+}
+.settings summary {
+  font-weight: 700;
+}
+.settings > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding-bottom: 0.9rem;
+}
+.intro label,
+.settings label,
+.card label {
+  min-width: 0;
+  max-width: 100%;
+}
+.settings input {
+  width: 9rem;
+}
+.settings input[type='number'] {
+  width: 5rem;
+}
+.keys {
+  margin: 0 0 0.6rem;
+  color: var(--soft);
+}
+.paper {
+  overflow: auto;
+  max-height: 34svh;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.fields h2 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.fields h2:first-child {
+  margin-top: 0;
+}
+.fields ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 0.6rem 0.25rem;
+}
+.field:hover {
+  background: var(--paper);
+}
+.name {
+  color: var(--soft);
+  grid-column: 1;
+}
+.value {
+  grid-column: 1;
+  font-weight: 600;
+}
+.field .state {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  max-width: 9rem;
+  text-align: right;
+}
+.state {
+  color: var(--soft);
+}
+.state.done {
+  color: var(--good);
+}
+.spot {
+  color: var(--spot);
+}
+.card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--round);
+  padding: 1rem;
+  margin-block: 0.25rem 0.75rem;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 0.6rem;
+}
+.card.doubt {
+  border-color: var(--doubt);
+  background: var(--doubt-soft);
+}
+.card.spotted {
+  border-color: var(--spot);
+}
+.card :is(h3, p) {
+  margin: 0;
+}
+.card h3 {
+  font-size: 1.25rem;
+}
+.card input:not([type='checkbox']) {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+}
+.card .lens {
+  max-width: 34rem;
+}
+.tick {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.tick input {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  accent-color: var(--ink);
+}
+.end {
+  font-weight: 700;
+  color: var(--good);
+}
+.spots {
+  border-left: 4px solid var(--spot);
+  padding-left: 0.8rem;
+}
+.record {
+  color: var(--soft);
+}
+.record li {
+  padding-block: 0.25rem;
+}
+.record + .answers,
+.fields p + .answers {
+  margin-top: 1rem;
+}
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* On a phone the page stays on top while the fields move under it. Not with large letters: there is no room for both. */
+@media (max-width: 59.99rem) and (min-height: 40rem) and (min-width: 20rem) {
+  .page:has(.paper) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ground);
+    padding-block: 0.5rem;
+  }
+  .fields :is(h2, h3, button, input, summary, .card, .end) {
+    scroll-margin-top: 38svh;
+  }
+}
+@media (min-width: 60rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.25rem 2.5rem;
+  }
+  .settings {
+    grid-column: 1 / 3;
+  }
+  .page {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+  .paper {
+    max-height: calc(100svh - 2rem);
+  }
+}
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
+
+/* The viewer and the threshold page */
+.drop {
+  border: 2px dashed var(--edge);
+  border-radius: var(--round);
+  background: var(--paper);
+  padding: 1rem;
+  margin-block: 1rem;
+}
+.drop.over {
+  border-color: var(--ink);
+  border-style: solid;
+}
+.drop b,
+.drop input {
+  display: block;
+  max-width: 100%;
+}
+.drop input {
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+}
+.drop p {
+  margin: 0;
+}
+.problem {
+  color: var(--bad);
+  font-weight: 600;
+}
+.threshold {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  grid-template-columns: 100%;
+}
+.threshold textarea {
+  width: 100%;
+  font-family: ui-monospace, Consolas, monospace;
+  margin-top: 0.4rem;
+}
+.warning {
+  border-left: 4px solid var(--ink);
+  padding-left: 0.8rem;
+  margin-top: 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  background: var(--paper);
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  overflow-wrap: normal;
+}
+@media (min-width: 60rem) {
+  .threshold {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background 0.12s;
+  }
+}

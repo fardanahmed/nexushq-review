@@ -21,15 +21,17 @@ const forms = {
     'Northfield Paper (made up)',
     [
       ['Delivery note no.', 'DN-20417', 'Type', 1],
-      ['Date', '14 Oct 2026', 'Marker', 1],
-      ['Deliver to', 'Unit 4, Mill Lane, Westbury', 'Pen', 2],
-      ['Article', 'Copy paper A4, 80 g', 'Type', 1],
-      ['Boxes', '24', 'Pen', 1],
-      ['Weight in kg', '318.5', 'Marker', 1],
       ['Order no.', 'PO-7731', 'Type', 1],
-      ['Condition on arrival', '2 boxes wet, taken back', 'Quick', 2],
-      ['Received by', 'M. Okafor', 'Quick', 1],
-      ['Time', '09:40', 'Pen', 1],
+      ['Receiver', 'Sam Rehman', 'Marker', 2],
+      // Two dates in one: 3 April and 4 March.
+      ['Parcels', '24', 'Pen', 1],
+      ['Delivered on', '03/04/2026', 'Marker', 1],
+      ['Goods', 'Copy paper A4', 'Type', 1],
+      ['Weight', '62.5 kg', 'Type', 1],
+      ['Signature', 'S. Rehman', 'Quick', 1],
+      ['Time', '09:40', 'Marker', 1],
+      ['Carrier', 'Blue Van Couriers', 'Type', 1],
+      ['Route', 'North 7', 'Type', 1],
     ],
   ],
   'sign-up-sheet': [
@@ -112,7 +114,7 @@ const forms = {
 };
 
 const page = ([title, from, rows], seed) => `<!doctype html><meta charset=utf-8><style>${fonts}
-body{margin:0;background:#fff}main{box-sizing:border-box;width:900px;height:1160px;padding:64px 70px;font:19px Arial,sans-serif;color:#222;background:#fbfaf5;transform:rotate(${[0.35, -0.3, 0.2, -0.15, 0.4, -0.35][seed]}deg) scale(1.01)}
+body{margin:0;background:#fff}main{box-sizing:border-box;width:900px;height:1160px;padding:64px 70px;font:19px Arial,sans-serif;color:#222;background:#fbfaf5;transform:rotate(${[0.1, -0.3, 0.2, -0.15, 0.4, -0.35][seed]}deg) scale(1.01)}
 h1{margin:0 0 4px;font-size:38px}.from{margin:0 0 34px;font-size:19px}dl{display:grid;grid-template-columns:1fr 1fr;gap:30px 34px;margin:0}
 .wide{grid-column:span 2}dt{font-size:17px;margin-bottom:5px}dd{margin:0;height:52px;padding:0 10px;border-bottom:2px solid #777;line-height:52px;white-space:nowrap;color:#1d2a66}
 .Type{font-family:Type;font-size:27px;color:#222}.Pen{font-family:Pen;font-size:37px}.Marker{font-family:Marker;font-size:29px}.Quick{font-family:Quick;font-size:24px}
@@ -120,14 +122,14 @@ h1{margin:0 0 4px;font-size:38px}.from{margin:0 0 34px;font-size:19px}dl{display
 <main><h1>${title}</h1><p class=from>${from}</p><dl>${rows.map(([name, value, pen, wide]) => `<div class="${wide === 2 ? 'wide' : ''}"><dt>${name}</dt><dd class=${pen}>${value}</dd></div>`).join('')}</dl><p class=note>Made-up form for a demo. No real person, company or order.</p></main>`;
 
 /** Grey spots and a light shadow, the same ones every time. */
-const wear = (seed) => {
+const wear = ([seed, spots]) => {
   let n = seed * 7919 + 17;
   const next = () => (n = (n * 48271) % 2147483647) / 2147483647;
   const sheet = document.createElement('canvas');
   Object.assign(sheet, { width: 1800, height: 2320 });
   sheet.style.cssText = 'position:absolute;inset:0;width:900px;height:1160px';
   const pen = sheet.getContext('2d');
-  for (let i = 0; i < 5200; i++) {
+  for (let i = 0; i < spots; i++) {
     pen.fillStyle = `rgba(60,60,60,${next() * 0.4})`;
     pen.fillRect(next() * 1800, next() * 2320, 1 + next() * 2.5, 1 + next() * 2.5);
   }
@@ -157,7 +159,8 @@ for (const [i, [id, form]] of Object.entries(forms).entries()) {
   await tab.setContent(page(form, i));
   await tab.evaluate(() => document.fonts.ready);
   const places = await tab.$$eval('dd', (all) => all.map((dd) => dd.getBoundingClientRect().toJSON()));
-  await tab.evaluate(wear, i + 1);
+  // The first sheet is a clean one, the others have been in a bag.
+  await tab.evaluate(wear, [i + 1, i ? 5200 : 600]);
   const png = await tab.screenshot();
   const { data } = await worker.recognize(png, {}, { blocks: true, tsv: true });
   const found = data.blocks
@@ -218,6 +221,8 @@ for (const [i, [id, form]] of Object.entries(forms).entries()) {
     ),
   );
 }
+// Shown second: it has the best mistake. It is made last, because the wear of a sheet depends on its turn.
+demo.splice(1, 0, demo.pop());
 writeFileSync(
   new URL('src/demo/forms.json', root),
   JSON.stringify(

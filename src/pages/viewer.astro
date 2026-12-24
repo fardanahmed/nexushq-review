@@ -1,0 +1,28 @@
+---
+import { Viewer } from '../components/Viewer.tsx';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Open your own file | NexusHQ"
+  description="Open the JSON of Textract, Azure Document Intelligence, Google Document AI or Tesseract beside the page it came from, and check the fields that were not sure. Files stay in your browser."
+>
+  <h1>Open your own file</h1>
+  <p>
+    The answer of your reader, and the page it read. Both are opened by your browser and stay on your computer: nothing
+    is uploaded.
+  </p>
+  <Viewer client:load />
+  <noscript><p>This page opens files with JavaScript, in your browser. It needs JavaScript to be on.</p></noscript>
+  <h2>What it opens</h2>
+  <ul>
+    <li>Amazon Textract: the answer of AnalyzeDocument, with forms</li>
+    <li>Azure Document Intelligence, version 3 or 4: documents, and key-value pairs</li>
+    <li>Google Document AI: entities, and form fields</li>
+    <li>Tesseract: the JSON of Tesseract.js, or the TSV of the command line. For its JSON, add the very picture it read: it counts in pixels. It knows words, not fields.</li>
+    <li>
+      Plain JSON: <code>{'{"fields": [{"name": "Total", "value": "612.00", "confidence": 0.93}]}'}</code>, or just{' '}
+      <code>{'{"Total": "612.00"}'}</code>
+    </li>
+  </ul>
+</Page>

@@ -239,17 +239,20 @@ test('Tesseract: the words of the delivery note, with and without the size of th
   const known = read(source, { width: 1800, height: 2320 });
   assert.equal(known.reader, 'Tesseract');
   const number = (r: Reading) => r.fields.find((f) => f.value === 'DN-20417')!;
-  near(number(known).confidence, 0.88);
+  near(number(known).confidence, 0.87);
   // The table of the command line says the same about the same page.
   assert.deepEqual(table.pages, [{ width: 1800, height: 2320 }]);
   // Tesseract.js cuts the number to whole percents, the table has all of it.
-  assert.equal(Math.floor(number(table).confidence! * 100), 88);
+  assert.equal(Math.floor(number(table).confidence! * 100), 87);
   at(number(table), ...Object.values(number(known).box!));
   assert.equal(table.fields.length, known.fields.length);
   // Places in pixels are worth nothing without the picture: shown as not given, not as a wrong place.
   assert.ok(read(source).fields.every((f) => f.box === null && f.confidence !== null));
-  // The picture of another page: a box that does not fit on it is not shown.
-  assert.ok(read(source, { width: 300, height: 300 }).fields.some((f) => f.box === null));
+  assert.equal(known.note, undefined);
+  // A smaller copy: some words would still fit on it, in the wrong places. So none is shown, and it says why.
+  const small = read(source, { width: 1100, height: 1418 });
+  assert.ok(small.fields.every((f) => f.box === null));
+  assert.match(small.note!, /the very picture that it read/);
   assert.equal(
     json({ jobId: 'a', data: { words: [{ text: 'old', confidence: 50, bbox: {} }] } }).fields[0]!.name,
     'Word 1',
@@ -326,6 +329,11 @@ test('a wrong file gets a plain sentence', () => {
   says({ text: 'a', blocks: null }, /found no words.*blocks: true/);
   says('level\tpage_num\tblock_num\n1\t1\t0', /found no words/);
   says('level\tpage_num\tconf\ttext\n5\t1\t95\t ', /found no words/);
+});
+
+test('a damaged page number does not make a billion pages', () => {
+  const wild = read(JSON.stringify({ fields: [{ name: 'a', value: 'b', page: 1_000_000_000 }] }));
+  assert.deepEqual([wild.pages.length, wild.fields[0]!.page], [1, 1]);
 });
 
 test('broken answers never crash a reader', () => {

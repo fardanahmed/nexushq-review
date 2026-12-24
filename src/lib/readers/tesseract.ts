@@ -24,6 +24,10 @@ export function readTesseract(json: Json, picture?: Size): Reading {
     .flatMap((block) => list(block.paragraphs))
     .flatMap((paragraph) => list(paragraph.lines))
     .map((line) => list(line.words));
+  const all = lines.length ? lines.flat() : list(data.words);
+  // A smaller copy of the page: some words would still land on it, in the wrong places.
+  const fits = !picture || !all.some(({ bbox }) => bbox?.x1 > picture.width! || bbox?.y1 > picture.height!);
+  const size = (fits && picture) || { width: null, height: null };
   // Version 5 and older had all words in one list as well.
   const rows = (lines.length ? lines : [list(data.words)]).flatMap((line, l) =>
     line.map((word, w) => ({
@@ -37,7 +41,7 @@ export function readTesseract(json: Json, picture?: Size): Reading {
               { x: word.bbox.x0, y: word.bbox.y0 },
               { x: word.bbox.x1, y: word.bbox.y1 },
             ],
-            picture ?? { width: null, height: null },
+            size,
           )
         : null,
     })),
@@ -47,7 +51,12 @@ export function readTesseract(json: Json, picture?: Size): Reading {
       `${nothing} With tesseract.js 6 and newer, ask for the words: recognize(picture, {}, { blocks: true }).`,
     );
   }
-  return reading('Tesseract', picture ? [picture] : [], rows);
+  return {
+    ...reading('Tesseract', picture ? [picture] : [], rows),
+    note: fits
+      ? undefined
+      : 'The places do not fit on this picture. Tesseract.js counts in pixels, so add the very picture that it read, in the same size.',
+  };
 }
 
 /**

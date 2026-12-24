@@ -14,135 +14,279 @@
     {
      "name": "Delivery note no.",
      "value": "DN-20417",
-     "confidence": 0.88,
+     "confidence": 0.87,
      "page": 1,
      "box": {
-      "x": 0.0759,
-      "y": 0.1602,
-      "w": 0.4077,
-      "h": 0.0489
+      "x": 0.0742,
+      "y": 0.1616,
+      "w": 0.4075,
+      "h": 0.0476
      }
     },
     {
-     "name": "Date",
-     "value": "14 Oct 2026",
-     "confidence": 0.8,
+     "name": "Order no.",
+     "value": "PO-7731",
+     "confidence": 0.87,
      "page": 1,
      "box": {
-      "x": 0.5214,
+      "x": 0.5197,
+      "y": 0.1622,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Receiver",
+     "value": "Sam Rehman",
+     "confidence": 0.64,
+     "page": 1,
+     "box": {
+      "x": 0.074,
+      "y": 0.2565,
+      "w": 0.853,
+      "h": 0.0482
+     }
+    },
+    {
+     "name": "Parcels",
+     "value": "29",
+     "confidence": 0.89,
+     "page": 1,
+     "box": {
+      "x": 0.0738,
+      "y": 0.3514,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Delivered on",
+     "value": "03/04/2026",
+     "confidence": 0.84,
+     "page": 1,
+     "box": {
+      "x": 0.5193,
+      "y": 0.352,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Goods",
+     "value": "Copy paper A4",
+     "confidence": 0.91,
+     "page": 1,
+     "box": {
+      "x": 0.0736,
+      "y": 0.4463,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Weight",
+     "value": "62.5 kg",
+     "confidence": 0.96,
+     "page": 1,
+     "box": {
+      "x": 0.5191,
+      "y": 0.4469,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Signature",
+     "value": "A. Leman",
+     "confidence": 0.11,
+     "page": 1,
+     "box": {
+      "x": 0.0734,
+      "y": 0.5412,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Time",
+     "value": "09:90",
+     "confidence": 0.89,
+     "page": 1,
+     "box": {
+      "x": 0.5189,
+      "y": 0.5418,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Carrier",
+     "value": "Blue Van Couriers",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0731,
+      "y": 0.6361,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    },
+    {
+     "name": "Route",
+     "value": "North 7",
+     "confidence": 0.94,
+     "page": 1,
+     "box": {
+      "x": 0.5187,
+      "y": 0.6367,
+      "w": 0.4075,
+      "h": 0.0476
+     }
+    }
+   ],
+   "written": [
+    "DN-20417",
+    "PO-7731",
+    "Sam Rehman",
+    "24",
+    "03/04/2026",
+    "Copy paper A4",
+    "62.5 kg",
+    "S. Rehman",
+    "09:40",
+    "Blue Van Couriers",
+    "North 7"
+   ]
+  },
+  {
+   "id": "survey",
+   "title": "Visitor survey",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Day of visit",
+     "value": "Sunday",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0709,
       "y": 0.1623,
       "w": 0.4077,
       "h": 0.0489
      }
     },
     {
-     "name": "Deliver to",
-     "value": "Unit 4 Mill Lane, Westbury",
-     "confidence": 0.56,
+     "name": "People in your group",
+     "value": "3",
+     "confidence": 0.96,
      "page": 1,
      "box": {
-      "x": 0.0751,
+      "x": 0.5164,
+      "y": 0.1602,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "How did you hear of us?",
+     "value": "From a friend",
+     "confidence": 0.39,
+     "page": 1,
+     "box": {
+      "x": 0.0717,
       "y": 0.2551,
       "w": 0.8532,
       "h": 0.0511
      }
     },
     {
-     "name": "Article",
-     "value": "Copy paper A4, 80 g",
-     "confidence": 0.87,
+     "name": "Favourite room",
+     "value": "The button room",
+     "confidence": 0.95,
      "page": 1,
      "box": {
-      "x": 0.0744,
+      "x": 0.0724,
       "y": 0.35,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Boxes",
-     "value": "29",
-     "confidence": 0.54,
-     "page": 1,
-     "box": {
-      "x": 0.5199,
-      "y": 0.3521,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Weight in kg",
-     "value": "318.5",
-     "confidence": 0.69,
-     "page": 1,
-     "box": {
-      "x": 0.0736,
-      "y": 0.4449,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Order no.",
-     "value": "PO-7731",
-     "confidence": 0.69,
-     "page": 1,
-     "box": {
-      "x": 0.5191,
-      "y": 0.447,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Condition on arrival",
-     "value": "2 borea wel] taken back",
-     "confidence": 0.54,
-     "page": 1,
-     "box": {
-      "x": 0.0729,
-      "y": 0.5398,
       "w": 0.8532,
       "h": 0.0511
      }
     },
     {
-     "name": "Received by",
-     "value": "MM. Okafor",
-     "confidence": 0.29,
+     "name": "What was missing?",
+     "value": "",
+     "confidence": null,
      "page": 1,
      "box": {
-      "x": 0.0721,
-      "y": 0.6347,
+      "x": 0.0731,
+      "y": 0.4449,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "Marks from 1 to 10",
+     "value": "",
+     "confidence": null,
+     "page": 1,
+     "box": {
+      "x": 0.0739,
+      "y": 0.5419,
       "w": 0.4077,
       "h": 0.0489
      }
     },
     {
-     "name": "Time",
-     "value": "09:40",
-     "confidence": 0.72,
+     "name": "Come again?",
+     "value": "",
+     "confidence": null,
      "page": 1,
      "box": {
-      "x": 0.5176,
+      "x": 0.5194,
+      "y": 0.5398,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Age",
+     "value": "al",
+     "confidence": 0.89,
+     "page": 1,
+     "box": {
+      "x": 0.0746,
       "y": 0.6368,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Postcode",
+     "value": "BA13 4QZ",
+     "confidence": 0.76,
+     "page": 1,
+     "box": {
+      "x": 0.5202,
+      "y": 0.6347,
       "w": 0.4077,
       "h": 0.0489
      }
     }
    ],
    "written": [
-    "DN-20417",
-    "14 Oct 2026",
-    "Unit 4, Mill Lane, Westbury",
-    "Copy paper A4, 80 g",
-    "24",
-    "318.5",
-    "PO-7731",
-    "2 boxes wet, taken back",
-    "M. Okafor",
-    "09:40"
+    "Sunday",
+    "3",
+    "from a friend",
+    "The button room",
+    "More places to sit down",
+    "8",
+    "maybe",
+    "41",
+    "BA13 4QZ"
    ]
   },
   {
@@ -693,137 +837,6 @@
     "Rear brake rubs, chain skips",
     "65.00",
     "1 Dec"
-   ]
-  },
-  {
-   "id": "survey",
-   "title": "Visitor survey",
-   "pages": [
-    {
-     "width": 900,
-     "height": 1160
-    }
-   ],
-   "fields": [
-    {
-     "name": "Day of visit",
-     "value": "Sunday",
-     "confidence": 0.95,
-     "page": 1,
-     "box": {
-      "x": 0.0709,
-      "y": 0.1623,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "People in your group",
-     "value": "3",
-     "confidence": 0.96,
-     "page": 1,
-     "box": {
-      "x": 0.5164,
-      "y": 0.1602,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "How did you hear of us?",
-     "value": "From a friend",
-     "confidence": 0.39,
-     "page": 1,
-     "box": {
-      "x": 0.0717,
-      "y": 0.2551,
-      "w": 0.8532,
-      "h": 0.0511
-     }
-    },
-    {
-     "name": "Favourite room",
-     "value": "The button room",
-     "confidence": 0.95,
-     "page": 1,
-     "box": {
-      "x": 0.0724,
-      "y": 0.35,
-      "w": 0.8532,
-      "h": 0.0511
-     }
-    },
-    {
-     "name": "What was missing?",
-     "value": "",
-     "confidence": null,
-     "page": 1,
-     "box": {
-      "x": 0.0731,
-      "y": 0.4449,
-      "w": 0.8532,
-      "h": 0.0511
-     }
-    },
-    {
-     "name": "Marks from 1 to 10",
-     "value": "",
-     "confidence": null,
-     "page": 1,
-     "box": {
-      "x": 0.0739,
-      "y": 0.5419,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Come again?",
-     "value": "",
-     "confidence": null,
-     "page": 1,
-     "box": {
-      "x": 0.5194,
-      "y": 0.5398,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Age",
-     "value": "al",
-     "confidence": 0.89,
-     "page": 1,
-     "box": {
-      "x": 0.0746,
-      "y": 0.6368,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    },
-    {
-     "name": "Postcode",
-     "value": "BA13 4QZ",
-     "confidence": 0.76,
-     "page": 1,
-     "box": {
-      "x": 0.5202,
-      "y": 0.6347,
-      "w": 0.4077,
-      "h": 0.0489
-     }
-    }
-   ],
-   "written": [
-    "Sunday",
-    "3",
-    "from a friend",
-    "The button room",
-    "More places to sit down",
-    "8",
-    "maybe",
-    "41",
-    "BA13 4QZ"
    ]
   }
  ]

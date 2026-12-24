@@ -1,0 +1,36 @@
+---
+import { Threshold } from '../components/Threshold.tsx';
+import demo from '../demo/forms.json';
+import Page from '../layouts/Page.astro';
+
+const all = demo.forms.flatMap((form) =>
+  form.fields.map(({ value, confidence }, i) => ({ confidence, right: value === form.written[i] })),
+);
+const given = all.filter(({ confidence }) => confidence !== null);
+const example = given.map(({ confidence, right }) => `${confidence}, ${right ? 'right' : 'wrong'}`).join('\n');
+---
+
+<Page
+  title="Find your limit: how sure is sure enough? | NexusHQ"
+  description="Paste how sure your reader was and whether it was right. See for each limit how many fields a person checks, and how many wrong ones nobody sees."
+>
+  <h1>How sure is sure enough?</h1>
+  <p>
+    A high limit gives people more to check. A low one lets more mistakes through. Take fields that somebody has already
+    checked, and see what each limit would have done.
+  </p>
+  <p>
+    Filled in are the {given.length} fields of our six made-up demo forms, as Tesseract really read them. {
+      all.length - given.length
+    } more came back empty, without a number: those always go to a person. {given.length} fields are few, and they are from
+    our forms, not yours.
+  </p>
+  <Threshold client:load example={example} />
+  <h2>Look at a few of the sure ones too</h2>
+  <p>
+    A limit only holds while the pages look the same. With another scanner, or darker pictures, a reader can be sure and
+    wrong, and then nobody is asked. We measured this on pictures, not on documents. So let a person also look at a small
+    random share of the sure fields, for example 1 in 20: a spot check. When a spot check finds a mistake, the limit may be
+    too low, or the pages have changed.
+  </p>
+</Page>

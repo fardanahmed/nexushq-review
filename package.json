@@ -8,8 +8,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/pdfjs.mjs && astro dev",
+    "build": "node scripts/pdfjs.mjs && astro build",
     "preview": "astro preview --port 4180",
     "typecheck": "astro check",
     "format": "prettier --write .",

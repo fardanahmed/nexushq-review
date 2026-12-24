@@ -10,7 +10,13 @@ export type Field = {
   box: Box | null;
 };
 export type Size = { width: number | null; height: number | null };
-export type Reading = { reader: string; pages: Size[]; fields: Field[] };
+export type Reading = {
+  reader: string;
+  pages: Size[];
+  fields: Field[];
+  /** Something the person has to know about this file. */
+  note?: string;
+};
 
 /** The message is one or two sentences for the person who opened the file. */
 export class CannotRead extends Error {}
@@ -48,26 +54,21 @@ export function boxAround(points: { x: Json; y: Json }[], size: Size = { width: 
   return { x, y, w: Math.min(1, right) - x, h: Math.min(1, bottom) - y };
 }
 
-const corners = ({ x, y, w, h }: Box) => [
-  { x, y },
-  { x: x + w, y: y + h },
-];
-export const boxOver = (boxes: (Box | null)[]): Box | null =>
-  boxAround(boxes.flatMap((box) => (box ? corners(box) : [])));
-
 /** Fields on one line of a form are never at exactly the same height, so 2 % of the page counts as one line. */
 const line = ({ box }: Pick<Field, 'box'>) => (box ? Math.round((box.y + box.h / 2) * 50) : 99);
 
 export function reading(reader: string, pages: Size[], rows: Omit<Field, 'id'>[]): Reading {
   const fields = rows
-    .map((row) => ({
+    .map((row, i) => ({
       ...row,
+      // Counted before sorting, so a field keeps its id when its place becomes known later.
+      id: `f${i + 1}`,
       name: row.name.replace(/\s*:$/, '') || 'No name given',
-      page: Number.isInteger(row.page) && row.page > 0 ? row.page : 1,
+      // A damaged number must not make a list of a billion pages.
+      page: Number.isInteger(row.page) && row.page > 0 && row.page <= 100_000 ? row.page : 1,
     }))
     // Down the page and from left to right, as people read. Readers have an order of their own. Without a place: last.
-    .sort((a, b) => a.page - b.page || line(a) - line(b) || (a.box?.x ?? 0) - (b.box?.x ?? 0))
-    .map((field, i) => ({ ...field, id: `f${i + 1}` }));
-  const count = Math.max(1, pages.length, ...fields.map(({ page }) => page));
+    .sort((a, b) => a.page - b.page || line(a) - line(b) || (a.box?.x ?? 0) - (b.box?.x ?? 0));
+  const count = Math.max(1, pages.length, fields.at(-1)?.page ?? 1);
   return { reader, pages: Array.from({ length: count }, (_, i) => pages[i] ?? { width: null, height: null }), fields };
 }
