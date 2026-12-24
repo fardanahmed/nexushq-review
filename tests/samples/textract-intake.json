@@ -1,0 +1,3730 @@
+{
+ "DocumentMetadata": {
+  "Pages": 1
+ },
+ "Blocks": [
+  {
+   "BlockType": "PAGE",
+   "Id": "e8c2abe1-a014-4319-b59e-76405a4abb1e",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.9780868887901306,
+     "Height": 0.9680877923965454,
+     "Left": 0.008649002760648727,
+     "Top": 0.01405724324285984
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.10504913330078,
+   "Text": "Patient",
+   "TextType": "PRINTED",
+   "Id": "7f0e72e5-bf99-433a-a2df-83ac0e2a6e50",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08032263815402985,
+     "Height": 0.013862594030797482,
+     "Left": 0.02475062571465969,
+     "Top": 0.055133599787950516
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.84102630615234,
+   "Text": "Information",
+   "TextType": "PRINTED",
+   "Id": "27322c8e-0d6f-44b7-8464-60ef61e8dffa",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.13664454221725464,
+     "Height": 0.014387357048690319,
+     "Left": 0.10922887921333313,
+     "Top": 0.05477751046419144
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.76781463623047,
+   "Text": "First",
+   "TextType": "PRINTED",
+   "Id": "4d3ba900-96cf-456b-9bd2-b98218a60188",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03300444409251213,
+     "Height": 0.010376243852078915,
+     "Left": 0.024902865290641785,
+     "Top": 0.10495096445083618
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.29486846923828,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "5b07e635-6071-46c6-8895-f656cad84dd8",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.048054177314043045,
+     "Height": 0.0104023776948452,
+     "Left": 0.06129851192235947,
+     "Top": 0.10488089174032211
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36082458496094,
+   "Text": "ALEJANDRO",
+   "TextType": "HANDWRITING",
+   "Id": "eecfe341-33ac-45f2-9ccb-4d2b14a557fb",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.21881930530071259,
+     "Height": 0.03363017737865448,
+     "Left": 0.12500520050525665,
+     "Top": 0.08333630114793777
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.54488372802734,
+   "Text": "Last",
+   "TextType": "PRINTED",
+   "Id": "ebf9e970-1ea9-419c-8ea8-4e8020d4b158",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03141770884394646,
+     "Height": 0.010249393060803413,
+     "Left": 0.36716175079345703,
+     "Top": 0.10590724647045135
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36756134033203,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "88f28f1f-ccc0-4e4c-b99b-56490afd5f88",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04821689426898956,
+     "Height": 0.010632471181452274,
+     "Left": 0.40224871039390564,
+     "Top": 0.10589882731437683
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.3670425415039,
+   "Text": "ROSALEZ",
+   "TextType": "HANDWRITING",
+   "Id": "a14abacd-2a8e-4eb2-b70b-f70a6bb3d697",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.16856649518013,
+     "Height": 0.026265637949109077,
+     "Left": 0.45935186743736267,
+     "Top": 0.09075705707073212
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.4794692993164,
+   "Text": "Date",
+   "TextType": "PRINTED",
+   "Id": "63a96e42-728a-47f1-ab28-11c4851dd163",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0350821390748024,
+     "Height": 0.010621946305036545,
+     "Left": 0.6989074349403381,
+     "Top": 0.10643121600151062
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.97974395751953,
+   "Text": "of",
+   "TextType": "PRINTED",
+   "Id": "5676fc39-1107-48d2-a7a8-8a84233846ef",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.015959957614541054,
+     "Height": 0.010414093732833862,
+     "Left": 0.7387254238128662,
+     "Top": 0.10636987537145615
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.57313537597656,
+   "Text": "Birth:",
+   "TextType": "PRINTED",
+   "Id": "61ec4b08-954a-4182-b800-cf0417b53744",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.040634430944919586,
+     "Height": 0.010928429663181305,
+     "Left": 0.757964551448822,
+     "Top": 0.10627610236406326
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.26081085205078,
+   "Text": "10/10/1982",
+   "TextType": "HANDWRITING",
+   "Id": "65f77b8a-b529-4cca-a09a-1144315b3e6b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.15486320853233337,
+     "Height": 0.03500561788678169,
+     "Left": 0.8171879649162292,
+     "Top": 0.0901871770620346
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.84336853027344,
+   "Text": "Sex:",
+   "TextType": "PRINTED",
+   "Id": "9ddcf789-e724-43d7-a4ea-6ab5d9c564a6",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03354981541633606,
+     "Height": 0.010869767516851425,
+     "Left": 0.026082051917910576,
+     "Top": 0.14067301154136658
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36707305908203,
+   "Text": "M",
+   "TextType": "HANDWRITING",
+   "Id": "5c7b0cec-a0a9-4b91-a351-36e5893de3c7",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04474335536360741,
+     "Height": 0.023458218201994896,
+     "Left": 0.0729275792837143,
+     "Top": 0.12585987150669098
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.68009948730469,
+   "Text": "Marital",
+   "TextType": "PRINTED",
+   "Id": "8be69434-0300-4dc9-85a2-b7f3dd3873eb",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04927489906549454,
+     "Height": 0.010365604422986507,
+     "Left": 0.16508658230304718,
+     "Top": 0.141002357006073
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.84651947021484,
+   "Text": "Status:",
+   "TextType": "PRINTED",
+   "Id": "c2e5c550-3811-4b8f-8a0c-6d41467e0859",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.05303719639778137,
+     "Height": 0.010679547674953938,
+     "Left": 0.21901072561740875,
+     "Top": 0.14107781648635864
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36641693115234,
+   "Text": "MARRIED",
+   "TextType": "HANDWRITING",
+   "Id": "e0de7825-8ae8-4534-ade7-91c83a6ac072",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.13085173070430756,
+     "Height": 0.025150932371616364,
+     "Left": 0.27989017963409424,
+     "Top": 0.12749364972114563
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.55941772460938,
+   "Text": "Email",
+   "TextType": "PRINTED",
+   "Id": "380857be-751a-4fec-83e7-cb6b8e5ae853",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03990183770656586,
+     "Height": 0.01018483191728592,
+     "Left": 0.4634999930858612,
+     "Top": 0.1422037035226822
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.45171356201172,
+   "Text": "Address:",
+   "TextType": "PRINTED",
+   "Id": "97c66f57-c239-4a06-8beb-1a5c91169483",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06486725807189941,
+     "Height": 0.010557961650192738,
+     "Left": 0.5079705119132996,
+     "Top": 0.14209143817424774
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.64506530761719,
+   "Text": "Address:",
+   "TextType": "PRINTED",
+   "Id": "0cbfc0ca-3cb5-4e63-85e9-0c8e761cd745",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06380358338356018,
+     "Height": 0.010024805553257465,
+     "Left": 0.026553478091955185,
+     "Top": 0.17894883453845978
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36164855957031,
+   "Text": "123",
+   "TextType": "HANDWRITING",
+   "Id": "86d3e80d-94f0-4678-a582-92f18537b3dd",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0588412843644619,
+     "Height": 0.02016124501824379,
+     "Left": 0.12021627277135849,
+     "Top": 0.16804832220077515
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36658477783203,
+   "Text": "ANY",
+   "TextType": "HANDWRITING",
+   "Id": "1dc4bc24-0f91-4e03-9204-2de996b57195",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08273490518331528,
+     "Height": 0.023277215659618378,
+     "Left": 0.21176673471927643,
+     "Top": 0.16864660382270813
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36701965332031,
+   "Text": "STREET",
+   "TextType": "HANDWRITING",
+   "Id": "b9cdadaa-ca89-406f-a0f3-81ff8de054ff",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.11357009410858154,
+     "Height": 0.02088991366326809,
+     "Left": 0.31658652424812317,
+     "Top": 0.1671886444091797
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.83546447753906,
+   "Text": "City:",
+   "TextType": "PRINTED",
+   "Id": "3f4ea8d1-eb6d-47b3-aa86-26127ab3ed9a",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03368040546774864,
+     "Height": 0.012262634001672268,
+     "Left": 0.6294342875480652,
+     "Top": 0.18164220452308655
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36707305908203,
+   "Text": "ANYTOWN",
+   "TextType": "HANDWRITING",
+   "Id": "8ebab614-c263-495b-a0ca-b99f80c85162",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.16173940896987915,
+     "Height": 0.023660482838749886,
+     "Left": 0.6893264651298523,
+     "Top": 0.17112264037132263
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.69918823242188,
+   "Text": "State:",
+   "TextType": "PRINTED",
+   "Id": "06c88670-8f85-4cb9-9626-c5f774928fa4",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.044010523706674576,
+     "Height": 0.010138547979295254,
+     "Left": 0.029704753309488297,
+     "Top": 0.22283639013767242
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36618041992188,
+   "Text": "CA",
+   "TextType": "HANDWRITING",
+   "Id": "7adc47fa-8481-48ee-b9be-2b2f7bb8f79e",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.047348178923130035,
+     "Height": 0.022613808512687683,
+     "Left": 0.08867164701223373,
+     "Top": 0.21164938807487488
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.3055191040039,
+   "Text": "Zip",
+   "TextType": "PRINTED",
+   "Id": "8770cd6f-dd1e-42b2-a1f0-a60d8966e682",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023595893755555153,
+     "Height": 0.012321129441261292,
+     "Left": 0.1552908569574356,
+     "Top": 0.2228526473045349
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.44554901123047,
+   "Text": "Code:",
+   "TextType": "PRINTED",
+   "Id": "b604030d-198c-4d71-87d4-e0f25b41ab82",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04168097674846649,
+     "Height": 0.010696093551814556,
+     "Left": 0.18339495360851288,
+     "Top": 0.2225758135318756
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.3669204711914,
+   "Text": "12345",
+   "TextType": "HANDWRITING",
+   "Id": "0591943e-948f-4758-ac4e-5701843858c3",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.12141817808151245,
+     "Height": 0.0242132730782032,
+     "Left": 0.25420230627059937,
+     "Top": 0.20786072313785553
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.68334197998047,
+   "Text": "Phone:",
+   "TextType": "PRINTED",
+   "Id": "9b9c3ea3-5405-4e4d-8100-bfe69d359d36",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04995345324277878,
+     "Height": 0.010454266332089901,
+     "Left": 0.3846702575683594,
+     "Top": 0.22376154363155365
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 95.94879150390625,
+   "Text": "646-555-0111",
+   "TextType": "HANDWRITING",
+   "Id": "2c4d6503-228c-4b98-8ff5-7654845f44d7",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.22915852069854736,
+     "Height": 0.024991745129227638,
+     "Left": 0.46345579624176025,
+     "Top": 0.2080518752336502
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.91412353515625,
+   "Text": "Emergency",
+   "TextType": "PRINTED",
+   "Id": "a1d8d060-614a-43fc-9664-8d4ed09c82fd",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.11980940401554108,
+     "Height": 0.015828607603907585,
+     "Left": 0.0283642765134573,
+     "Top": 0.2539190948009491
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.48374938964844,
+   "Text": "Contact",
+   "TextType": "PRINTED",
+   "Id": "eff4909d-0109-43db-a4c9-fd4e19a64c64",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08485953509807587,
+     "Height": 0.013704783283174038,
+     "Left": 0.1539393961429596,
+     "Top": 0.25337889790534973
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.68098449707031,
+   "Text": "1:",
+   "TextType": "PRINTED",
+   "Id": "10929a07-f0da-4962-808c-086697793ec7",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.019592076539993286,
+     "Height": 0.012952578254044056,
+     "Left": 0.2457585632801056,
+     "Top": 0.2535778880119324
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.87157440185547,
+   "Text": "First",
+   "TextType": "PRINTED",
+   "Id": "6a874725-33b5-411f-b2bf-2380512cdd43",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.032049279659986496,
+     "Height": 0.009828884154558182,
+     "Left": 0.026568444445729256,
+     "Top": 0.3007378578186035
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.42236328125,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "1fb6c3e2-5244-4e5b-96d2-88731a67f718",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04716916009783745,
+     "Height": 0.010075952857732773,
+     "Left": 0.06264147907495499,
+     "Top": 0.3007989227771759
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.3665771484375,
+   "Text": "CARLOS",
+   "TextType": "HANDWRITING",
+   "Id": "a7caef91-0794-4042-a5b9-9d397ab13855",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1125507578253746,
+     "Height": 0.020094580948352814,
+     "Left": 0.14590488374233246,
+     "Top": 0.28983747959136963
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.72180938720703,
+   "Text": "Last",
+   "TextType": "PRINTED",
+   "Id": "74e3e7f8-af72-4d87-8051-9db5de05be55",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030700767412781715,
+     "Height": 0.009949179366230965,
+     "Left": 0.36477869749069214,
+     "Top": 0.30211547017097473
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.48284912109375,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "ca89c29f-cf90-4886-94ef-5a6f60a8a77b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.047190312296152115,
+     "Height": 0.00997465755790472,
+     "Left": 0.3995490074157715,
+     "Top": 0.30238035321235657
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36673736572266,
+   "Text": "SALAZAR",
+   "TextType": "HANDWRITING",
+   "Id": "a50e4e63-cccd-47bd-8b87-593540812ae5",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.16929976642131805,
+     "Height": 0.021353349089622498,
+     "Left": 0.4617166817188263,
+     "Top": 0.2908293306827545
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.77127075195312,
+   "Text": "Phone:",
+   "TextType": "PRINTED",
+   "Id": "46539895-324a-492c-acac-771a1d077812",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.049084022641181946,
+     "Height": 0.010229979641735554,
+     "Left": 0.026672963052988052,
+     "Top": 0.32594823837280273
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.12044525146484,
+   "Text": "212-555-0150",
+   "TextType": "HANDWRITING",
+   "Id": "fc4b574b-9302-4689-9cd4-4e990c000476",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.2089032530784607,
+     "Height": 0.018576882779598236,
+     "Left": 0.10032527148723602,
+     "Top": 0.31775954365730286
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.74810028076172,
+   "Text": "Relationship",
+   "TextType": "PRINTED",
+   "Id": "46b2b1e9-33bf-4dcd-a189-8354178190e4",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0887705460190773,
+     "Height": 0.012632912956178188,
+     "Left": 0.3662097454071045,
+     "Top": 0.32657623291015625
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.83804321289062,
+   "Text": "to",
+   "TextType": "PRINTED",
+   "Id": "3e568496-de63-43f8-ae4e-677962e48b55",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.01564270444214344,
+     "Height": 0.009726461954414845,
+     "Left": 0.45866459608078003,
+     "Top": 0.3275710940361023
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.4930191040039,
+   "Text": "Patient:",
+   "TextType": "PRINTED",
+   "Id": "d4ff3114-1c7a-45fe-8766-b2fdaa3e97b6",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.055695462971925735,
+     "Height": 0.01034997683018446,
+     "Left": 0.4789448380470276,
+     "Top": 0.3273773491382599
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36678314208984,
+   "Text": "BROTHER",
+   "TextType": "HANDWRITING",
+   "Id": "eefb51b8-7045-471f-a545-d27cc1467950",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.14935685694217682,
+     "Height": 0.022701581940054893,
+     "Left": 0.5772362351417542,
+     "Top": 0.3167421519756317
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.91854858398438,
+   "Text": "Emergency",
+   "TextType": "PRINTED",
+   "Id": "15ce9d8b-5126-49b0-9d5c-95a77160ec72",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.12109358608722687,
+     "Height": 0.016025332733988762,
+     "Left": 0.027438711374998093,
+     "Top": 0.36231327056884766
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.5233383178711,
+   "Text": "Contact",
+   "TextType": "PRINTED",
+   "Id": "24206965-8d24-441c-9026-57607a88605a",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08425749838352203,
+     "Height": 0.01371695939451456,
+     "Left": 0.1544046550989151,
+     "Top": 0.3625735640525818
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.79802703857422,
+   "Text": "2:",
+   "TextType": "PRINTED",
+   "Id": "1d9179aa-311d-4d03-a1bf-822810765210",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02011505328118801,
+     "Height": 0.012594794854521751,
+     "Left": 0.24537040293216705,
+     "Top": 0.36369118094444275
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.84590148925781,
+   "Text": "First",
+   "TextType": "PRINTED",
+   "Id": "64542f8a-0876-4514-92ba-857e91538b9c",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03243706747889519,
+     "Height": 0.009772134944796562,
+     "Left": 0.026170553639531136,
+     "Top": 0.40913811326026917
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.2391586303711,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "2e7c4590-8de3-4841-90bc-8a466b1ec1dc",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04726552963256836,
+     "Height": 0.009556148201227188,
+     "Left": 0.06226638704538345,
+     "Top": 0.40953412652015686
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36612701416016,
+   "Text": "JANE",
+   "TextType": "HANDWRITING",
+   "Id": "e3a2bb2e-25b4-4a97-90ba-96a2e4bb6966",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.09992596507072449,
+     "Height": 0.024088839069008827,
+     "Left": 0.1432231366634369,
+     "Top": 0.39776986837387085
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.62157440185547,
+   "Text": "Last",
+   "TextType": "PRINTED",
+   "Id": "d1b85909-a649-4fd0-bdfc-602dace86b3a",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030288241803646088,
+     "Height": 0.00943103525787592,
+     "Left": 0.3642512261867523,
+     "Top": 0.411891907453537
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.64505004882812,
+   "Text": "Name:",
+   "TextType": "PRINTED",
+   "Id": "edc4c419-c3a0-4976-a5a1-ad55d1c85a74",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04669259116053581,
+     "Height": 0.009732519276440144,
+     "Left": 0.39901405572891235,
+     "Top": 0.4121120572090149
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36656188964844,
+   "Text": "DOE",
+   "TextType": "HANDWRITING",
+   "Id": "43c6c1c3-e32a-4132-aa39-97e5bb18f399",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06082086265087128,
+     "Height": 0.022709369659423828,
+     "Left": 0.5087264180183411,
+     "Top": 0.3982089161872864
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.94258117675781,
+   "Text": "Phone:",
+   "TextType": "PRINTED",
+   "Id": "2808b2c9-91c0-48b7-9857-8ea1911b1dbc",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04964631423354149,
+     "Height": 0.010133435018360615,
+     "Left": 0.027089720591902733,
+     "Top": 0.4343242347240448
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.26404571533203,
+   "Text": "650-555-0123",
+   "TextType": "HANDWRITING",
+   "Id": "5fe9d9b0-a0ec-409f-91d8-8f1f9bb9aa8a",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.2179778516292572,
+     "Height": 0.01953118108212948,
+     "Left": 0.12160860747098923,
+     "Top": 0.42579594254493713
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.65647888183594,
+   "Text": "Relationship",
+   "TextType": "PRINTED",
+   "Id": "555488ef-128e-43c4-bf3b-e5d0d5063951",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08688019961118698,
+     "Height": 0.012101594358682632,
+     "Left": 0.366242378950119,
+     "Top": 0.43571969866752625
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.95344543457031,
+   "Text": "to",
+   "TextType": "PRINTED",
+   "Id": "3f947731-7d5b-41a7-baa8-dbb617e6ea08",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.015049821697175503,
+     "Height": 0.008996340446174145,
+     "Left": 0.45756372809410095,
+     "Top": 0.4368596374988556
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.13069915771484,
+   "Text": "Patient:",
+   "TextType": "PRINTED",
+   "Id": "8a1073eb-91f7-4a2e-93da-40e169a4bc39",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.05446331948041916,
+     "Height": 0.010177087038755417,
+     "Left": 0.47753506898880005,
+     "Top": 0.43647342920303345
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.36680603027344,
+   "Text": "FRIEND",
+   "TextType": "HANDWRITING",
+   "Id": "da325cfb-9f54-41b5-bbb7-5ae064085046",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.12327547371387482,
+     "Height": 0.02097543329000473,
+     "Left": 0.5734485387802124,
+     "Top": 0.42639267444610596
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.04804229736328,
+   "Text": "Did",
+   "TextType": "PRINTED",
+   "Id": "171da7b7-1584-429d-8d14-fd4a3b1e96e2",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.027450567111372948,
+     "Height": 0.012261266820132732,
+     "Left": 0.036096442490816116,
+     "Top": 0.5895411968231201
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.92469787597656,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "03861b0f-6254-4fe5-a226-fbbfbdfaaafc",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03100229986011982,
+     "Height": 0.012408661656081676,
+     "Left": 0.06780310720205307,
+     "Top": 0.5920526385307312
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.55261993408203,
+   "Text": "feel",
+   "TextType": "PRINTED",
+   "Id": "36a0f3c7-51df-4eee-9052-ab6c1a7717a0",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03208647668361664,
+     "Height": 0.012318861670792103,
+     "Left": 0.10175955295562744,
+     "Top": 0.5900319218635559
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.8469009399414,
+   "Text": "fever",
+   "TextType": "PRINTED",
+   "Id": "9861e08c-d07e-481e-bea7-b8bd31f8ee96",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.043378736823797226,
+     "Height": 0.012133787386119366,
+     "Left": 0.13743650913238525,
+     "Top": 0.5905396938323975
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.96588897705078,
+   "Text": "or",
+   "TextType": "PRINTED",
+   "Id": "a37d6407-f2fa-482a-a090-4dad53b726c4",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.01827194355428219,
+     "Height": 0.009261272847652435,
+     "Left": 0.18482381105422974,
+     "Top": 0.5934144258499146
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.77185821533203,
+   "Text": "feverish",
+   "TextType": "PRINTED",
+   "Id": "d0f2b228-fa1b-4330-a98e-18a64fee6d35",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06625021994113922,
+     "Height": 0.012731986120343208,
+     "Left": 0.20707009732723236,
+     "Top": 0.5907130837440491
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.7791976928711,
+   "Text": "lately?",
+   "TextType": "PRINTED",
+   "Id": "d4b42171-0598-4b08-9738-22e0029e681e",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.053284380584955215,
+     "Height": 0.014727766625583172,
+     "Left": 0.2787982225418091,
+     "Top": 0.5911253690719604
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.92642974853516,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "a2a649d0-2586-482a-8509-0b688558a67b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03204810991883278,
+     "Height": 0.012207340449094772,
+     "Left": 0.7173052430152893,
+     "Top": 0.5948289632797241
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.71234130859375,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "747b263b-1abd-48c4-85bc-11092160df03",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02409723401069641,
+     "Height": 0.012760726734995842,
+     "Left": 0.8178417682647705,
+     "Top": 0.5957388877868652
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.5758056640625,
+   "Text": "Are",
+   "TextType": "PRINTED",
+   "Id": "9e8203e6-0768-4de4-b654-3637300ec7cc",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029788389801979065,
+     "Height": 0.011896912939846516,
+     "Left": 0.03699076175689697,
+     "Top": 0.6555087566375732
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.94479370117188,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "19e89164-8cbb-4f5a-846d-c90334c7d268",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030427953228354454,
+     "Height": 0.012090667150914669,
+     "Left": 0.07026422023773193,
+     "Top": 0.6578953862190247
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.94134521484375,
+   "Text": "having",
+   "TextType": "PRINTED",
+   "Id": "7ccf02b4-49ea-42ba-bd3e-9717980f2f57",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.05408811569213867,
+     "Height": 0.015114851295948029,
+     "Left": 0.10542415082454681,
+     "Top": 0.6556834578514099
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.85125732421875,
+   "Text": "shortness",
+   "TextType": "PRINTED",
+   "Id": "cc6dec03-8f86-4af0-9a69-399c1ba9bd7d",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08211616426706314,
+     "Height": 0.012380381114780903,
+     "Left": 0.16465257108211517,
+     "Top": 0.6566084623336792
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.98750305175781,
+   "Text": "of",
+   "TextType": "PRINTED",
+   "Id": "07c2ed48-1478-4e4f-b683-3b5d4b89d949",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.017633572220802307,
+     "Height": 0.012417330406606197,
+     "Left": 0.25052741169929504,
+     "Top": 0.656852126121521
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.74910736083984,
+   "Text": "breath?",
+   "TextType": "PRINTED",
+   "Id": "d222aaad-9347-4c5a-89e6-90d2f9b6961d",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06392763555049896,
+     "Height": 0.012544557452201843,
+     "Left": 0.27140286564826965,
+     "Top": 0.6570625901222229
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.93043518066406,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "6eb585b9-248c-491e-ace3-3cbc1b8d69fa",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03121311031281948,
+     "Height": 0.011897028423845768,
+     "Left": 0.7167641520500183,
+     "Top": 0.6613273024559021
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.54241943359375,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "aedde6bf-a909-46d4-8d7b-806f52f2ae17",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.024371694773435593,
+     "Height": 0.013265123590826988,
+     "Left": 0.8153091073036194,
+     "Top": 0.6616281867027283
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.53529357910156,
+   "Text": "Do",
+   "TextType": "PRINTED",
+   "Id": "e45f4e91-796b-4a84-86e3-c84f44805dbf",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023539654910564423,
+     "Height": 0.011638802476227283,
+     "Left": 0.03948159143328667,
+     "Top": 0.7202245593070984
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.94393920898438,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "697808ee-b8b9-4c1c-b633-4b2f4bde3a10",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03102593496441841,
+     "Height": 0.011827770620584488,
+     "Left": 0.06684461981058121,
+     "Top": 0.7225871682167053
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.96174621582031,
+   "Text": "have",
+   "TextType": "PRINTED",
+   "Id": "bb5bdb57-79d8-48b7-9e4b-553a65af4168",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.040027063339948654,
+     "Height": 0.011910255067050457,
+     "Left": 0.10231737792491913,
+     "Top": 0.7206726670265198
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.9167709350586,
+   "Text": "a",
+   "TextType": "PRINTED",
+   "Id": "f52f40cb-8d38-472e-a21f-3b522e07df82",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.011024534702301025,
+     "Height": 0.008924296125769615,
+     "Left": 0.14739173650741577,
+     "Top": 0.7237982749938965
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.74544525146484,
+   "Text": "cough?",
+   "TextType": "PRINTED",
+   "Id": "e4fa54b4-e7f1-4671-9a16-93bfb23f1d3d",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0599048025906086,
+     "Height": 0.014133390039205551,
+     "Left": 0.16272425651550293,
+     "Top": 0.7221167087554932
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.912109375,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "4ac89133-1518-41db-bea2-1260959b0e52",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03136611729860306,
+     "Height": 0.011920114979147911,
+     "Left": 0.7147804498672485,
+     "Top": 0.7269144654273987
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.51188659667969,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "3d894399-7cc6-4f11-82c0-bc8bef75946c",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.024524737149477005,
+     "Height": 0.013048297725617886,
+     "Left": 0.8124504089355469,
+     "Top": 0.7273125052452087
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.56449127197266,
+   "Text": "Did",
+   "TextType": "PRINTED",
+   "Id": "994d6ac5-ebec-4c2f-9269-14bb9e94564f",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.027719547972083092,
+     "Height": 0.011757818050682545,
+     "Left": 0.041360754519701004,
+     "Top": 0.7838676571846008
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.91967010498047,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "147f7577-5171-46ab-93da-6dd1e502ede2",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030085332691669464,
+     "Height": 0.01153846736997366,
+     "Left": 0.07346951216459274,
+     "Top": 0.7866607308387756
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.52007293701172,
+   "Text": "experience",
+   "TextType": "PRINTED",
+   "Id": "052ce72e-5206-4180-b6d7-1df71b3e6e0d",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08971712738275528,
+     "Height": 0.014203905127942562,
+     "Left": 0.10821115970611572,
+     "Top": 0.7850445508956909
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.86563873291016,
+   "Text": "loss",
+   "TextType": "PRINTED",
+   "Id": "7daa5f5c-112f-4ad3-8f40-cd37f4249255",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.032835084944963455,
+     "Height": 0.011948589235544205,
+     "Left": 0.2024383693933487,
+     "Top": 0.7857367992401123
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.9578628540039,
+   "Text": "of",
+   "TextType": "PRINTED",
+   "Id": "acee2c91-8e21-4831-99f7-f57a9a7b523b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.016842342913150787,
+     "Height": 0.011463282629847527,
+     "Left": 0.239424929022789,
+     "Top": 0.7864077091217041
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.88252258300781,
+   "Text": "taste",
+   "TextType": "PRINTED",
+   "Id": "a4f9f479-32c4-4f56-abe3-8a4f9c4a1401",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04033728688955307,
+     "Height": 0.011253876611590385,
+     "Left": 0.25928908586502075,
+     "Top": 0.7873358726501465
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.90222930908203,
+   "Text": "or",
+   "TextType": "PRINTED",
+   "Id": "7382fd65-ab5f-4e11-bbe9-eed695a641f9",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.01830766722559929,
+     "Height": 0.009677430614829063,
+     "Left": 0.3041279911994934,
+     "Top": 0.7894644141197205
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.43437194824219,
+   "Text": "smell?",
+   "TextType": "PRINTED",
+   "Id": "33c575bb-2abd-444f-b45d-1472b9a55971",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.05290819704532623,
+     "Height": 0.011658916249871254,
+     "Left": 0.32636740803718567,
+     "Top": 0.7885467410087585
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.94300842285156,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "fc183ebb-7f22-4f77-97cc-da6890e62f32",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03102680668234825,
+     "Height": 0.011901476420462132,
+     "Left": 0.7124963998794556,
+     "Top": 0.791111171245575
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.59786987304688,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "a96f5978-2dd1-4215-b800-c842ae0d6a9b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0226429495960474,
+     "Height": 0.012448012828826904,
+     "Left": 0.8113828301429749,
+     "Top": 0.7918006181716919
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.79340362548828,
+   "Text": "Where",
+   "TextType": "PRINTED",
+   "Id": "3b0d9cf9-2ac3-42c5-b851-e33f22e27b58",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.053733378648757935,
+     "Height": 0.012298258021473885,
+     "Left": 0.04266298562288284,
+     "Top": 0.847571074962616
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.94843292236328,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "b73f4f3d-58bb-4143-9f46-42a51b23533b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03067396953701973,
+     "Height": 0.012031801044940948,
+     "Left": 0.10039383918046951,
+     "Top": 0.8507129549980164
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.92695617675781,
+   "Text": "in",
+   "TextType": "PRINTED",
+   "Id": "3abb6b23-635b-4248-80f6-706dbece4acb",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.01380921620875597,
+     "Height": 0.011500953696668148,
+     "Left": 0.13591206073760986,
+     "Top": 0.8486889600753784
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.67644500732422,
+   "Text": "contact",
+   "TextType": "PRINTED",
+   "Id": "ddefcc4a-8f48-4233-bd69-b80f7180dd54",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06044452264904976,
+     "Height": 0.011469057761132717,
+     "Left": 0.15447619557380676,
+     "Top": 0.849312424659729
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.95745849609375,
+   "Text": "with",
+   "TextType": "PRINTED",
+   "Id": "43986821-edff-42b2-b2fe-8b27d80f26f8",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.033227816224098206,
+     "Height": 0.011598741635680199,
+     "Left": 0.21846064925193787,
+     "Top": 0.8493334054946899
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.98383331298828,
+   "Text": "any",
+   "TextType": "PRINTED",
+   "Id": "bc0b87ab-c43c-4b6d-b452-4a4ed1c95c12",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030053623020648956,
+     "Height": 0.011658161878585815,
+     "Left": 0.2563645541667938,
+     "Top": 0.8519651889801025
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.86753845214844,
+   "Text": "confirmed",
+   "TextType": "PRINTED",
+   "Id": "31501b77-bb97-4634-80cd-4a4380eae383",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08143950253725052,
+     "Height": 0.012766188010573387,
+     "Left": 0.2900313436985016,
+     "Top": 0.8496994972229004
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.62552642822266,
+   "Text": "COVID-19",
+   "TextType": "PRINTED",
+   "Id": "0ba7c023-4aa3-4e0e-bb44-a3f713dac399",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0825839713215828,
+     "Height": 0.012616808526217937,
+     "Left": 0.3765316605567932,
+     "Top": 0.8510804176330566
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.81776428222656,
+   "Text": "positive",
+   "TextType": "PRINTED",
+   "Id": "2c970d25-5578-469b-bcbd-9b96ad3d6670",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06215468421578407,
+     "Height": 0.014077026396989822,
+     "Left": 0.4634963572025299,
+     "Top": 0.8525980710983276
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.7059555053711,
+   "Text": "patients?",
+   "TextType": "PRINTED",
+   "Id": "9a2d8116-739c-4fc6-aeae-b4fb27bf0758",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.07499184459447861,
+     "Height": 0.013779894448816776,
+     "Left": 0.5304720997810364,
+     "Top": 0.853153645992279
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.81636047363281,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "001908ca-346d-4529-9df5-f7ca534d1cb7",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03123343363404274,
+     "Height": 0.01255446020513773,
+     "Left": 0.7098665833473206,
+     "Top": 0.8546563982963562
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.61276245117188,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "f4bfdf0a-682e-4041-b435-3a56e9ed631b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.024016758427023888,
+     "Height": 0.012698344886302948,
+     "Left": 0.8081610202789307,
+     "Top": 0.8563244342803955
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.5196304321289,
+   "Text": "Did",
+   "TextType": "PRINTED",
+   "Id": "c6c80386-a15e-45e7-8820-1fa43b69a1a8",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.026684656739234924,
+     "Height": 0.012038684450089931,
+     "Left": 0.04306093975901604,
+     "Top": 0.9125481247901917
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.93675994873047,
+   "Text": "you",
+   "TextType": "PRINTED",
+   "Id": "596a4046-9769-4431-ab02-57162e134375",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03022334910929203,
+     "Height": 0.012001583352684975,
+     "Left": 0.07406436651945114,
+     "Top": 0.9153727889060974
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.82720947265625,
+   "Text": "travel",
+   "TextType": "PRINTED",
+   "Id": "be6cbd37-490b-474d-95b0-11b2a41e3923",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04608286917209625,
+     "Height": 0.01165202260017395,
+     "Left": 0.1085861548781395,
+     "Top": 0.9135163426399231
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.93208312988281,
+   "Text": "in",
+   "TextType": "PRINTED",
+   "Id": "cc82707c-22fb-40f3-a9f4-4fa6f43c2890",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.014095555990934372,
+     "Height": 0.011430300772190094,
+     "Left": 0.1589813083410263,
+     "Top": 0.9134964942932129
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.99263000488281,
+   "Text": "the",
+   "TextType": "PRINTED",
+   "Id": "4ed7026a-3410-43ea-9329-cf3ee31beb68",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02670302428305149,
+     "Height": 0.011579846031963825,
+     "Left": 0.17735616862773895,
+     "Top": 0.9134452939033508
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.837890625,
+   "Text": "past",
+   "TextType": "PRINTED",
+   "Id": "7d961e48-48fc-4ab7-9fdb-ae1a1f95a57f",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03615913540124893,
+     "Height": 0.01338875014334917,
+     "Left": 0.20835383236408234,
+     "Top": 0.9140967726707458
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.46482849121094,
+   "Text": "14",
+   "TextType": "PRINTED",
+   "Id": "8b089198-3af2-4739-b131-e6e8859de844",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.019620520994067192,
+     "Height": 0.010877986438572407,
+     "Left": 0.250053346157074,
+     "Top": 0.9137805700302124
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.93507385253906,
+   "Text": "days",
+   "TextType": "PRINTED",
+   "Id": "2dd3905a-f20c-4b82-a699-6f89b0a41bdb",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0386429987847805,
+     "Height": 0.014060046523809433,
+     "Left": 0.2739938199520111,
+     "Top": 0.9136501550674438
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.96369171142578,
+   "Text": "to",
+   "TextType": "PRINTED",
+   "Id": "3f4ec19e-ce30-4977-b0da-9c9a8a8eb7e0",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.015629328787326813,
+     "Height": 0.010456490330398083,
+     "Left": 0.3173157274723053,
+     "Top": 0.9148551821708679
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.98318481445312,
+   "Text": "any",
+   "TextType": "PRINTED",
+   "Id": "d0ff285c-4791-42ff-9f54-3c97f28a5789",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03005349077284336,
+     "Height": 0.011680237017571926,
+     "Left": 0.3380753993988037,
+     "Top": 0.9163033962249756
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.48197937011719,
+   "Text": "regions",
+   "TextType": "PRINTED",
+   "Id": "6b124dc7-4764-42cc-aad3-e4e031726a1a",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.060266830027103424,
+     "Height": 0.014074109494686127,
+     "Left": 0.3723437190055847,
+     "Top": 0.9142943620681763
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.84110260009766,
+   "Text": "affected",
+   "TextType": "PRINTED",
+   "Id": "5a1e722d-fb0b-4f9e-87bb-a1824cd8ed8c",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06525502353906631,
+     "Height": 0.012655789032578468,
+     "Left": 0.43668946623802185,
+     "Top": 0.9145818948745728
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.98844146728516,
+   "Text": "by",
+   "TextType": "PRINTED",
+   "Id": "c5b7176a-1d03-4924-a822-05c3f0a3e5ff",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.020221436396241188,
+     "Height": 0.014483035542070866,
+     "Left": 0.5067461729049683,
+     "Top": 0.9157519340515137
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 98.7352066040039,
+   "Text": "COVID-19?",
+   "TextType": "PRINTED",
+   "Id": "843c94ce-6555-4810-813e-1446adf4ee2b",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.09288106113672256,
+     "Height": 0.01232382282614708,
+     "Left": 0.5309245586395264,
+     "Top": 0.9162410497665405
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.81429290771484,
+   "Text": "Yes",
+   "TextType": "PRINTED",
+   "Id": "1525ab69-4a60-4db8-aae8-7e2c5c83b3d7",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03095269575715065,
+     "Height": 0.012055384926497936,
+     "Left": 0.708702802658081,
+     "Top": 0.9184137582778931
+    }
+   }
+  },
+  {
+   "BlockType": "WORD",
+   "Confidence": 99.35918426513672,
+   "Text": "No",
+   "TextType": "PRINTED",
+   "Id": "a076375d-f45a-4ab3-8141-5219e70430aa",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.024850046262145042,
+     "Height": 0.01393287442624569,
+     "Left": 0.8061109781265259,
+     "Top": 0.9197984337806702
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 82.60331726074219,
+   "Id": "0ccb4d5b-6171-4b55-aa9c-32c1d8dc0b17",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.026936190202832222,
+     "Height": 0.019335513934493065,
+     "Left": 0.6836087107658386,
+     "Top": 0.7869611978530884
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 80.80503845214844,
+   "Id": "e73e5691-b63a-4a2a-8bc0-c0c323f5cc64",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.026876704767346382,
+     "Height": 0.01959013193845749,
+     "Left": 0.6852160096168518,
+     "Top": 0.7225834131240845
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 79.46937561035156,
+   "Id": "e9fa55c0-95d1-4e41-8d11-53043cfc666f",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.026902800425887108,
+     "Height": 0.01943676918745041,
+     "Left": 0.6875098943710327,
+     "Top": 0.6565878391265869
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 79.40435791015625,
+   "Id": "082c65dc-3be0-4381-8340-a3e01f850817",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.026927610859274864,
+     "Height": 0.019577328115701675,
+     "Left": 0.7801841497421265,
+     "Top": 0.8520488739013672
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 79.0535659790039,
+   "Id": "737a3394-d8d3-4055-aabe-fb04c051191c",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02687259204685688,
+     "Height": 0.0200453270226717,
+     "Left": 0.7891987562179565,
+     "Top": 0.5906116962432861
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 77.5559310913086,
+   "Id": "cb1a46fd-f7ef-4128-b1d7-59a4106715c6",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029347918927669525,
+     "Height": 0.02215668372809887,
+     "Left": 0.6870847940444946,
+     "Top": 0.587248682975769
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 77.38296508789062,
+   "Id": "c8cbdca6-a3a3-43a1-9486-df28bcf67e63",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.027383247390389442,
+     "Height": 0.01989389769732952,
+     "Left": 0.784687340259552,
+     "Top": 0.7223560214042664
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 77.1134262084961,
+   "Id": "b8fa2fe2-46fd-4680-ac08-9c20800a2261",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.027771512046456337,
+     "Height": 0.02300051972270012,
+     "Left": 0.6798736453056335,
+     "Top": 0.8463537693023682
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 76.33333587646484,
+   "Id": "1eb49a0f-33e9-4740-8fb7-6ecb540c40cd",
+   "SelectionStatus": "NOT_SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02662602812051773,
+     "Height": 0.019559994339942932,
+     "Left": 0.6806030869483948,
+     "Top": 0.9142075181007385
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 75.30896759033203,
+   "Id": "d21d78b2-2082-443e-9224-86ba5d1ff2f9",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.028482215479016304,
+     "Height": 0.021947242319583893,
+     "Left": 0.7849063277244568,
+     "Top": 0.6558432579040527
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 73.32950592041016,
+   "Id": "b89a1d85-7603-4f5b-be91-b2e6e22bcd61",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.028918592259287834,
+     "Height": 0.022201310843229294,
+     "Left": 0.7814228534698486,
+     "Top": 0.78546541929245
+    }
+   }
+  },
+  {
+   "BlockType": "SELECTION_ELEMENT",
+   "Confidence": 70.7633056640625,
+   "Id": "da802104-a574-4a04-b0ed-3d5692001f16",
+   "SelectionStatus": "SELECTED",
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02805699035525322,
+     "Height": 0.02244790457189083,
+     "Left": 0.7794029116630554,
+     "Top": 0.9149357080459595
+    }
+   }
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 100,
+   "Id": "c3b75e43-66f5-4f36-b7b1-404744a6ac41",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08310724794864655,
+     "Height": 0.010499934665858746,
+     "Left": 0.025963343679904938,
+     "Top": 0.10552968829870224
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "ab718ef9-3112-423d-ba98-d70afc4a4b0a"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "4d3ba900-96cf-456b-9bd2-b98218a60188",
+      "5b07e635-6071-46c6-8895-f656cad84dd8"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 100,
+   "Id": "ab718ef9-3112-423d-ba98-d70afc4a4b0a",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.21833436191082,
+     "Height": 0.034747783094644547,
+     "Left": 0.1265861839056015,
+     "Top": 0.08356737345457077
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "eecfe341-33ac-45f2-9ccb-4d2b14a557fb"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 100,
+   "Id": "05c816ff-4dc5-459a-aea3-fb0981ab0c53",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08394569158554077,
+     "Height": 0.010748857632279396,
+     "Left": 0.02709221839904785,
+     "Top": 0.30089741945266724
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "ab1b8f73-d364-43e9-a8b7-6f62325799dd"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "6a874725-33b5-411f-b2bf-2380512cdd43",
+      "1fb6c3e2-5244-4e5b-96d2-88731a67f718"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 100,
+   "Id": "ab1b8f73-d364-43e9-a8b7-6f62325799dd",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1122979149222374,
+     "Height": 0.01974496804177761,
+     "Left": 0.14604945480823517,
+     "Top": 0.29026007652282715
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a7caef91-0794-4042-a5b9-9d397ab13855"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99.5,
+   "Id": "ae4b8d7e-bdfc-428f-802d-4d68ab5ceb5d",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.16991949081420898,
+     "Height": 0.0135584631934762,
+     "Left": 0.36542266607284546,
+     "Top": 0.3265058994293213
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "4e035310-0069-4260-aa0c-4bc84be9dd74"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "46b2b1e9-33bf-4dcd-a189-8354178190e4",
+      "3e568496-de63-43f8-ae4e-677962e48b55",
+      "d4ff3114-1c7a-45fe-8766-b2fdaa3e97b6"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99.5,
+   "Id": "4e035310-0069-4260-aa0c-4bc84be9dd74",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.14798614382743835,
+     "Height": 0.020640330389142036,
+     "Left": 0.5787491798400879,
+     "Top": 0.3182245194911957
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "eefb51b8-7045-471f-a545-d27cc1467950"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99.5,
+   "Id": "fde2c432-ad8c-4bf5-86b3-0bb0fd4e1c09",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08343972265720367,
+     "Height": 0.010931513272225857,
+     "Left": 0.026627400889992714,
+     "Top": 0.409033864736557
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "b3d90e86-e336-4cf0-92de-48468d084c18"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "64542f8a-0876-4514-92ba-857e91538b9c",
+      "2e7c4590-8de3-4841-90bc-8a466b1ec1dc"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99.5,
+   "Id": "b3d90e86-e336-4cf0-92de-48468d084c18",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.10201265662908554,
+     "Height": 0.02331743761897087,
+     "Left": 0.141341432929039,
+     "Top": 0.39844977855682373
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "e3a2bb2e-25b4-4a97-90ba-96a2e4bb6966"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99,
+   "Id": "b82064c6-6a57-4981-bf69-55570ca371e5",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.10757050663232803,
+     "Height": 0.011171775870025158,
+     "Left": 0.16523313522338867,
+     "Top": 0.14094771444797516
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "d13e359a-3b3f-4f42-a23b-b2ace921fc20"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "8be69434-0300-4dc9-85a2-b7f3dd3873eb",
+      "c2e5c550-3811-4b8f-8a0c-6d41467e0859"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99,
+   "Id": "d13e359a-3b3f-4f42-a23b-b2ace921fc20",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1299700289964676,
+     "Height": 0.02413858473300934,
+     "Left": 0.2813577353954315,
+     "Top": 0.12838782370090485
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "e0de7825-8ae8-4534-ade7-91c83a6ac072"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99,
+   "Id": "174d00c2-3322-4419-936a-33635729e7c2",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04964448884129524,
+     "Height": 0.011591913178563118,
+     "Left": 0.38523435592651367,
+     "Top": 0.22364497184753418
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "1afb469d-daf4-4531-bae9-167fb7e7b48d"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "9b9c3ea3-5405-4e4d-8100-bfe69d359d36"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 99,
+   "Id": "1afb469d-daf4-4531-bae9-167fb7e7b48d",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.23357582092285156,
+     "Height": 0.025240406394004822,
+     "Left": 0.46071577072143555,
+     "Top": 0.2083246111869812
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "2c4d6503-228c-4b98-8ff5-7654845f44d7"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98.5,
+   "Id": "b43ddd1f-c343-4698-a872-ba1e7c9b6fd7",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08201900124549866,
+     "Height": 0.01087244413793087,
+     "Left": 0.36543986201286316,
+     "Top": 0.3019595444202423
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "7d0137f9-8fa4-46f0-a0f5-336844b90d81"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "74e3e7f8-af72-4d87-8051-9db5de05be55",
+      "ca89c29f-cf90-4886-94ef-5a6f60a8a77b"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98.5,
+   "Id": "7d0137f9-8fa4-46f0-a0f5-336844b90d81",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.17152073979377747,
+     "Height": 0.022385334596037865,
+     "Left": 0.46047133207321167,
+     "Top": 0.29098618030548096
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a50e4e63-cccd-47bd-8b87-593540812ae5"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98.5,
+   "Id": "a3e89d1a-e942-4f4e-93a6-fbb545427f9b",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.049810249358415604,
+     "Height": 0.009751597419381142,
+     "Left": 0.027009785175323486,
+     "Top": 0.32658663392066956
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "6d24cae0-05a2-4bda-b0bf-ccc84249c05f"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "46539895-324a-492c-acac-771a1d077812"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98.5,
+   "Id": "6d24cae0-05a2-4bda-b0bf-ccc84249c05f",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.2093118280172348,
+     "Height": 0.0194346122443676,
+     "Left": 0.10003259778022766,
+     "Top": 0.31763893365859985
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "fc4b574b-9302-4689-9cd4-4e990c000476"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98,
+   "Id": "c9ff6b91-a00d-4e27-9ce8-8f78761e325b",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1668882668018341,
+     "Height": 0.01309194602072239,
+     "Left": 0.36605024337768555,
+     "Top": 0.4354327321052551
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "8eb803b8-5a7a-4b57-bdcb-fec5bdd9c33e"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "555488ef-128e-43c4-bf3b-e5d0d5063951",
+      "3f947731-7d5b-41a7-baa8-dbb617e6ea08",
+      "8a1073eb-91f7-4a2e-93da-40e169a4bc39"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 98,
+   "Id": "8eb803b8-5a7a-4b57-bdcb-fec5bdd9c33e",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.12199098616838455,
+     "Height": 0.019882485270500183,
+     "Left": 0.5740680694580078,
+     "Top": 0.42797139286994934
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "da325cfb-9f54-41b5-bbb7-5ae064085046"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 97,
+   "Id": "916b11f1-5840-4460-a8d4-977c102c3d6c",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08322174102067947,
+     "Height": 0.011009779758751392,
+     "Left": 0.3676946759223938,
+     "Top": 0.10571405291557312
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "c510cace-3e57-470d-ad7d-bc1b0cc5fee9"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "ebf9e970-1ea9-419c-8ea8-4e8020d4b158",
+      "88f28f1f-ccc0-4e4c-b99b-56490afd5f88"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 97,
+   "Id": "c510cace-3e57-470d-ad7d-bc1b0cc5fee9",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1648690104484558,
+     "Height": 0.026868822053074837,
+     "Left": 0.46114417910575867,
+     "Top": 0.09069428592920303
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a14abacd-2a8e-4eb2-b70b-f70a6bb3d697"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "d6fb56a8-c669-4d4d-81b7-098934f1ef66",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03447325527667999,
+     "Height": 0.012686706148087978,
+     "Left": 0.6294426321983337,
+     "Top": 0.18164311349391937
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "b500dc4b-9138-41b2-8d2b-26c2fefcedae"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "3f4ea8d1-eb6d-47b3-aa86-26127ab3ed9a"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "b500dc4b-9138-41b2-8d2b-26c2fefcedae",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.16319648921489716,
+     "Height": 0.023427560925483704,
+     "Left": 0.6889086961746216,
+     "Top": 0.17139489948749542
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "8ebab614-c263-495b-a0ca-b99f80c85162"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "03717561-2bc9-418a-aafb-fe0eb7a16dd8",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04979059472680092,
+     "Height": 0.00962279736995697,
+     "Left": 0.027143122628331184,
+     "Top": 0.4351080656051636
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "a91a6e5a-d92e-4c76-b1c5-1ea3da14990d"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "2808b2c9-91c0-48b7-9857-8ea1911b1dbc"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "a91a6e5a-d92e-4c76-b1c5-1ea3da14990d",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.22296619415283203,
+     "Height": 0.020902201533317566,
+     "Left": 0.12133929878473282,
+     "Top": 0.426033079624176
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "5fe9d9b0-a0ec-409f-91d8-8f1f9bb9aa8a"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "e073d8fe-e125-4345-8359-ce50d4a58470",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.06350310146808624,
+     "Height": 0.010639844462275505,
+     "Left": 0.027126679196953773,
+     "Top": 0.1787111610174179
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "c637722a-61d4-4b54-92f7-ecb4759663f0"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "0cbfc0ca-3cb5-4e63-85e9-0c8e761cd745"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96.5,
+   "Id": "c637722a-61d4-4b54-92f7-ecb4759663f0",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.3090780973434448,
+     "Height": 0.023877127096056938,
+     "Left": 0.12023454159498215,
+     "Top": 0.1670708805322647
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "86d3e80d-94f0-4678-a582-92f18537b3dd",
+      "1dc4bc24-0f91-4e03-9204-2de996b57195",
+      "b9cdadaa-ca89-406f-a0f3-81ff8de054ff"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "7b164487-cd11-47c9-91c9-0399c0ded334",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03120383620262146,
+     "Height": 0.01170117873698473,
+     "Left": 0.718232274055481,
+     "Top": 0.5957292914390564
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "5c952311-444a-44cf-9796-9aab94c96ba7"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a2a649d0-2586-482a-8509-0b688558a67b"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "5c952311-444a-44cf-9796-9aab94c96ba7",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030027106404304504,
+     "Height": 0.02274668775498867,
+     "Left": 0.6879922151565552,
+     "Top": 0.58855801820755
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "cb1a46fd-f7ef-4128-b1d7-59a4106715c6"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "8c24044d-2da1-4929-ae4c-35ca164e4798",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030303560197353363,
+     "Height": 0.010930783115327358,
+     "Left": 0.7159078121185303,
+     "Top": 0.7279202938079834
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "611dc538-ed40-4ae7-8f36-be1891123b99"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "4ac89133-1518-41db-bea2-1260959b0e52"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "611dc538-ed40-4ae7-8f36-be1891123b99",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02958214282989502,
+     "Height": 0.02158505655825138,
+     "Left": 0.6849896311759949,
+     "Top": 0.7218461036682129
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "e73e5691-b63a-4a2a-8bc0-c0c323f5cc64"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "0e335795-b98c-4ffa-9453-5a6eb03aa9d8",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.09972943365573883,
+     "Height": 0.01102965697646141,
+     "Left": 0.6992866396903992,
+     "Top": 0.10630008578300476
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "d678400b-e2f1-42b5-bec7-3d8362e8558d"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "63a96e42-728a-47f1-ab28-11c4851dd163",
+      "5676fc39-1107-48d2-a7a8-8a84233846ef",
+      "61ec4b08-954a-4182-b800-cf0417b53744"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 96,
+   "Id": "d678400b-e2f1-42b5-bec7-3d8362e8558d",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.1530255526304245,
+     "Height": 0.0342826321721077,
+     "Left": 0.8175352811813354,
+     "Top": 0.09123199433088303
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "65f77b8a-b529-4cca-a09a-1144315b3e6b"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95.5,
+   "Id": "90b23ce7-dcdb-404d-96a2-d710ee74b143",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.08237431943416595,
+     "Height": 0.010096922516822815,
+     "Left": 0.36471638083457947,
+     "Top": 0.4121706783771515
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "dafc5253-965b-4f20-ba72-12bb89674d68"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "d1b85909-a649-4fd0-bdfc-602dace86b3a",
+      "edc4c419-c3a0-4976-a5a1-ad55d1c85a74"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95.5,
+   "Id": "dafc5253-965b-4f20-ba72-12bb89674d68",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.0563490092754364,
+     "Height": 0.021631423383951187,
+     "Left": 0.5108560919761658,
+     "Top": 0.39944732189178467
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "43c6c1c3-e32a-4132-aa39-97e5bb18f399"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95.5,
+   "Id": "fb13a6bd-acc8-4686-b548-f4b557ab1276",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03318079188466072,
+     "Height": 0.010140947997570038,
+     "Left": 0.02663191221654415,
+     "Top": 0.14163738489151
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "c29d5b10-336a-49da-88ac-9deb30e470fd"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "9ddcf789-e724-43d7-a4ea-6ab5d9c564a6"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95.5,
+   "Id": "c29d5b10-336a-49da-88ac-9deb30e470fd",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04473816230893135,
+     "Height": 0.02171211689710617,
+     "Left": 0.07366517931222916,
+     "Top": 0.12720878422260284
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "5c7b0cec-a0a9-4b91-a351-36e5893de3c7"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95,
+   "Id": "e091cd17-2b83-4c6c-b73e-cd7553416b12",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03188825026154518,
+     "Height": 0.011719254776835442,
+     "Left": 0.7166634798049927,
+     "Top": 0.6618092656135559
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "bb6ca0c7-770e-41a7-918e-958bf9a79ded"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "6eb585b9-248c-491e-ace3-3cbc1b8d69fa"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 95,
+   "Id": "bb6ca0c7-770e-41a7-918e-958bf9a79ded",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029341833665966988,
+     "Height": 0.022076867520809174,
+     "Left": 0.6866402626037598,
+     "Top": 0.6556797623634338
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "e9fa55c0-95d1-4e41-8d11-53043cfc666f"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 94,
+   "Id": "8c8bbf7d-b540-4405-813a-abf7f98b69c7",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029896223917603493,
+     "Height": 0.01099435705691576,
+     "Left": 0.7100583910942078,
+     "Top": 0.9196256399154663
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "1b20e9df-b2c8-4025-a7f2-817feff17c10"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "1525ab69-4a60-4db8-aae8-7e2c5c83b3d7"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 94,
+   "Id": "1b20e9df-b2c8-4025-a7f2-817feff17c10",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02977108024060726,
+     "Height": 0.021426912397146225,
+     "Left": 0.6787738800048828,
+     "Top": 0.9129457473754883
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "1eb49a0f-33e9-4740-8fb7-6ecb540c40cd"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 94,
+   "Id": "9a5b5e19-1fbc-495e-a178-e272a7e78c4f",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.03143521025776863,
+     "Height": 0.011026663705706596,
+     "Left": 0.7125957012176514,
+     "Top": 0.7922734022140503
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "f3511325-d100-4284-b55f-8f5caea0acb2"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "fc183ebb-7f22-4f77-97cc-da6890e62f32"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 94,
+   "Id": "f3511325-d100-4284-b55f-8f5caea0acb2",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029343903064727783,
+     "Height": 0.020898116752505302,
+     "Left": 0.6827448606491089,
+     "Top": 0.7862667441368103
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "0ccb4d5b-6171-4b55-aa9c-32c1d8dc0b17"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 90,
+   "Id": "55b5da32-af82-4212-b5dc-6b075ae2b2b9",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.044945940375328064,
+     "Height": 0.01101754978299141,
+     "Left": 0.029477069154381752,
+     "Top": 0.2225206196308136
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "46b38ee1-dac4-4670-a03f-036dbdb5aa15"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "06c88670-8f85-4cb9-9626-c5f774928fa4"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 90,
+   "Id": "46b38ee1-dac4-4670-a03f-036dbdb5aa15",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.04572674259543419,
+     "Height": 0.02076750621199608,
+     "Left": 0.08829304575920105,
+     "Top": 0.212446928024292
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "7adc47fa-8481-48ee-b9be-2b2f7bb8f79e"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 87.5,
+   "Id": "768c80d3-06e6-4816-8540-91bcbbbdf7eb",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.07037807255983353,
+     "Height": 0.013257882557809353,
+     "Left": 0.15526877343654633,
+     "Top": 0.2224959433078766
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "24360172-8713-4bc6-b423-d5429cee824b"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "8770cd6f-dd1e-42b2-a1f0-a60d8966e682",
+      "b604030d-198c-4d71-87d4-e0f25b41ab82"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 87.5,
+   "Id": "24360172-8713-4bc6-b423-d5429cee824b",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.12014304101467133,
+     "Height": 0.024146215990185738,
+     "Left": 0.25516417622566223,
+     "Top": 0.20857861638069153
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "0591943e-948f-4758-ac4e-5701843858c3"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 86,
+   "Id": "12be0d05-9ad2-4e89-8bdf-839e0f26d83c",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.10835731774568558,
+     "Height": 0.010600502602756023,
+     "Left": 0.4641549289226532,
+     "Top": 0.14226117730140686
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "acd7e383-c242-4937-968d-5361ae9efc26"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "380857be-751a-4fec-83e7-cb6b8e5ae853",
+      "97c66f57-c239-4a06-8beb-1a5c91169483"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 86,
+   "Id": "acd7e383-c242-4937-968d-5361ae9efc26",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.39706557989120483,
+     "Height": 0.026261935010552406,
+     "Left": 0.577130913734436,
+     "Top": 0.1312304586172104
+    }
+   }
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 85.5,
+   "Id": "c891806a-1ae4-4db8-b179-425ddfa98f83",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023506099358201027,
+     "Height": 0.011191612109541893,
+     "Left": 0.818986713886261,
+     "Top": 0.5970603227615356
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "11264588-e66c-488e-8331-d856b521c7c1"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "747b263b-1abd-48c4-85bc-11092160df03"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 85.5,
+   "Id": "11264588-e66c-488e-8331-d856b521c7c1",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02916582301259041,
+     "Height": 0.020724937319755554,
+     "Left": 0.7881664633750916,
+     "Top": 0.5904054641723633
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "737a3394-d8d3-4055-aabe-fb04c051191c"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 83.5,
+   "Id": "2df55bd0-c50e-49a8-8f3a-aeb772907391",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02254718914628029,
+     "Height": 0.010701132006943226,
+     "Left": 0.814746081829071,
+     "Top": 0.728668749332428
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "c947d1d9-5a9f-46d8-be5d-663bb87f68ea"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "3d894399-7cc6-4f11-82c0-bc8bef75946c"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 83.5,
+   "Id": "c947d1d9-5a9f-46d8-be5d-663bb87f68ea",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029528239741921425,
+     "Height": 0.023183850571513176,
+     "Left": 0.7831681370735168,
+     "Top": 0.7214452624320984
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "c8cbdca6-a3a3-43a1-9486-df28bcf67e63"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 83.5,
+   "Id": "dc78d259-ad54-478a-aa65-ce1499d3919b",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023000912740826607,
+     "Height": 0.01131055410951376,
+     "Left": 0.8094741702079773,
+     "Top": 0.8575143814086914
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "496337a2-c46b-44a4-8d44-5bdc0e78be4e"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "f4bfdf0a-682e-4041-b435-3a56e9ed631b"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 83.5,
+   "Id": "496337a2-c46b-44a4-8d44-5bdc0e78be4e",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.02959541045129299,
+     "Height": 0.02117820829153061,
+     "Left": 0.7789112329483032,
+     "Top": 0.8513906002044678
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "082c65dc-3be0-4381-8340-a3e01f850817"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 80.5,
+   "Id": "ee6a8c18-9c09-4ff9-b4d6-1dd35eb113a2",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.032358087599277496,
+     "Height": 0.011793986894190311,
+     "Left": 0.7095605731010437,
+     "Top": 0.8553094267845154
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "b36a5d3c-3fb9-459a-8afa-dd3c34b66d5c"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "001908ca-346d-4529-9df5-f7ca534d1cb7"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 80.5,
+   "Id": "b36a5d3c-3fb9-459a-8afa-dd3c34b66d5c",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.028389405459165573,
+     "Height": 0.025161173194646835,
+     "Left": 0.6802643537521362,
+     "Top": 0.8477328419685364
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "b8fa2fe2-46fd-4680-ac08-9c20800a2261"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 79.5,
+   "Id": "b4c79e66-4ccd-42ce-aee1-807358cae936",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023199578747153282,
+     "Height": 0.011754564009606838,
+     "Left": 0.8168076276779175,
+     "Top": 0.6625846028327942
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "fe704a45-5c1d-4228-92ac-8ce600e587a3"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "aedde6bf-a909-46d4-8d7b-806f52f2ae17"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 79.5,
+   "Id": "fe704a45-5c1d-4228-92ac-8ce600e587a3",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.029450448229908943,
+     "Height": 0.02330303192138672,
+     "Left": 0.785984456539154,
+     "Top": 0.6554747819900513
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "d21d78b2-2082-443e-9224-86ba5d1ff2f9"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 78,
+   "Id": "9e3f7b0d-bbcc-4b05-86e6-21fd2b74e782",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.021738529205322266,
+     "Height": 0.010927991010248661,
+     "Left": 0.8125474452972412,
+     "Top": 0.7929017543792725
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "40aa88bd-be96-4d4f-bf5b-4467ca4ca5fe"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a96f5978-2dd1-4215-b800-c842ae0d6a9b"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 78,
+   "Id": "40aa88bd-be96-4d4f-bf5b-4467ca4ca5fe",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.030945179983973503,
+     "Height": 0.024297790601849556,
+     "Left": 0.7803308367729187,
+     "Top": 0.7854323387145996
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "b89a1d85-7603-4f5b-be91-b2e6e22bcd61"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 71.5,
+   "Id": "4ae22ea1-f21c-4003-9173-f511d82fac73",
+   "EntityTypes": [
+    "KEY"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.023438502103090286,
+     "Height": 0.011949170380830765,
+     "Left": 0.8077498078346252,
+     "Top": 0.9214121699333191
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "VALUE",
+     "Ids": [
+      "007797e2-895e-470d-81e4-19c223462cd5"
+     ]
+    },
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "a076375d-f45a-4ab3-8141-5219e70430aa"
+     ]
+    }
+   ]
+  },
+  {
+   "BlockType": "KEY_VALUE_SET",
+   "Confidence": 71.5,
+   "Id": "007797e2-895e-470d-81e4-19c223462cd5",
+   "EntityTypes": [
+    "VALUE"
+   ],
+   "Geometry": {
+    "BoundingBox": {
+     "Width": 0.024511510506272316,
+     "Height": 0.01802738383412361,
+     "Left": 0.7793685793876648,
+     "Top": 0.9166702628135681
+    }
+   },
+   "Relationships": [
+    {
+     "Type": "CHILD",
+     "Ids": [
+      "da802104-a574-4a04-b0ed-3d5692001f16"
+     ]
+    }
+   ]
+  }
+ ]
+}

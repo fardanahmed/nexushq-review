@@ -1,0 +1,830 @@
+{
+ "reader": "Tesseract (tesseract.js 7.0.0)",
+ "forms": [
+  {
+   "id": "delivery-note",
+   "title": "Delivery note",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Delivery note no.",
+     "value": "DN-20417",
+     "confidence": 0.88,
+     "page": 1,
+     "box": {
+      "x": 0.0759,
+      "y": 0.1602,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Date",
+     "value": "14 Oct 2026",
+     "confidence": 0.8,
+     "page": 1,
+     "box": {
+      "x": 0.5214,
+      "y": 0.1623,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Deliver to",
+     "value": "Unit 4 Mill Lane, Westbury",
+     "confidence": 0.56,
+     "page": 1,
+     "box": {
+      "x": 0.0751,
+      "y": 0.2551,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "Article",
+     "value": "Copy paper A4, 80 g",
+     "confidence": 0.87,
+     "page": 1,
+     "box": {
+      "x": 0.0744,
+      "y": 0.35,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Boxes",
+     "value": "29",
+     "confidence": 0.54,
+     "page": 1,
+     "box": {
+      "x": 0.5199,
+      "y": 0.3521,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Weight in kg",
+     "value": "318.5",
+     "confidence": 0.69,
+     "page": 1,
+     "box": {
+      "x": 0.0736,
+      "y": 0.4449,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Order no.",
+     "value": "PO-7731",
+     "confidence": 0.69,
+     "page": 1,
+     "box": {
+      "x": 0.5191,
+      "y": 0.447,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Condition on arrival",
+     "value": "2 borea wel] taken back",
+     "confidence": 0.54,
+     "page": 1,
+     "box": {
+      "x": 0.0729,
+      "y": 0.5398,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "Received by",
+     "value": "MM. Okafor",
+     "confidence": 0.29,
+     "page": 1,
+     "box": {
+      "x": 0.0721,
+      "y": 0.6347,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Time",
+     "value": "09:40",
+     "confidence": 0.72,
+     "page": 1,
+     "box": {
+      "x": 0.5176,
+      "y": 0.6368,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    }
+   ],
+   "written": [
+    "DN-20417",
+    "14 Oct 2026",
+    "Unit 4, Mill Lane, Westbury",
+    "Copy paper A4, 80 g",
+    "24",
+    "318.5",
+    "PO-7731",
+    "2 boxes wet, taken back",
+    "M. Okafor",
+    "09:40"
+   ]
+  },
+  {
+   "id": "sign-up-sheet",
+   "title": "Sign-up sheet: first aid course",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Name 1",
+     "value": "(ena Brandt",
+     "confidence": 0.5,
+     "page": 1,
+     "box": {
+      "x": 0.0713,
+      "y": 0.1623,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Email 1",
+     "value": "lena. brandt@example.com",
+     "confidence": 0.43,
+     "page": 1,
+     "box": {
+      "x": 0.5168,
+      "y": 0.1604,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Name 2",
+     "value": "Tomds Rivera",
+     "confidence": 0.84,
+     "page": 1,
+     "box": {
+      "x": 0.0719,
+      "y": 0.2572,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Email 2",
+     "value": "t.rivera@example.org",
+     "confidence": 0.81,
+     "page": 1,
+     "box": {
+      "x": 0.5174,
+      "y": 0.2553,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Name 3",
+     "value": "Qiao Noor",
+     "confidence": 0,
+     "page": 1,
+     "box": {
+      "x": 0.0726,
+      "y": 0.3521,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Email 3",
+     "value": "aiaka@eparnple.nel",
+     "confidence": 0.19,
+     "page": 1,
+     "box": {
+      "x": 0.5181,
+      "y": 0.3503,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Name 4",
+     "value": "Jon Pike",
+     "confidence": 0.92,
+     "page": 1,
+     "box": {
+      "x": 0.0732,
+      "y": 0.447,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Email 4",
+     "value": "Jonpike 2 Z@example.com",
+     "confidence": 0.45,
+     "page": 1,
+     "box": {
+      "x": 0.5187,
+      "y": 0.4452,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Course date",
+     "value": "9 Jan 2027",
+     "confidence": 0.94,
+     "page": 1,
+     "box": {
+      "x": 0.0738,
+      "y": 0.5419,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Places left",
+     "value": "6",
+     "confidence": 0.92,
+     "page": 1,
+     "box": {
+      "x": 0.5194,
+      "y": 0.5401,
+      "w": 0.4077,
+      "h": 0.0487
+     }
+    }
+   ],
+   "written": [
+    "Lena Brandt",
+    "lena.brandt@example.com",
+    "Tomás Rivera",
+    "t.rivera@example.org",
+    "Aisha Noor",
+    "aisha@example.net",
+    "Jon Pike",
+    "jonpike77@example.com",
+    "9 Jan 2027",
+    "6"
+   ]
+  },
+  {
+   "id": "lab-request",
+   "title": "Laboratory request",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Request no.",
+     "value": "R 88-1403",
+     "confidence": 0.93,
+     "page": 1,
+     "box": {
+      "x": 0.0749,
+      "y": 0.161,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    },
+    {
+     "name": "Date of birth",
+     "value": "03/04/1988",
+     "confidence": 0.89,
+     "page": 1,
+     "box": {
+      "x": 0.5204,
+      "y": 0.1622,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    },
+    {
+     "name": "Patient",
+     "value": "Example, Rosa",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0744,
+      "y": 0.2559,
+      "w": 0.8531,
+      "h": 0.0493
+     }
+    },
+    {
+     "name": "Tests",
+     "value": "Ferritin, TSH, HbA 1c",
+     "confidence": 0.15,
+     "page": 1,
+     "box": {
+      "x": 0.074,
+      "y": 0.3508,
+      "w": 0.8531,
+      "h": 0.0493
+     }
+    },
+    {
+     "name": "Sample taken",
+     "value": "Nov 2026, 03:1S",
+     "confidence": 0.37,
+     "page": 1,
+     "box": {
+      "x": 0.0736,
+      "y": 0.4457,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    },
+    {
+     "name": "Fasting",
+     "value": "geo",
+     "confidence": 0.73,
+     "page": 1,
+     "box": {
+      "x": 0.5191,
+      "y": 0.4469,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    },
+    {
+     "name": "Medicine",
+     "value": "HevolRynorine 5 ly",
+     "confidence": 0,
+     "page": 1,
+     "box": {
+      "x": 0.0732,
+      "y": 0.5406,
+      "w": 0.8531,
+      "h": 0.0493
+     }
+    },
+    {
+     "name": "Room",
+     "value": "12",
+     "confidence": 0.66,
+     "page": 1,
+     "box": {
+      "x": 0.0727,
+      "y": 0.6355,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    },
+    {
+     "name": "Signed",
+     "value": "Br darple",
+     "confidence": 0,
+     "page": 1,
+     "box": {
+      "x": 0.5183,
+      "y": 0.6367,
+      "w": 0.4076,
+      "h": 0.0481
+     }
+    }
+   ],
+   "written": [
+    "R 88-1403",
+    "03/04/1988",
+    "Example, Rosa",
+    "Ferritin, TSH, HbA1c",
+    "11 Nov 2026, 08:15",
+    "yes",
+    "Levothyroxine 75 mcg",
+    "12",
+    "Dr. Sample"
+   ]
+  },
+  {
+   "id": "invoice",
+   "title": "Invoice",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Invoice no.",
+     "value": "Be =0193 :",
+     "confidence": 0,
+     "page": 1,
+     "box": {
+      "x": 0.0724,
+      "y": 0.1622,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Invoice date",
+     "value": "2 Dec 2026",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.5179,
+      "y": 0.1613,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Bill to",
+     "value": "Kestrel Books, 8 Quay Street",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0727,
+      "y": 0.2562,
+      "w": 0.853,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Work done",
+     "value": "Two oak shelves, fitted",
+     "confidence": 0.76,
+     "page": 1,
+     "box": {
+      "x": 0.0731,
+      "y": 0.3511,
+      "w": 0.853,
+      "h": 0.0487
+     }
+    },
+    {
+     "name": "Hours",
+     "value": "is",
+     "confidence": 0.1,
+     "page": 1,
+     "box": {
+      "x": 0.0734,
+      "y": 0.4469,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Net amount",
+     "value": "612.00",
+     "confidence": 0.96,
+     "page": 1,
+     "box": {
+      "x": 0.5189,
+      "y": 0.446,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "VAT 20 %",
+     "value": "122.40",
+     "confidence": 0.32,
+     "page": 1,
+     "box": {
+      "x": 0.0737,
+      "y": 0.5418,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Total",
+     "value": "734.490",
+     "confidence": 0.61,
+     "page": 1,
+     "box": {
+      "x": 0.5192,
+      "y": 0.5409,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Pay by",
+     "value": "16 Dec 2026",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.074,
+      "y": 0.6367,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    },
+    {
+     "name": "Reference",
+     "value": "AF-193-K8",
+     "confidence": 0.68,
+     "page": 1,
+     "box": {
+      "x": 0.5195,
+      "y": 0.6358,
+      "w": 0.4075,
+      "h": 0.0478
+     }
+    }
+   ],
+   "written": [
+    "2026-0193",
+    "2 Dec 2026",
+    "Kestrel Books, 8 Quay Street",
+    "Two oak shelves, fitted",
+    "7.5",
+    "612.00",
+    "122.40",
+    "734.40",
+    "16 Dec 2026",
+    "AF-193-KB"
+   ]
+  },
+  {
+   "id": "repair-ticket",
+   "title": "Repair ticket",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Ticket",
+     "value": "5512 |",
+     "confidence": 0.79,
+     "page": 1,
+     "box": {
+      "x": 0.0762,
+      "y": 0.1599,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    },
+    {
+     "name": "Brought in",
+     "value": "22/11/26",
+     "confidence": 0.64,
+     "page": 1,
+     "box": {
+      "x": 0.5217,
+      "y": 0.1623,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    },
+    {
+     "name": "Customer",
+     "value": "Priya Example",
+     "confidence": 0.47,
+     "page": 1,
+     "box": {
+      "x": 0.0753,
+      "y": 0.2548,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    },
+    {
+     "name": "Phone",
+     "value": "020 2946 0958",
+     "confidence": 0.76,
+     "page": 1,
+     "box": {
+      "x": 0.5208,
+      "y": 0.2572,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    },
+    {
+     "name": "Bicycle",
+     "value": "Blue touring bike, 59 cm",
+     "confidence": 0.4,
+     "page": 1,
+     "box": {
+      "x": 0.0745,
+      "y": 0.3497,
+      "w": 0.8533,
+      "h": 0.0516
+     }
+    },
+    {
+     "name": "Frame number",
+     "value": "WTU 271 QK 0381S",
+     "confidence": 0.17,
+     "page": 1,
+     "box": {
+      "x": 0.0736,
+      "y": 0.4446,
+      "w": 0.8533,
+      "h": 0.0516
+     }
+    },
+    {
+     "name": "Fault",
+     "value": "",
+     "confidence": null,
+     "page": 1,
+     "box": {
+      "x": 0.0728,
+      "y": 0.5395,
+      "w": 0.8533,
+      "h": 0.0516
+     }
+    },
+    {
+     "name": "Agreed price",
+     "value": "65.00",
+     "confidence": 0.88,
+     "page": 1,
+     "box": {
+      "x": 0.0719,
+      "y": 0.6344,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    },
+    {
+     "name": "Ready on",
+     "value": "/ Bec",
+     "confidence": 0.4,
+     "page": 1,
+     "box": {
+      "x": 0.5174,
+      "y": 0.6368,
+      "w": 0.4078,
+      "h": 0.0492
+     }
+    }
+   ],
+   "written": [
+    "5512",
+    "27/11/26",
+    "Priya Example",
+    "020 7946 0958",
+    "Blue touring bike, 54 cm",
+    "WTU 271 QK 0815",
+    "Rear brake rubs, chain skips",
+    "65.00",
+    "1 Dec"
+   ]
+  },
+  {
+   "id": "survey",
+   "title": "Visitor survey",
+   "pages": [
+    {
+     "width": 900,
+     "height": 1160
+    }
+   ],
+   "fields": [
+    {
+     "name": "Day of visit",
+     "value": "Sunday",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0709,
+      "y": 0.1623,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "People in your group",
+     "value": "3",
+     "confidence": 0.96,
+     "page": 1,
+     "box": {
+      "x": 0.5164,
+      "y": 0.1602,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "How did you hear of us?",
+     "value": "From a friend",
+     "confidence": 0.39,
+     "page": 1,
+     "box": {
+      "x": 0.0717,
+      "y": 0.2551,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "Favourite room",
+     "value": "The button room",
+     "confidence": 0.95,
+     "page": 1,
+     "box": {
+      "x": 0.0724,
+      "y": 0.35,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "What was missing?",
+     "value": "",
+     "confidence": null,
+     "page": 1,
+     "box": {
+      "x": 0.0731,
+      "y": 0.4449,
+      "w": 0.8532,
+      "h": 0.0511
+     }
+    },
+    {
+     "name": "Marks from 1 to 10",
+     "value": "",
+     "confidence": null,
+     "page": 1,
+     "box": {
+      "x": 0.0739,
+      "y": 0.5419,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Come again?",
+     "value": "",
+     "confidence": null,
+     "page": 1,
+     "box": {
+      "x": 0.5194,
+      "y": 0.5398,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Age",
+     "value": "al",
+     "confidence": 0.89,
+     "page": 1,
+     "box": {
+      "x": 0.0746,
+      "y": 0.6368,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    },
+    {
+     "name": "Postcode",
+     "value": "BA13 4QZ",
+     "confidence": 0.76,
+     "page": 1,
+     "box": {
+      "x": 0.5202,
+      "y": 0.6347,
+      "w": 0.4077,
+      "h": 0.0489
+     }
+    }
+   ],
+   "written": [
+    "Sunday",
+    "3",
+    "from a friend",
+    "The button room",
+    "More places to sit down",
+    "8",
+    "maybe",
+    "41",
+    "BA13 4QZ"
+   ]
+  }
+ ]
+}

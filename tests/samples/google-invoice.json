@@ -1,0 +1,2485 @@
+{
+ "text": "Invoice\nDATE: 01/01/1970\nINVOICE: NO. 001\nFROM: Company ABC\nuser@companyabc.com\nTO: John Doe\njohndoe@email.com\nADDRESS: 111 Main Street\nAnytown, USA\nADDRESS: 222 Main Street\nAnytown, USA\nTERMS: 6 month contract\nDUE: 01/01/2025\nItem Description\nQuantity\nPrice\nAmount\nTool A\n500\n$1.00\n$500.00\nService B\n1\n$900.00\n$900.00\nResource C\n50\n$12.00\n$600.00\nSubtotal\n$2000.00\nTax\n$140.00\nBALANCE DUE\n$2140.00\nNOTES:\nSupplies used for Project Q.\n",
+ "pages": [
+  {
+   "pageNumber": 1,
+   "dimension": {
+    "height": 2275,
+    "unit": "pixels",
+    "width": 1758
+   },
+   "formFields": [
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50625712,
+         "y": 0.67516363
+        },
+        {
+         "x": 0.63986456,
+         "y": 0.67516363
+        },
+        {
+         "x": 0.63986456,
+         "y": 0.68791211
+        },
+        {
+         "x": 0.50625712,
+         "y": 0.68791211
+        }
+       ]
+      },
+      "confidence": 0.99815845,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "BALANCE DUE\n",
+       "textSegments": [
+        {
+         "endIndex": "390",
+         "startIndex": "378"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70136517,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.77360636,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.77360636,
+         "y": 0.68879122
+        },
+        {
+         "x": 0.70136517,
+         "y": 0.68879122
+        }
+       ]
+      },
+      "confidence": 0.99815845,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "$2140.00\n",
+       "textSegments": [
+        {
+         "endIndex": "399",
+         "startIndex": "390"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.12457338,
+         "y": 0.22493102
+        },
+        {
+         "x": 0.18445095,
+         "y": 0.22493102
+        },
+        {
+         "x": 0.18445095,
+         "y": 0.24131869
+        },
+        {
+         "x": 0.12457338,
+         "y": 0.24131869
+        }
+       ]
+      },
+      "confidence": 0.96725798,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "FROM: ",
+       "textSegments": [
+        {
+         "endIndex": "48",
+         "startIndex": "42"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.19795223,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.25714287
+        },
+        {
+         "x": 0.19795223,
+         "y": 0.25714287
+        }
+       ]
+      },
+      "confidence": 0.96725798,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "Company ABC\nuser@companyabc.com\n",
+       "textSegments": [
+        {
+         "endIndex": "80",
+         "startIndex": "48"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.73208189,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.81058019,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.81058019,
+         "y": 0.17362638
+        },
+        {
+         "x": 0.73208189,
+         "y": 0.17362638
+        }
+       ]
+      },
+      "confidence": 0.96709669,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "INVOICE: ",
+       "textSegments": [
+        {
+         "endIndex": "34",
+         "startIndex": "25"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.81171787,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.17362638
+        },
+        {
+         "x": 0.81171787,
+         "y": 0.17362638
+        }
+       ]
+      },
+      "confidence": 0.96709669,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "NO. 001\n",
+       "textSegments": [
+        {
+         "endIndex": "42",
+         "startIndex": "34"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.11746924,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.18543799,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.18543799,
+         "y": 0.38637364
+        },
+        {
+         "x": 0.11746924,
+         "y": 0.38637364
+        }
+       ]
+      },
+      "confidence": 0.96134514,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "TERMS: ",
+       "textSegments": [
+        {
+         "endIndex": "194",
+         "startIndex": "187"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.19055745,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.32480091,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.32480091,
+         "y": 0.38637364
+        },
+        {
+         "x": 0.19055745,
+         "y": 0.38637364
+        }
+       ]
+      },
+      "confidence": 0.96134514,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "6 month contract\n",
+       "textSegments": [
+        {
+         "endIndex": "211",
+         "startIndex": "194"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50739479,
+         "y": 0.27604395
+        },
+        {
+         "x": 0.60022515,
+         "y": 0.27604395
+        },
+        {
+         "x": 0.60022515,
+         "y": 0.28967032
+        },
+        {
+         "x": 0.50739479,
+         "y": 0.28967032
+        }
+       ]
+      },
+      "confidence": 0.95887446,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "ADDRESS: ",
+       "textSegments": [
+        {
+         "endIndex": "158",
+         "startIndex": "149"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50910127,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.73321956,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.73321956,
+         "y": 0.30945054
+        },
+        {
+         "x": 0.50910127,
+         "y": 0.30945054
+        }
+       ]
+      },
+      "confidence": 0.95887446,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "TO: John Doe\njohndoe@email.com\n222 Main Street\nAnytown, USA\n",
+       "textSegments": [
+        {
+         "endIndex": "111",
+         "startIndex": "80"
+        },
+        {
+         "endIndex": "187",
+         "startIndex": "158"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.73265076,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.78665948,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.78665948,
+         "y": 0.15435793
+        },
+        {
+         "x": 0.73265076,
+         "y": 0.15435793
+        }
+       ]
+      },
+      "confidence": 0.95028293,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "DATE: ",
+       "textSegments": [
+        {
+         "endIndex": "14",
+         "startIndex": "8"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.79067123,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.87827075,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.87827075,
+         "y": 0.15472527
+        },
+        {
+         "x": 0.79067123,
+         "y": 0.15472527
+        }
+       ]
+      },
+      "confidence": 0.95028293,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "01/01/1970\n",
+       "textSegments": [
+        {
+         "endIndex": "25",
+         "startIndex": "14"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.11660978,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.16040955,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.16040955,
+         "y": 0.40483516
+        },
+        {
+         "x": 0.11660978,
+         "y": 0.40483516
+        }
+       ]
+      },
+      "confidence": 0.91327614,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "DUE: ",
+       "textSegments": [
+        {
+         "endIndex": "216",
+         "startIndex": "211"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.16496018,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.25312856,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.25312856,
+         "y": 0.40483516
+        },
+        {
+         "x": 0.16496018,
+         "y": 0.40483516
+        }
+       ]
+      },
+      "confidence": 0.91327614,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "01/01/2025\n",
+       "textSegments": [
+        {
+         "endIndex": "227",
+         "startIndex": "216"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50815368,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.53742194,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.53742194,
+         "y": 0.23824176
+        },
+        {
+         "x": 0.50815368,
+         "y": 0.23824176
+        }
+       ]
+      },
+      "confidence": 0.87368214,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "TO: ",
+       "textSegments": [
+        {
+         "endIndex": "84",
+         "startIndex": "80"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.55062568,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.71615469,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.71615469,
+         "y": 0.25714287
+        },
+        {
+         "x": 0.55062568,
+         "y": 0.25714287
+        }
+       ]
+      },
+      "confidence": 0.87368214,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "John Doe\njohndoe@email.com\n",
+       "textSegments": [
+        {
+         "endIndex": "111",
+         "startIndex": "84"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.12457338,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.21843003,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.21843003,
+         "y": 0.2901099
+        },
+        {
+         "x": 0.12457338,
+         "y": 0.2901099
+        }
+       ]
+      },
+      "confidence": 0.68129134,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "ADDRESS: ",
+       "textSegments": [
+        {
+         "endIndex": "120",
+         "startIndex": "111"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.22354949,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.35210466,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.35210466,
+         "y": 0.30945054
+        },
+        {
+         "x": 0.22354949,
+         "y": 0.30945054
+        }
+       ]
+      },
+      "confidence": 0.68129134,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "111 Main Street\nAnytown, USA\n",
+       "textSegments": [
+        {
+         "endIndex": "149",
+         "startIndex": "120"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.1149033,
+         "y": 0.73802197
+        },
+        {
+         "x": 0.18404569,
+         "y": 0.73802197
+        },
+        {
+         "x": 0.18404569,
+         "y": 0.75032967
+        },
+        {
+         "x": 0.1149033,
+         "y": 0.75032967
+        }
+       ]
+      },
+      "confidence": 0.56952512,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "NOTES:\n",
+       "textSegments": [
+        {
+         "endIndex": "406",
+         "startIndex": "399"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.1268487,
+         "y": 0.78285712
+        },
+        {
+         "x": 0.3526735,
+         "y": 0.78285712
+        },
+        {
+         "x": 0.3526735,
+         "y": 0.7991209
+        },
+        {
+         "x": 0.1268487,
+         "y": 0.7991209
+        }
+       ]
+      },
+      "confidence": 0.56952512,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "Supplies used for Project Q.\n",
+       "textSegments": [
+        {
+         "endIndex": "435",
+         "startIndex": "406"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50666124,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.58134246,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.58134246,
+         "y": 0.62549448
+        },
+        {
+         "x": 0.50666124,
+         "y": 0.62549448
+        }
+       ]
+      },
+      "confidence": 0.54551643,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "Subtotal\n",
+       "textSegments": [
+        {
+         "endIndex": "357",
+         "startIndex": "348"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.69965869,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.77189988,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.77189988,
+         "y": 0.62725276
+        },
+        {
+         "x": 0.69965869,
+         "y": 0.62725276
+        }
+       ]
+      },
+      "confidence": 0.54551643,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "$2000.00\n",
+       "textSegments": [
+        {
+         "endIndex": "366",
+         "startIndex": "357"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.50699323,
+         "y": 0.64395607
+        },
+        {
+         "x": 0.54003161,
+         "y": 0.64395607
+        },
+        {
+         "x": 0.54003161,
+         "y": 0.65670329
+        },
+        {
+         "x": 0.50699323,
+         "y": 0.65670329
+        }
+       ]
+      },
+      "confidence": 0.51709467,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "Tax\n",
+       "textSegments": [
+        {
+         "endIndex": "370",
+         "startIndex": "366"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70079637,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.65670329
+        },
+        {
+         "x": 0.70079637,
+         "y": 0.65670329
+        }
+       ]
+      },
+      "confidence": 0.51709467,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "$140.00\n",
+       "textSegments": [
+        {
+         "endIndex": "378",
+         "startIndex": "370"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "fieldName": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.17861205,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.31364509,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.31364509,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.17861205,
+         "y": 0.2421978
+        }
+       ]
+      },
+      "confidence": 0.13733362,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": ": Company ABC\n",
+       "textSegments": [
+        {
+         "endIndex": "60",
+         "startIndex": "46"
+        }
+       ]
+      }
+     },
+     "fieldValue": {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.12457338,
+         "y": 0.22505495
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.22505495
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.30945054
+        },
+        {
+         "x": 0.12457338,
+         "y": 0.30945054
+        }
+       ]
+      },
+      "confidence": 0.13733362,
+      "orientation": "PAGE_UP",
+      "textAnchor": {
+       "content": "FROMuser@companyabc.com\nADDRESS: 111 Main Street\nAnytown, USA\n",
+       "textSegments": [
+        {
+         "endIndex": "46",
+         "startIndex": "42"
+        },
+        {
+         "endIndex": "80",
+         "startIndex": "60"
+        },
+        {
+         "endIndex": "149",
+         "startIndex": "111"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "confidence": 1,
+   "id": "0",
+   "mentionText": "$140.00",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70079637,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.65670329
+        },
+        {
+         "x": 0.70079637,
+         "y": 0.65670329
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "properties": [
+    {
+     "confidence": 0.0085300114,
+     "id": "1",
+     "mentionText": "$140.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "currencyCode": "USD",
+       "units": "140"
+      },
+      "text": "140 USD"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.70079637,
+           "y": 0.64351648
+          },
+          {
+           "x": 0.7622298,
+           "y": 0.64351648
+          },
+          {
+           "x": 0.7622298,
+           "y": 0.65670329
+          },
+          {
+           "x": 0.70079637,
+           "y": 0.65670329
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "$140.00",
+      "textSegments": [
+       {
+        "endIndex": "377",
+        "startIndex": "370"
+       }
+      ]
+     },
+     "type": "vat/tax_amount"
+    }
+   ],
+   "textAnchor": {
+    "textSegments": [
+     {
+      "endIndex": "377",
+      "startIndex": "370"
+     }
+    ]
+   },
+   "type": "vat"
+  },
+  {
+   "confidence": 0.99414569,
+   "id": "2",
+   "mentionText": "01/01/1970",
+   "normalizedValue": {
+    "dateValue": {
+     "day": 1,
+     "month": 1,
+     "year": 1970
+    },
+    "text": "1970-01-01"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.79067123,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.87827075,
+         "y": 0.14153846
+        },
+        {
+         "x": 0.87827075,
+         "y": 0.15472527
+        },
+        {
+         "x": 0.79067123,
+         "y": 0.15472527
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "01/01/1970",
+    "textSegments": [
+     {
+      "endIndex": "24",
+      "startIndex": "14"
+     }
+    ]
+   },
+   "type": "invoice_date"
+  },
+  {
+   "confidence": 0.99308187,
+   "id": "3",
+   "mentionText": "01/01/2025",
+   "normalizedValue": {
+    "dateValue": {
+     "day": 1,
+     "month": 1,
+     "year": 2025
+    },
+    "text": "2025-01-01"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.16496018,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.25312856,
+         "y": 0.39252746
+        },
+        {
+         "x": 0.25312856,
+         "y": 0.40483516
+        },
+        {
+         "x": 0.16496018,
+         "y": 0.40483516
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "01/01/2025",
+    "textSegments": [
+     {
+      "endIndex": "226",
+      "startIndex": "216"
+     }
+    ]
+   },
+   "type": "due_date"
+  },
+  {
+   "confidence": 0.9391228,
+   "id": "4",
+   "mentionText": "6 month contract",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.19055745,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.32480091,
+         "y": 0.37362638
+        },
+        {
+         "x": 0.32480091,
+         "y": 0.38637364
+        },
+        {
+         "x": 0.19055745,
+         "y": 0.38637364
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "6 month contract",
+    "textSegments": [
+     {
+      "endIndex": "210",
+      "startIndex": "194"
+     }
+    ]
+   },
+   "type": "payment_terms"
+  },
+  {
+   "confidence": 0.93962258,
+   "id": "5",
+   "mentionText": "$140.00",
+   "normalizedValue": {
+    "moneyValue": {
+     "currencyCode": "USD",
+     "units": "140"
+    },
+    "text": "140 USD"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70079637,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.64351648
+        },
+        {
+         "x": 0.7622298,
+         "y": 0.65670329
+        },
+        {
+         "x": 0.70079637,
+         "y": 0.65670329
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "$140.00",
+    "textSegments": [
+     {
+      "endIndex": "377",
+      "startIndex": "370"
+     }
+    ]
+   },
+   "type": "total_tax_amount"
+  },
+  {
+   "confidence": 0.92609853,
+   "id": "6",
+   "mentionText": "2000.00",
+   "normalizedValue": {
+    "moneyValue": {
+     "units": "2000"
+    },
+    "text": "2000"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70875996,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.77189988,
+         "y": 0.61274725
+        },
+        {
+         "x": 0.77189988,
+         "y": 0.62725276
+        },
+        {
+         "x": 0.70875996,
+         "y": 0.62725276
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "2000.00",
+    "textSegments": [
+     {
+      "endIndex": "365",
+      "startIndex": "358"
+     }
+    ]
+   },
+   "type": "net_amount"
+  },
+  {
+   "confidence": 0.92631412,
+   "id": "7",
+   "mentionText": "John Doe",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.55460751,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.62855518,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.62855518,
+         "y": 0.23824176
+        },
+        {
+         "x": 0.55460751,
+         "y": 0.23824176
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "John Doe",
+    "textSegments": [
+     {
+      "endIndex": "92",
+      "startIndex": "84"
+     }
+    ]
+   },
+   "type": "receiver_name"
+  },
+  {
+   "confidence": 0.73842067,
+   "id": "8",
+   "mentionText": "2140.00",
+   "normalizedValue": {
+    "moneyValue": {
+     "units": "2140"
+    },
+    "text": "2140"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.71103525,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.77360636,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.77360636,
+         "y": 0.68879122
+        },
+        {
+         "x": 0.71103525,
+         "y": 0.68879122
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "2140.00",
+    "textSegments": [
+     {
+      "endIndex": "398",
+      "startIndex": "391"
+     }
+    ]
+   },
+   "type": "total_amount"
+  },
+  {
+   "confidence": 0.67992091,
+   "id": "9",
+   "mentionText": "Company ABC",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.19795223,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.31342435,
+         "y": 0.2254945
+        },
+        {
+         "x": 0.31342435,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.19795223,
+         "y": 0.2421978
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "Company ABC",
+    "textSegments": [
+     {
+      "endIndex": "59",
+      "startIndex": "48"
+     }
+    ]
+   },
+   "type": "supplier_name"
+  },
+  {
+   "confidence": 0.6292581,
+   "id": "10",
+   "mentionText": "222 Main Street\nAnytown, USA",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.60409558,
+         "y": 0.27604395
+        },
+        {
+         "x": 0.73321956,
+         "y": 0.27604395
+        },
+        {
+         "x": 0.73321956,
+         "y": 0.30945054
+        },
+        {
+         "x": 0.60409558,
+         "y": 0.30945054
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "222 Main Street\nAnytown, USA",
+    "textSegments": [
+     {
+      "endIndex": "186",
+      "startIndex": "158"
+     }
+    ]
+   },
+   "type": "receiver_address"
+  },
+  {
+   "confidence": 0.60170889,
+   "id": "11",
+   "mentionText": "$",
+   "normalizedValue": {
+    "text": "USD"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70136517,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.70591581,
+         "y": 0.67516482
+        },
+        {
+         "x": 0.70591581,
+         "y": 0.68791211
+        },
+        {
+         "x": 0.70136517,
+         "y": 0.68791211
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "$",
+    "textSegments": [
+     {
+      "endIndex": "391",
+      "startIndex": "390"
+     }
+    ]
+   },
+   "type": "currency"
+  },
+  {
+   "confidence": 0.56864369,
+   "id": "12",
+   "mentionText": "111 Main Street\nAnytown, USA",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.22354949,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.35210466,
+         "y": 0.27648351
+        },
+        {
+         "x": 0.35210466,
+         "y": 0.30945054
+        },
+        {
+         "x": 0.22354949,
+         "y": 0.30945054
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "111 Main Street\nAnytown, USA",
+    "textSegments": [
+     {
+      "endIndex": "148",
+      "startIndex": "120"
+     }
+    ]
+   },
+   "type": "supplier_address"
+  },
+  {
+   "confidence": 0.5,
+   "id": "13",
+   "mentionText": "johndoe@email.com",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.55062568,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.71615469,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.71615469,
+         "y": 0.25714287
+        },
+        {
+         "x": 0.55062568,
+         "y": 0.25714287
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "johndoe@email.com",
+    "textSegments": [
+     {
+      "endIndex": "110",
+      "startIndex": "93"
+     }
+    ]
+   },
+   "type": "receiver_email"
+  },
+  {
+   "confidence": 0.38972196,
+   "id": "14",
+   "mentionText": "NO. 001",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.81171787,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.17362638
+        },
+        {
+         "x": 0.81171787,
+         "y": 0.17362638
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "NO. 001",
+    "textSegments": [
+     {
+      "endIndex": "41",
+      "startIndex": "34"
+     }
+    ]
+   },
+   "type": "invoice_id"
+  },
+  {
+   "confidence": 0.17637831,
+   "id": "15",
+   "mentionText": "user@companyabc.com",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.20022753,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.2421978
+        },
+        {
+         "x": 0.39419794,
+         "y": 0.25714287
+        },
+        {
+         "x": 0.20022753,
+         "y": 0.25714287
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "user@companyabc.com",
+    "textSegments": [
+     {
+      "endIndex": "79",
+      "startIndex": "60"
+     }
+    ]
+   },
+   "type": "supplier_email"
+  },
+  {
+   "confidence": 0.014726358,
+   "id": "16",
+   "mentionText": "$600.00",
+   "normalizedValue": {
+    "moneyValue": {
+     "currencyCode": "USD",
+     "units": "600"
+    },
+    "text": "600 USD"
+   },
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.70079637,
+         "y": 0.5498901
+        },
+        {
+         "x": 0.76166099,
+         "y": 0.5498901
+        },
+        {
+         "x": 0.76166099,
+         "y": 0.56395602
+        },
+        {
+         "x": 0.70079637,
+         "y": 0.56395602
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "$600.00",
+    "textSegments": [
+     {
+      "endIndex": "347",
+      "startIndex": "340"
+     }
+    ]
+   },
+   "type": "freight_amount"
+  },
+  {
+   "confidence": 0.0044533103,
+   "id": "17",
+   "mentionText": "001",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.85210466,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.17362638
+        },
+        {
+         "x": 0.85210466,
+         "y": 0.17362638
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "001",
+    "textSegments": [
+     {
+      "endIndex": "41",
+      "startIndex": "38"
+     }
+    ]
+   },
+   "type": "purchase_order"
+  },
+  {
+   "confidence": 0.0016544734,
+   "id": "18",
+   "mentionText": "001",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.85210466,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.16087912
+        },
+        {
+         "x": 0.87997723,
+         "y": 0.17362638
+        },
+        {
+         "x": 0.85210466,
+         "y": 0.17362638
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "001",
+    "textSegments": [
+     {
+      "endIndex": "41",
+      "startIndex": "38"
+     }
+    ]
+   },
+   "type": "receiver_tax_id"
+  },
+  {
+   "confidence": 0.0000151808,
+   "id": "19",
+   "mentionText": "50",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.31513083,
+         "y": 0.55032969
+        },
+        {
+         "x": 0.33617747,
+         "y": 0.55032969
+        },
+        {
+         "x": 0.33617747,
+         "y": 0.56263739
+        },
+        {
+         "x": 0.31513083,
+         "y": 0.56263739
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "textAnchor": {
+    "content": "50",
+    "textSegments": [
+     {
+      "endIndex": "332",
+      "startIndex": "330"
+     }
+    ]
+   },
+   "type": "supplier_iban"
+  },
+  {
+   "confidence": 1,
+   "id": "20",
+   "mentionText": "Tool A 500 1.00 500.00",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.12741752,
+         "y": 0.48703298
+        },
+        {
+         "x": 0.76393628,
+         "y": 0.48703298
+        },
+        {
+         "x": 0.76393628,
+         "y": 0.50153846
+        },
+        {
+         "x": 0.12741752,
+         "y": 0.50153846
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "properties": [
+    {
+     "confidence": 0.27429417,
+     "id": "21",
+     "mentionText": "Tool A",
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.12741752,
+           "y": 0.48791209
+          },
+          {
+           "x": 0.17178611,
+           "y": 0.48791209
+          },
+          {
+           "x": 0.17178611,
+           "y": 0.50021976
+          },
+          {
+           "x": 0.12741752,
+           "y": 0.50021976
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "Tool A",
+      "textSegments": [
+       {
+        "endIndex": "272",
+        "startIndex": "266"
+       }
+      ]
+     },
+     "type": "line_item/description"
+    },
+    {
+     "confidence": 0.80564255,
+     "id": "22",
+     "mentionText": "500",
+     "normalizedValue": {
+      "text": "500"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.31626847,
+           "y": 0.48791209
+          },
+          {
+           "x": 0.34584755,
+           "y": 0.48791209
+          },
+          {
+           "x": 0.34584755,
+           "y": 0.50021976
+          },
+          {
+           "x": 0.31626847,
+           "y": 0.50021976
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "500",
+      "textSegments": [
+       {
+        "endIndex": "276",
+        "startIndex": "273"
+       }
+      ]
+     },
+     "type": "line_item/quantity"
+    },
+    {
+     "confidence": 0.91168684,
+     "id": "23",
+     "mentionText": "1.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "1"
+      },
+      "text": "1"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.52161545,
+           "y": 0.48747253
+          },
+          {
+           "x": 0.55290103,
+           "y": 0.48747253
+          },
+          {
+           "x": 0.55290103,
+           "y": 0.49978021
+          },
+          {
+           "x": 0.52161545,
+           "y": 0.49978021
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "1.00",
+      "textSegments": [
+       {
+        "endIndex": "282",
+        "startIndex": "278"
+       }
+      ]
+     },
+     "type": "line_item/unit_price"
+    },
+    {
+     "confidence": 0.91477633,
+     "id": "24",
+     "mentionText": "500.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "500"
+      },
+      "text": "500"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.70875996,
+           "y": 0.48703298
+          },
+          {
+           "x": 0.76393628,
+           "y": 0.48703298
+          },
+          {
+           "x": 0.76393628,
+           "y": 0.50153846
+          },
+          {
+           "x": 0.70875996,
+           "y": 0.50153846
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "500.00",
+      "textSegments": [
+       {
+        "endIndex": "290",
+        "startIndex": "284"
+       }
+      ]
+     },
+     "type": "line_item/amount"
+    }
+   ],
+   "textAnchor": {
+    "textSegments": [
+     {
+      "endIndex": "272",
+      "startIndex": "266"
+     },
+     {
+      "endIndex": "276",
+      "startIndex": "273"
+     },
+     {
+      "endIndex": "282",
+      "startIndex": "278"
+     },
+     {
+      "endIndex": "290",
+      "startIndex": "284"
+     }
+    ]
+   },
+   "type": "line_item"
+  },
+  {
+   "confidence": 1,
+   "id": "25",
+   "mentionText": "Service B 1 900.00 900.00",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.1268487,
+         "y": 0.51780218
+        },
+        {
+         "x": 0.76336747,
+         "y": 0.51780218
+        },
+        {
+         "x": 0.76336747,
+         "y": 0.53274727
+        },
+        {
+         "x": 0.1268487,
+         "y": 0.53274727
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "properties": [
+    {
+     "confidence": 0.18043423,
+     "id": "26",
+     "mentionText": "Service B",
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.1268487,
+           "y": 0.51824176
+          },
+          {
+           "x": 0.19624573,
+           "y": 0.51824176
+          },
+          {
+           "x": 0.19624573,
+           "y": 0.53098899
+          },
+          {
+           "x": 0.1268487,
+           "y": 0.53098899
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "Service B",
+      "textSegments": [
+       {
+        "endIndex": "300",
+        "startIndex": "291"
+       }
+      ]
+     },
+     "type": "line_item/description"
+    },
+    {
+     "confidence": 0.63845867,
+     "id": "27",
+     "mentionText": "1",
+     "normalizedValue": {
+      "text": "1"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.31968147,
+           "y": 0.51956046
+          },
+          {
+           "x": 0.32423207,
+           "y": 0.51956046
+          },
+          {
+           "x": 0.32423207,
+           "y": 0.53142858
+          },
+          {
+           "x": 0.31968147,
+           "y": 0.53142858
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "1",
+      "textSegments": [
+       {
+        "endIndex": "302",
+        "startIndex": "301"
+       }
+      ]
+     },
+     "type": "line_item/quantity"
+    },
+    {
+     "confidence": 0.91091561,
+     "id": "28",
+     "mentionText": "900.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "900"
+      },
+      "text": "900"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.51763368,
+           "y": 0.51912087
+          },
+          {
+           "x": 0.57167238,
+           "y": 0.51912087
+          },
+          {
+           "x": 0.57167238,
+           "y": 0.53186816
+          },
+          {
+           "x": 0.51763368,
+           "y": 0.53186816
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "900.00",
+      "textSegments": [
+       {
+        "endIndex": "310",
+        "startIndex": "304"
+       }
+      ]
+     },
+     "type": "line_item/unit_price"
+    },
+    {
+     "confidence": 0.92630732,
+     "id": "29",
+     "mentionText": "900.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "900"
+      },
+      "text": "900"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.70989764,
+           "y": 0.51780218
+          },
+          {
+           "x": 0.76336747,
+           "y": 0.51780218
+          },
+          {
+           "x": 0.76336747,
+           "y": 0.53274727
+          },
+          {
+           "x": 0.70989764,
+           "y": 0.53274727
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "900.00",
+      "textSegments": [
+       {
+        "endIndex": "318",
+        "startIndex": "312"
+       }
+      ]
+     },
+     "type": "line_item/amount"
+    }
+   ],
+   "textAnchor": {
+    "textSegments": [
+     {
+      "endIndex": "300",
+      "startIndex": "291"
+     },
+     {
+      "endIndex": "302",
+      "startIndex": "301"
+     },
+     {
+      "endIndex": "310",
+      "startIndex": "304"
+     },
+     {
+      "endIndex": "318",
+      "startIndex": "312"
+     }
+    ]
+   },
+   "type": "line_item"
+  },
+  {
+   "confidence": 1,
+   "id": "30",
+   "mentionText": "Resource C 50 12.00 600.00",
+   "pageAnchor": {
+    "pageRefs": [
+     {
+      "boundingPoly": {
+       "normalizedVertices": [
+        {
+         "x": 0.12400455,
+         "y": 0.5498901
+        },
+        {
+         "x": 0.76166099,
+         "y": 0.5498901
+        },
+        {
+         "x": 0.76166099,
+         "y": 0.56395602
+        },
+        {
+         "x": 0.12400455,
+         "y": 0.56395602
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "properties": [
+    {
+     "confidence": 0.17639633,
+     "id": "31",
+     "mentionText": "Resource C",
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.12400455,
+           "y": 0.5498901
+          },
+          {
+           "x": 0.21615472,
+           "y": 0.5498901
+          },
+          {
+           "x": 0.21615472,
+           "y": 0.56307691
+          },
+          {
+           "x": 0.12400455,
+           "y": 0.56307691
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "Resource C",
+      "textSegments": [
+       {
+        "endIndex": "329",
+        "startIndex": "319"
+       }
+      ]
+     },
+     "type": "line_item/description"
+    },
+    {
+     "confidence": 0.77324623,
+     "id": "32",
+     "mentionText": "50",
+     "normalizedValue": {
+      "text": "50"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.31513083,
+           "y": 0.55032969
+          },
+          {
+           "x": 0.33617747,
+           "y": 0.55032969
+          },
+          {
+           "x": 0.33617747,
+           "y": 0.56263739
+          },
+          {
+           "x": 0.31513083,
+           "y": 0.56263739
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "50",
+      "textSegments": [
+       {
+        "endIndex": "332",
+        "startIndex": "330"
+       }
+      ]
+     },
+     "type": "line_item/quantity"
+    },
+    {
+     "confidence": 0.90924191,
+     "id": "33",
+     "mentionText": "12.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "12"
+      },
+      "text": "12"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.51934016,
+           "y": 0.55032969
+          },
+          {
+           "x": 0.56029582,
+           "y": 0.55032969
+          },
+          {
+           "x": 0.56029582,
+           "y": 0.5635165
+          },
+          {
+           "x": 0.51934016,
+           "y": 0.5635165
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "12.00",
+      "textSegments": [
+       {
+        "endIndex": "339",
+        "startIndex": "334"
+       }
+      ]
+     },
+     "type": "line_item/unit_price"
+    },
+    {
+     "confidence": 0.92716461,
+     "id": "34",
+     "mentionText": "600.00",
+     "normalizedValue": {
+      "moneyValue": {
+       "units": "600"
+      },
+      "text": "600"
+     },
+     "pageAnchor": {
+      "pageRefs": [
+       {
+        "boundingPoly": {
+         "normalizedVertices": [
+          {
+           "x": 0.70762229,
+           "y": 0.5498901
+          },
+          {
+           "x": 0.76166099,
+           "y": 0.5498901
+          },
+          {
+           "x": 0.76166099,
+           "y": 0.56395602
+          },
+          {
+           "x": 0.70762229,
+           "y": 0.56395602
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "textAnchor": {
+      "content": "600.00",
+      "textSegments": [
+       {
+        "endIndex": "347",
+        "startIndex": "341"
+       }
+      ]
+     },
+     "type": "line_item/amount"
+    }
+   ],
+   "textAnchor": {
+    "textSegments": [
+     {
+      "endIndex": "329",
+      "startIndex": "319"
+     },
+     {
+      "endIndex": "332",
+      "startIndex": "330"
+     },
+     {
+      "endIndex": "339",
+      "startIndex": "334"
+     },
+     {
+      "endIndex": "347",
+      "startIndex": "341"
+     }
+    ]
+   },
+   "type": "line_item"
+  }
+ ]
+}

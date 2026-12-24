@@ -1,0 +1,724 @@
+{
+ "text": "Delivery note\nNorthfield Paper (made up)\nDelivery note no. Date\n| DN-20417 14 Oct 2026\ni Deliver to\nUnit 4 Mill Lane, Westbury\nArticle Boxes\nCopy paper A4, 80 g 29\n: Weight in kg Order no.\n318.5 PO-7731\n: Condition on arrival\n2 borea wel] taken back\n‘Received by Time\nMM. Okafor 09:40\nMade-up form for a demo. No real person, company or order.\n",
+ "confidence": 83,
+ "blocks": [
+  {
+   "paragraphs": [
+    {
+     "lines": [
+      {
+       "words": [
+        {
+         "text": "Delivery",
+         "confidence": 96,
+         "bbox": {
+          "x0": 144,
+          "y0": 127,
+          "x1": 436,
+          "y1": 199
+         }
+        },
+        {
+         "text": "note",
+         "confidence": 96,
+         "bbox": {
+          "x0": 464,
+          "y0": 131,
+          "x1": 618,
+          "y1": 186
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Northfield",
+         "confidence": 96,
+         "bbox": {
+          "x0": 141,
+          "y0": 215,
+          "x1": 300,
+          "y1": 243
+         }
+        },
+        {
+         "text": "Paper",
+         "confidence": 96,
+         "bbox": {
+          "x0": 316,
+          "y0": 216,
+          "x1": 416,
+          "y1": 252
+         }
+        },
+        {
+         "text": "(made",
+         "confidence": 96,
+         "bbox": {
+          "x0": 428,
+          "y0": 217,
+          "x1": 533,
+          "y1": 265
+         }
+        },
+        {
+         "text": "up)",
+         "confidence": 96,
+         "bbox": {
+          "x0": 548,
+          "y0": 218,
+          "x1": 599,
+          "y1": 253
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Delivery",
+         "confidence": 94,
+         "bbox": {
+          "x0": 137,
+          "y0": 295,
+          "x1": 261,
+          "y1": 363
+         }
+        },
+        {
+         "text": "note",
+         "confidence": 96,
+         "bbox": {
+          "x0": 273,
+          "y0": 329,
+          "x1": 336,
+          "y1": 353
+         }
+        },
+        {
+         "text": "no.",
+         "confidence": 96,
+         "bbox": {
+          "x0": 349,
+          "y0": 335,
+          "x1": 392,
+          "y1": 353
+         }
+        },
+        {
+         "text": "Date",
+         "confidence": 96,
+         "bbox": {
+          "x0": 942,
+          "y0": 331,
+          "x1": 1010,
+          "y1": 357
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "|",
+         "confidence": 52,
+         "bbox": {
+          "x0": 50,
+          "y0": 404,
+          "x1": 52,
+          "y1": 406
+         }
+        },
+        {
+         "text": "DN-20417",
+         "confidence": 88,
+         "bbox": {
+          "x0": 159,
+          "y0": 403,
+          "x1": 414,
+          "y1": 438
+         }
+        },
+        {
+         "text": "14",
+         "confidence": 80,
+         "bbox": {
+          "x0": 963,
+          "y0": 402,
+          "x1": 1008,
+          "y1": 446
+         }
+        },
+        {
+         "text": "Oct",
+         "confidence": 95,
+         "bbox": {
+          "x0": 1036,
+          "y0": 403,
+          "x1": 1119,
+          "y1": 445
+         }
+        },
+        {
+         "text": "2026",
+         "confidence": 96,
+         "bbox": {
+          "x0": 1144,
+          "y0": 404,
+          "x1": 1268,
+          "y1": 446
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "i",
+         "confidence": 30,
+         "bbox": {
+          "x0": 11,
+          "y0": 549,
+          "x1": 13,
+          "y1": 551
+         }
+        },
+        {
+         "text": "Deliver",
+         "confidence": 96,
+         "bbox": {
+          "x0": 139,
+          "y0": 546,
+          "x1": 243,
+          "y1": 572
+         }
+        },
+        {
+         "text": "to",
+         "confidence": 96,
+         "bbox": {
+          "x0": 253,
+          "y0": 549,
+          "x1": 284,
+          "y1": 572
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Unit",
+         "confidence": 56,
+         "bbox": {
+          "x0": 61,
+          "y0": 618,
+          "x1": 279,
+          "y1": 673
+         }
+        },
+        {
+         "text": "4",
+         "confidence": 74,
+         "bbox": {
+          "x0": 296,
+          "y0": 628,
+          "x1": 328,
+          "y1": 676
+         }
+        },
+        {
+         "text": "Mill",
+         "confidence": 88,
+         "bbox": {
+          "x0": 351,
+          "y0": 620,
+          "x1": 454,
+          "y1": 674
+         }
+        },
+        {
+         "text": "Lane,",
+         "confidence": 88,
+         "bbox": {
+          "x0": 469,
+          "y0": 620,
+          "x1": 592,
+          "y1": 677
+         }
+        },
+        {
+         "text": "Westbury",
+         "confidence": 64,
+         "bbox": {
+          "x0": 624,
+          "y0": 623,
+          "x1": 859,
+          "y1": 691
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Article",
+         "confidence": 84,
+         "bbox": {
+          "x0": 135,
+          "y0": 762,
+          "x1": 229,
+          "y1": 803
+         }
+        },
+        {
+         "text": "Boxes",
+         "confidence": 96,
+         "bbox": {
+          "x0": 939,
+          "y0": 771,
+          "x1": 1031,
+          "y1": 797
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Copy",
+         "confidence": 95,
+         "bbox": {
+          "x0": 157,
+          "y0": 843,
+          "x1": 284,
+          "y1": 889
+         }
+        },
+        {
+         "text": "paper",
+         "confidence": 93,
+         "bbox": {
+          "x0": 319,
+          "y0": 852,
+          "x1": 479,
+          "y1": 889
+         }
+        },
+        {
+         "text": "A4,",
+         "confidence": 91,
+         "bbox": {
+          "x0": 514,
+          "y0": 846,
+          "x1": 600,
+          "y1": 887
+         }
+        },
+        {
+         "text": "80",
+         "confidence": 91,
+         "bbox": {
+          "x0": 650,
+          "y0": 846,
+          "x1": 706,
+          "y1": 881
+         }
+        },
+        {
+         "text": "g",
+         "confidence": 87,
+         "bbox": {
+          "x0": 746,
+          "y0": 855,
+          "x1": 775,
+          "y1": 892
+         }
+        },
+        {
+         "text": "29",
+         "confidence": 54,
+         "bbox": {
+          "x0": 965,
+          "y0": 852,
+          "x1": 1030,
+          "y1": 895
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": ":",
+         "confidence": 67,
+         "bbox": {
+          "x0": 27,
+          "y0": 998,
+          "x1": 28,
+          "y1": 1001
+         }
+        },
+        {
+         "text": "Weight",
+         "confidence": 95,
+         "bbox": {
+          "x0": 134,
+          "y0": 987,
+          "x1": 239,
+          "y1": 1019
+         }
+        },
+        {
+         "text": "in",
+         "confidence": 95,
+         "bbox": {
+          "x0": 251,
+          "y0": 987,
+          "x1": 274,
+          "y1": 1013
+         }
+        },
+        {
+         "text": "kg",
+         "confidence": 96,
+         "bbox": {
+          "x0": 287,
+          "y0": 988,
+          "x1": 319,
+          "y1": 1020
+         }
+        },
+        {
+         "text": "Order",
+         "confidence": 96,
+         "bbox": {
+          "x0": 937,
+          "y0": 992,
+          "x1": 1023,
+          "y1": 1017
+         }
+        },
+        {
+         "text": "no.",
+         "confidence": 95,
+         "bbox": {
+          "x0": 1035,
+          "y0": 999,
+          "x1": 1077,
+          "y1": 1018
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "318.5",
+         "confidence": 69,
+         "bbox": {
+          "x0": 155,
+          "y0": 1058,
+          "x1": 289,
+          "y1": 1102
+         }
+        },
+        {
+         "text": "PO-7731",
+         "confidence": 69,
+         "bbox": {
+          "x0": 957,
+          "y0": 1068,
+          "x1": 1179,
+          "y1": 1103
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": ":",
+         "confidence": 77,
+         "bbox": {
+          "x0": 9,
+          "y0": 1221,
+          "x1": 10,
+          "y1": 1224
+         }
+        },
+        {
+         "text": "Condition",
+         "confidence": 96,
+         "bbox": {
+          "x0": 134,
+          "y0": 1207,
+          "x1": 275,
+          "y1": 1239
+         }
+        },
+        {
+         "text": "on",
+         "confidence": 96,
+         "bbox": {
+          "x0": 288,
+          "y0": 1215,
+          "x1": 322,
+          "y1": 1233
+         }
+        },
+        {
+         "text": "arrival",
+         "confidence": 94,
+         "bbox": {
+          "x0": 335,
+          "y0": 1208,
+          "x1": 426,
+          "y1": 1234
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "2",
+         "confidence": 88,
+         "bbox": {
+          "x0": 148,
+          "y0": 1284,
+          "x1": 179,
+          "y1": 1311
+         }
+        },
+        {
+         "text": "borea",
+         "confidence": 54,
+         "bbox": {
+          "x0": 197,
+          "y0": 1264,
+          "x1": 328,
+          "y1": 1335
+         }
+        },
+        {
+         "text": "wel]",
+         "confidence": 60,
+         "bbox": {
+          "x0": 351,
+          "y0": 1264,
+          "x1": 458,
+          "y1": 1335
+         }
+        },
+        {
+         "text": "taken",
+         "confidence": 63,
+         "bbox": {
+          "x0": 478,
+          "y0": 1268,
+          "x1": 619,
+          "y1": 1320
+         }
+        },
+        {
+         "text": "back",
+         "confidence": 74,
+         "bbox": {
+          "x0": 637,
+          "y0": 1272,
+          "x1": 764,
+          "y1": 1321
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "‘Received",
+         "confidence": 75,
+         "bbox": {
+          "x0": 122,
+          "y0": 1427,
+          "x1": 271,
+          "y1": 1453
+         }
+        },
+        {
+         "text": "by",
+         "confidence": 95,
+         "bbox": {
+          "x0": 285,
+          "y0": 1428,
+          "x1": 319,
+          "y1": 1460
+         }
+        },
+        {
+         "text": "Time",
+         "confidence": 95,
+         "bbox": {
+          "x0": 933,
+          "y0": 1432,
+          "x1": 1006,
+          "y1": 1458
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "MM.",
+         "confidence": 29,
+         "bbox": {
+          "x0": 143,
+          "y0": 1485,
+          "x1": 209,
+          "y1": 1551
+         }
+        },
+        {
+         "text": "Okafor",
+         "confidence": 34,
+         "bbox": {
+          "x0": 228,
+          "y0": 1486,
+          "x1": 418,
+          "y1": 1581
+         }
+        },
+        {
+         "text": "09:40",
+         "confidence": 72,
+         "bbox": {
+          "x0": 963,
+          "y0": 1512,
+          "x1": 1106,
+          "y1": 1557
+         }
+        }
+       ]
+      },
+      {
+       "words": [
+        {
+         "text": "Made-up",
+         "confidence": 92,
+         "bbox": {
+          "x0": 131,
+          "y0": 1676,
+          "x1": 255,
+          "y1": 1705
+         }
+        },
+        {
+         "text": "form",
+         "confidence": 96,
+         "bbox": {
+          "x0": 266,
+          "y0": 1676,
+          "x1": 328,
+          "y1": 1700
+         }
+        },
+        {
+         "text": "for",
+         "confidence": 96,
+         "bbox": {
+          "x0": 340,
+          "y0": 1677,
+          "x1": 377,
+          "y1": 1700
+         }
+        },
+        {
+         "text": "a",
+         "confidence": 96,
+         "bbox": {
+          "x0": 387,
+          "y0": 1683,
+          "x1": 402,
+          "y1": 1700
+         }
+        },
+        {
+         "text": "demo.",
+         "confidence": 60,
+         "bbox": {
+          "x0": 414,
+          "y0": 1677,
+          "x1": 500,
+          "y1": 1701
+         }
+        },
+        {
+         "text": "No",
+         "confidence": 60,
+         "bbox": {
+          "x0": 514,
+          "y0": 1678,
+          "x1": 552,
+          "y1": 1701
+         }
+        },
+        {
+         "text": "real",
+         "confidence": 96,
+         "bbox": {
+          "x0": 564,
+          "y0": 1678,
+          "x1": 614,
+          "y1": 1702
+         }
+        },
+        {
+         "text": "person,",
+         "confidence": 96,
+         "bbox": {
+          "x0": 627,
+          "y0": 1685,
+          "x1": 730,
+          "y1": 1708
+         }
+        },
+        {
+         "text": "company",
+         "confidence": 94,
+         "bbox": {
+          "x0": 743,
+          "y0": 1685,
+          "x1": 872,
+          "y1": 1709
+         }
+        },
+        {
+         "text": "or",
+         "confidence": 96,
+         "bbox": {
+          "x0": 883,
+          "y0": 1686,
+          "x1": 911,
+          "y1": 1704
+         }
+        },
+        {
+         "text": "order.",
+         "confidence": 95,
+         "bbox": {
+          "x0": 921,
+          "y0": 1681,
+          "x1": 999,
+          "y1": 1704
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
