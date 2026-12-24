@@ -23,18 +23,21 @@ for (const path of pages) {
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     for (const icon of await page.locator('link[rel~=icon], link[rel=apple-touch-icon]').all())
       expect((await request.get((await icon.getAttribute('href'))!)).status()).toBe(200);
-
-    const footer = page.getByRole('contentinfo');
-    await expect(footer.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/fardanahmed/nexushq-review',
-    );
-    await expect(footer.getByRole('link', { name: 'Fardan Ahmed Khan' })).toHaveAttribute(
-      'href',
-      'https://fardanahmed.github.io/',
-    );
   });
 }
+
+test('who made it, and the code: on the first page only', async ({ page }) => {
+  await page.goto('/');
+  const links = page.getByRole('contentinfo').getByRole('link');
+  expect(await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([
+    ['Code on GitHub', 'https://github.com/fardanahmed/nexushq-review'],
+    ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
+  ]);
+  for (const path of ['/viewer/', '/threshold/', '/404.html']) {
+    await page.goto(path);
+    await expect(page.locator('footer'), path).toHaveCount(0);
+  }
+});
 
 test('robots.txt leads to the sitemap, the sitemap to every page and to nothing else', async ({ request }) => {
   const text = async (path: string) => (await request.get(path)).text();

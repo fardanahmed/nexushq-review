@@ -48,9 +48,16 @@ const pages = [
       </nav>
     </header>
     <main id="main" class={wide ? 'wide' : ''}><slot /></main>
-    <footer>
-      <a href="https://github.com/fardanahmed/nexushq-review">Code on GitHub</a>
-      <p>Made by <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a></p>
-    </footer>
+    {/* On the first page only: the same links out on every page would look like link building. */}
+    {
+      Astro.url.pathname === '/' && (
+        <footer>
+          <a href="https://github.com/fardanahmed/nexushq-review">Code on GitHub</a>
+          <p>
+            Made by <a href="https://fardanahmed.github.io/">Fardan Ahmed Khan</a>
+          </p>
+        </footer>
+      )
+    }
   </body>
 </html>
