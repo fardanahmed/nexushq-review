@@ -1,7 +1,8 @@
 ---
 title: Amazon A2I is closed to new customers. What now?
 description: Google has deprecated its review step too. What a person has to see when software reads documents, three ways to get there, and what each one leaves to you.
-date: 2027-01-05
+# Not decided yet: the page has to fit the new design first.
+date: 2100-01-01
 ---
 
 Software reads an invoice and says it is 64 % sure of the total. Somebody should look at that one number. Amazon and Google both had a ready step for this, and for a new project both are gone:
