@@ -1,5 +1,6 @@
+import { labelOf, printed, speaks, type Rect } from './labels.ts';
 import { openPdf } from './pdf.ts';
-import { boxAround, byPlace, CannotRead, type Box } from './readers/shape.ts';
+import { boxAround, CannotRead, type Box, type Size } from './readers/shape.ts';
 
 /** `open` waits for a person. `text` stays as it was written. */
 export type Cell = { value: string; is: 'text' | 'date' | 'number' | 'open' };
@@ -8,6 +9,8 @@ export type FormField = {
   name: string;
   /** What the form calls it for people who can't see it. Often empty. */
   title: string;
+  /** The words printed beside it, only looked for when the form's own name says nothing. */
+  label?: string;
   /** What is stored in the file. */
   value: string;
   /** What the page shows in that place, once for each place. Empty when the file doesn't say. */
@@ -34,7 +37,8 @@ export async function readForms(files: Input[], open = openPdf): Promise<{ forms
   const problems: Problem[] = [];
   for (const file of files) {
     try {
-      forms.push({ file: file.name, fields: await readForm(await file.arrayBuffer(), open) });
+      const parts = await readForm(await file.arrayBuffer(), open);
+      for (const { pages, fields } of parts) forms.push({ file: file.name + (parts.length > 1 ? pages : ''), fields });
     } catch (error) {
       problems.push({ file: file.name, says: whatWentWrong(error) });
     }
@@ -54,32 +58,43 @@ function whatWentWrong(error: unknown): string {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Widget = any;
 
-async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<FormField[]> {
+/** One field in one place. `on` is what a tick box says when it is ticked. */
+type Place = FormField & { on?: string };
+
+/** The forms in a file: nearly always one. */
+async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<{ pages: string; fields: FormField[] }[]> {
   const task = await open(bytes);
   try {
     const pdf = await task.promise;
-    const fields = new Map<string, FormField & { choices: Set<string> }>();
+    const pages: Place[][] = [];
     let text = false;
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
-      for (const a of (await page.getAnnotations()) as Widget[]) {
-        if (a.subtype !== 'Widget' || !a.fieldName || a.pushButton || a.fieldType === 'Sig') continue;
-        const field = fieldOf(a, n, page.view);
-        const there = fields.get(field.name);
-        if (!there) fields.set(field.name, { ...field, choices: new Set([a.exportValue]) });
-        else {
-          // The same field in a second place: one column, and every place has to show it.
-          there.shown.push(...field.shown);
-          there.choices.add(a.exportValue);
-          // Each tick box knows only about itself, so the ticked one answers for all with this name.
-          if (field.tick && field.value !== 'Off') there.value = field.value;
-          if (there.hidden && !field.hidden) Object.assign(there, { hidden: false, page: n, box: field.box });
-        }
-      }
-      if (!fields.size) text ||= (await page.getTextContent()).items.length > 0;
+      const view = page.getViewport({ scale: 1 });
+      const widgets = ((await page.getAnnotations()) as Widget[]).filter(({ subtype }) => subtype === 'Widget');
+      const places = widgets.map(({ rect }): Rect => {
+        // The page can be turned. Everything here is as a reader sees it.
+        const [x1, y1] = view.convertToViewportPoint(rect[0], rect[1]) as [number, number];
+        const [x2, y2] = view.convertToViewportPoint(rect[2], rect[3]) as [number, number];
+        return { left: Math.min(x1, x2), top: Math.min(y1, y2), right: Math.max(x1, x2), bottom: Math.max(y1, y2) };
+      });
+      const silent = (a: Widget) => !speaks(a.fieldName) && !speaks(a.alternativeText ?? '');
+      // shortcut: every file is looked at for names, though the table takes those of the first one of its kind. About
+      // 11 ms for a W-9, remember them for each kind when stacks of a thousand are usual
+      const items =
+        widgets.some(silent) || !pages.some(({ length }) => length) ? (await page.getTextContent()).items : [];
+      const runs = printed(items, view, places);
+      text ||= items.length > 0;
+      pages.push(
+        widgets.flatMap((a, i) => {
+          if (!a.fieldName || a.pushButton || a.fieldType === 'Sig') return [];
+          const label = silent(a) ? labelOf(places[i]!, !!a.checkBox, runs, places, view.width) : undefined;
+          return [{ ...fieldOf(a, n, places[i]!, view), ...(label && { label }), on: a.exportValue }];
+        }),
+      );
       page.cleanup();
     }
-    if (!fields.size) {
+    if (!pages.flat().length) {
       if (((await pdf.getMetadata()).info as { IsXFAPresent?: boolean }).IsXFAPresent)
         throw new CannotRead(
           'This form was made with Adobe LiveCycle, in a format that is not read here. Open it in Adobe Acrobat.',
@@ -90,32 +105,102 @@ async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<FormF
           : 'This file is a scan or a photo. It has no form fields.',
       );
     }
-    const all = [...fields.values()].sort(byPlace);
     // A file can tell the program that opens it to draw every field again. PDF.js gives no text for the page then, for
     // none of the fields. So one field with text is the proof that an empty place on the page is really empty.
-    const drawn = all.some(({ shown }) => shown.some(Boolean));
-    return all.map(({ choices, ...field }) => {
-      if (!drawn) field.shown = [];
-      if (!field.tick) return field;
-      const off = field.value === 'Off';
-      // Several boxes with one name are a choice: the name of the ticked one is the answer. A single box is yes or no.
-      if (choices.size > 1) return { ...field, tick: false, value: off ? '' : field.value };
-      return { ...field, value: off ? 'No' : 'Yes' };
+    const drawn = pages.flat().some(({ shown }) => shown.some(Boolean));
+    const parts = split(pages);
+    return parts.map((part, i) => {
+      const [from, to] = [i * part.length + 1, (i + 1) * part.length];
+      const fields = inOrder(together(part.flat()));
+      if (!drawn) for (const field of fields) field.shown = [];
+      return { pages: from === to ? `, page ${from}` : `, pages ${from} to ${to}`, fields };
     });
   } finally {
     await task.destroy();
   }
 }
 
+/**
+ * People join filled forms into one file before they look for a tool. The fields come again then, either with the same
+ * name and another value, which one form can't have, or with a number behind the name: "Applicant [19]".
+ */
+function split(pages: Place[][]): Place[][][] {
+  const base = (name: string) => name.replace(/ \[\d+\]$/, '');
+  const keys = pages.map((page) => JSON.stringify([...new Set(page.map(({ name }) => base(name)))].sort()));
+  const values = new Map<string, string>();
+  const other = pages.flat().some(({ name, value, on }) => {
+    // Of a choice, each box says only whether it is the one.
+    if (on !== undefined) return false;
+    const first = values.get(name) ?? value;
+    values.set(name, first);
+    return first !== value;
+  });
+  // Every field of a page is there on an earlier page, and all of them have got a number.
+  const copy = (page: Place[], n: number) =>
+    page.length > 0 && keys.indexOf(keys[n]!) < n && page.every(({ name }) => name !== base(name));
+  if (!other && !pages.some(copy)) return [pages];
+  const length = keys.findIndex(
+    (_, n) => n > 0 && keys.length % n === 0 && keys.every((key, i) => key === keys[i % n]),
+  );
+  if (length < 1) throw new CannotRead('This file holds several forms joined together. Add the single files instead.');
+  return Array.from({ length: pages.length / length }, (_, i) =>
+    pages
+      .slice(i * length, (i + 1) * length)
+      .map((page) => page.map((field) => ({ ...field, name: base(field.name) }))),
+  );
+}
+
+/** The same field in a second place is one column, and every place has to show it. */
+function together(places: Place[]): FormField[] {
+  const fields = new Map<string, FormField & { choices: Set<string | undefined> }>();
+  for (const { on, ...field } of places) {
+    const there = fields.get(field.name);
+    if (!there) {
+      fields.set(field.name, { ...field, choices: new Set([on]) });
+      continue;
+    }
+    there.shown.push(...field.shown);
+    there.choices.add(on);
+    // Each tick box knows only about itself, so the ticked one answers for all with this name.
+    if (field.tick && field.value !== 'Off') there.value = field.value;
+    if (there.hidden && !field.hidden) Object.assign(there, { hidden: false, page: field.page, box: field.box });
+  }
+  return [...fields.values()].map(({ choices, ...field }) => {
+    if (!field.tick) return field;
+    const off = field.value === 'Off';
+    if (choices.size === 1) return { ...field, value: off ? 'No' : 'Yes' };
+    // Several boxes with one name are a choice: the name of the ticked one is the answer, and the words beside the
+    // first one are not the name of the column.
+    return { ...field, tick: false, value: off ? '' : field.value, label: undefined };
+  });
+}
+
+/**
+ * Down the page and from left to right, as people read. One row is what starts, or has its middle, at the same height:
+ * a tick box beside a taller field, and the first of three fields beside a large one.
+ */
+function inOrder(fields: FormField[]): FormField[] {
+  // A field that can't be seen on the page comes last.
+  const place = ({ box }: FormField) => box ?? { x: 0, y: 2, w: 0, h: 0 };
+  const rows: FormField[][] = [];
+  for (const field of fields.sort((a, b) => a.page - b.page || place(a).y - place(b).y)) {
+    const first = rows.at(-1)?.[0];
+    const [a, b] = [place(first ?? field), place(field)];
+    const apart = Math.min(b.y - a.y, Math.abs(b.y + b.h / 2 - a.y - a.h / 2));
+    if (first?.page === field.page && apart <= Math.min(a.h, b.h) / 2) rows.at(-1)!.push(field);
+    else rows.push([field]);
+  }
+  return rows.flatMap((row) => row.sort((a, b) => place(a).x - place(b).x));
+}
+
 const tidy = (text: string) => text.replace(/\r\n?/g, '\n').trim();
 
-function fieldOf(a: Widget, page: number, [left, bottom, right, top]: number[]): FormField {
-  const [x1, y1, x2, y2] = a.rect;
+function fieldOf(a: Widget, page: number, place: Rect, view: Size): FormField {
   const corners = [
-    { x: x1 - left!, y: top! - y2 },
-    { x: x2 - left!, y: top! - y1 },
+    { x: place.left, y: place.top },
+    { x: place.right, y: place.bottom },
   ];
-  const box = boxAround(corners, { width: right! - left!, height: top! - bottom! });
+  const box = boxAround(corners, view);
   return {
     name: a.fieldName,
     title: tidy(a.alternativeText ?? ''),

@@ -7,15 +7,37 @@ export type Status = 'open' | 'second' | 'differ' | 'done';
 
 const months = 'January February March April May June July August September October November December'.split(' ');
 
-/** `first`: what comes first in the text, when it could have been the other one. */
-export type Day = { y?: number; m: number; d: number; first?: 'day' | 'month' };
+/**
+ * `first`: what comes first in the text, when it could have been the other one. `weekday`: the real one, when the text
+ * names another.
+ */
+export type Day = { y?: number; m: number; d: number; first?: 'day' | 'month'; weekday?: string };
+
+const weekdays = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+const starts = (names: string[], short = '') =>
+  names.findIndex((name) => name.toLowerCase().startsWith(short.toLowerCase()));
+
+// shortcut: two digits are read as Excel does, 29 is 2029 and 30 is 1930, ask when a form has later years
+export const fullYear = (y: number) => (y < 30 ? y + 2000 : y < 100 ? y + 1900 : y);
 
 /** Every day that a text can mean. Only a date such as 03/04/2026 has two of them. */
 export function days(value: string): Day[] {
-  const text = value.trim();
+  const [, name, rest] = /^([a-z]{3,9})\.?,?\s+(.+)$/i.exec(value.trim()) ?? [];
+  const weekday = name ? starts(weekdays, name) : -1;
+  if (weekday < 0) return plainDays(value.trim());
+  const all = plainDays(rest!).map((day) => {
+    const real = new Date(Date.UTC(fullYear(day.y ?? 0), day.m - 1, day.d)).getUTCDay();
+    return real === weekday || day.y === undefined ? day : { ...day, weekday: weekdays[real]! };
+  });
+  // Friday 03/04/2026 can only be in April: 4 March is a Wednesday.
+  const fits = all.filter((day) => !day.weekday);
+  return fits.length ? fits : all;
+}
+
+function plainDays(text: string): Day[] {
   const real = ({ y = 2024, m, d }: Day) =>
     m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y < 100 ? y + 2000 : y, m, 0)).getUTCDate();
-  const [, y, m, d] = /^(\d{4})-(\d\d?)-(\d\d?)$/.exec(text)?.map(Number) ?? [];
+  const [, y, , m, d] = /^(\d{4})([-/.])(\d\d?)\2(\d\d?)$/.exec(text)?.map(Number) ?? [];
   if (y) return [{ y, m: m!, d: d! }].filter(real);
   const [, a, b, c] = /^(\d\d?)[/.-](\d\d?)[/.-](\d{4}|\d\d)$/.exec(text)?.map(Number) ?? [];
   if (a !== undefined) {
@@ -27,8 +49,10 @@ export function days(value: string): Day[] {
   }
   // shortcut: English names of months only, others go to a person, add names when somebody needs them
   const [, before, name, after, year] =
-    /^(\d\d?)?\.?[ -]?([a-z]{3,9})\.?[ -]?(\d\d?)?,?(?:[ -](\d{4}|\d\d))?$/i.exec(text) ?? [];
-  const month = name ? months.findIndex((full) => full.toLowerCase().startsWith(name.toLowerCase())) + 1 : 0;
+    /^(?:(\d\d?)(?:st|nd|rd|th)?)?\.?[ -]?(?:of )?([a-z]{3,9})\.?[ -]?(?:(\d\d?)(?:st|nd|rd|th)?)?,?(?:[ -](\d{4}|\d\d))?$/i.exec(
+      text,
+    ) ?? [];
+  const month = name ? starts(months, name) + 1 : 0;
   if (!before === !after) return [];
   return [{ ...(year && { y: Number(year) }), m: month, d: Number(before ?? after) }].filter(real);
 }
@@ -38,7 +62,7 @@ export const say = ({ y, m, d }: Day) =>
 
 /** 03/04/2026 is two dates. Returns both, or `null` when there is only one way to read it. */
 export function bothDates(value: string): [string, string] | null {
-  const [one, two] = /^\s*\d+([/.-])\d+\1\d+\s*$/.test(value) ? days(value) : [];
+  const [one, two] = /(^|\s)\d+([/.-])\d+\2\d+\s*$/.test(value) ? days(value) : [];
   return one && two ? [say(one), say(two)] : null;
 }
 
@@ -61,7 +85,7 @@ export function possible(kind: Kind, value: string): boolean {
   if (kind === 'code') return /^(?=.*\d)[A-Z\d]+([-/. ][A-Z\d]+)*$/.test(text);
   if (kind === 'number') return /^[+-]?\d+([ .,'\u00a0]\d+)*$/.test(text);
   if (kind === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
-  return days(text).length > 0;
+  return days(text).some(({ weekday }) => !weekday);
 }
 
 /** Why a person has to look at this field. Empty: nobody has to. `kind` comes from whoever set up the form, never from a guess. */

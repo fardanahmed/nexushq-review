@@ -1,18 +1,26 @@
 import type { Cell, Form, FormField } from './forms.ts';
-import { csv, days, say } from './review.ts';
+import { LONGEST, speaks } from './labels.ts';
+import { csv, days, fullYear, say } from './review.ts';
 
 /**
  * One way to read what somebody wrote. `way` is the habit behind it: the day first, or the comma before the cents.
  * One value often can't tell which habit it was. The other forms in the stack can.
  */
 type Way = 'day' | 'month' | ',' | '.';
-type Reading = { value: string; is: 'date' | 'number'; says: string; way?: Way };
+type Reading = { value: string; is: 'date' | 'number'; says: string; way?: Way; weekday?: string };
 export type Choice = NonNullable<FormField['answer']> & { says: string };
 /** A question for a person. To answer it, put a choice, or what the person typed, into `field.answer`. */
 export type Doubt = { form: Form; field: FormField; row: number; column: string; says: string; choices: Choice[] };
 /** A column that is empty in some of the forms, or in all of them. */
 export type Gap = { column: string; at: { form: Form; field: FormField }[] };
-export type Table = { columns: string[]; rows: { file: string; cells: Cell[] }[]; doubts: Doubt[]; gaps: Gap[] };
+/** `names` are the form's own names for the columns. */
+export type Table = {
+  columns: string[];
+  names: string[];
+  rows: { file: string; cells: Cell[] }[];
+  doubts: Doubt[];
+  gaps: Gap[];
+};
 
 /** One table for each kind of form, one row for each file, the columns in the order of the form. */
 export function toTables(forms: Form[]): { tables: Table[]; note: string | null } {
@@ -25,9 +33,12 @@ export function toTables(forms: Form[]): { tables: Table[]; note: string | null 
 
 function toTable(forms: Form[]): Table {
   const first = forms[0]!.fields;
-  const columns = first.map(({ name, title }) =>
-    title && title.length <= 60 && first.filter((other) => other.title === title).length === 1 ? title : name,
+  const names = first.map(({ name }) => name);
+  const wanted = first.map(({ name, title, label }) =>
+    title.length <= LONGEST && speaks(title) ? title : speaks(name) ? name : (label ?? name),
   );
+  // Two columns that would have the same name both keep the one from the form.
+  const columns = wanted.map((name, c) => (wanted.indexOf(name) === wanted.lastIndexOf(name) ? name : names[c]!));
   const rows = forms.map(({ file }) => ({ file, cells: [] as Cell[] }));
   const doubts: Doubt[] = [];
   const gaps: Gap[] = [];
@@ -45,7 +56,7 @@ function toTable(forms: Form[]): Table {
   });
   // Empty in one form of a hundred is a slip, empty in all of them is a field that nobody needs.
   gaps.sort((a, b) => a.at.length - b.at.length);
-  return { columns, rows, doubts, gaps };
+  return { columns, names, rows, doubts, gaps };
 }
 
 type Verdict = { cell: Cell; doubt?: Pick<Doubt, 'says' | 'choices'> };
@@ -65,17 +76,31 @@ function judge(fields: FormField[]): Verdict[] {
   });
   const ways = new Set(sure.flatMap(({ way }) => way ?? []));
   const places = ({ value }: Reading) => /\d\.(\d+)/.exec(value)?.[1]!.length;
-  const filled = seen.filter(({ field, text }) => text && !field.answer?.is);
-  const mostly = (is: Reading['is']) =>
-    filled.length > 0 &&
-    filled.filter(({ field, readings }) => (field.format ?? readings[0])?.is === is).length * 2 >= filled.length;
-  const signs = filled.some(({ field, text }) => field.format?.is === 'number' || /[.,]/.test(text));
-  const kind = mostly('date') ? 'date' : signs && mostly('number') ? 'number' : null;
+  // Those who wrote that there is nothing to say don't tell what the column is for.
+  const filled = seen.filter(
+    ({ field, text }) => text && !field.answer?.is && !/^(n\/?a|none|nil|[-\u2013\u2014]+)$/i.test(text),
+  );
+  const half = (of: typeof filled) => of.length > 0 && of.length * 2 >= filled.length;
+  const isDate = ({ field, readings }: (typeof filled)[0]) => (field.format ?? readings[0])?.is === 'date';
+  // 3 avril 2026 is a date for people. It counts, so that it doesn't stand between real dates without a word.
+  const like = (text: string) => text.length < 30 && /\b(19|20)\d\d\b/.test(text) && /(^|\D)\d\d?(\D|$)/.test(text);
+  const dates = filled.some(isDate) && half(filled.filter((one) => isDate(one) || like(one.text)));
+
+  const format = filled.some(({ field }) => field.format?.is === 'number');
+  const money = format || filled.some(({ text }) => /[.,]\d\d?$|\p{Sc}/u.test(text));
+  // 0300.123.456 is no amount, so the others in that column are none either. And amounts differ in length, codes don't.
+  const shapes = new Set(filled.map(({ text }) => text.replace(/\d/g, '0')));
+  const codes =
+    !money &&
+    (filled.some(({ text, readings }) => /^0\d/.test(text) && !readings.length) ||
+      (shapes.size === 1 && /^0{1,3}([.,])000(?:\1[0]{3})+$/.test([...shapes][0]!)));
+  const amounts =
+    !codes &&
+    (format || filled.some(({ text }) => /[.,]/.test(text))) &&
+    half(filled.filter(({ field, readings }) => (field.format ?? readings[0])?.is === 'number'));
+  const kind = dates ? 'date' : amounts ? 'number' : null;
   // 417 can be a number. In a column that also has 00417 it is a code, and all of them stay as they are.
   const plain = filled.every(({ text }) => /^(0|[1-9]\d{0,14})$/.test(text));
-  // 123.456.789 can be a code too. Amounts differ in length, codes don't.
-  const shapes = new Set(filled.map(({ text }) => text.replace(/\d/g, '0')));
-  const code = shapes.size === 1 && /^0{1,3}([.,])000(?:\1[0]{3})+$/.test([...shapes][0]!);
   const visible = fields.some(({ hidden }) => !hidden);
 
   return seen.map(({ field, text, readings }): Verdict => {
@@ -96,14 +121,16 @@ function judge(fields: FormField[]): Verdict[] {
       if (field.hidden && visible)
         return ask(`The field says ${value}, the page doesn't show it.`, [value, ''].map(asWritten));
     }
-    if (!text || code) return { cell: { value: text, is: 'text' } };
+    if (!text || (codes && !dates)) return { cell: { value: text, is: 'text' } };
     const settled = readings.filter((reading) => reading.way && ways.has(reading.way));
     // Beside 1,050.00 and 2,400.00 the point in 1.234 should be for decimals, but nobody else has three of them.
     const odd = settled[0] && places(settled[0]) === 3 && !sure.some((other) => places(other) === 3);
     const [first, second] = settled.length === 1 && !odd ? settled : readings;
     if (first && second) return ask(`${text} can be ${first.says} or ${second.says}.`, [first, second]);
-    if (first && (first.is === 'date' || kind === 'number' || plain || /[.,]/.test(text)))
-      return { cell: { value: first.value, is: first.is } };
+    if (first && (first.is === kind || plain)) {
+      if (!first.weekday) return { cell: { value: first.value, is: first.is } };
+      return ask(`${text}: that day is a ${first.weekday}.`, [first, { value: text, is: 'text', says: text }]);
+    }
     if (kind)
       return ask(`This can't be read as ${kind === 'date' ? 'a date' : 'an amount'}: ${text}`, [
         { value: text, is: 'text', says: text },
@@ -120,12 +147,11 @@ function read(text: string, { format, shown }: Pick<FormField, 'format' | 'shown
   // Two digits, three times, with a hyphen: that is also how a British sort code looks.
   const code = !format && /^\d\d-\d\d-\d\d$/.test(text);
   if (format?.is !== 'number' && !code) {
-    const all = days(text).flatMap(({ y, first, ...day }): Reading[] => {
+    const all = days(text).flatMap(({ y, first, weekday, ...day }): Reading[] => {
       if (y === undefined || (format?.is === 'date' && first && first !== format.first)) return [];
-      // shortcut: two digits are read as Excel does, 29 is 2029 and 30 is 1930, ask when a form has later years
-      const year = y < 30 ? y + 2000 : y < 100 ? y + 1900 : y;
+      const year = fullYear(y);
       const value = [String(year).padStart(4, '0'), day.m, day.d].map((n) => String(n).padStart(2, '0')).join('-');
-      return [{ value, is: 'date', says: say({ y: year, ...day }), way: first }];
+      return [{ value, is: 'date', says: say({ y: year, ...day }), way: first, weekday }];
     });
     if (all.length || format?.is === 'date') return all;
   }
@@ -138,10 +164,10 @@ function read(text: string, { format, shown }: Pick<FormField, 'format' | 'shown
 
 /** 1.234 can be more than a thousand, or one and a bit. Everything else has one meaning, or none. */
 function amounts(text: string): Reading[] {
-  const money = String.raw`(?:[A-Z]{0,3}\p{Sc}|[A-Z]{3}|Rs\.?)\s?`;
-  // (1,050.00) is how accountants write a minus.
+  const money = String.raw`(?:[A-Z]{0,3}\p{Sc}|[A-Z]{3}|[Rr]s\.?)\s?`;
+  // (1,050.00) is how accountants write a minus, and 1,500/- is how Pakistan and India end an amount.
   const parts = new RegExp(
-    String.raw`^([-\u2212]?)(${money})?([-\u2212]?)(\d[\d.,\s'\u2019]*?)(\s?(?:\p{Sc}|%|[A-Z]{3}))?$`,
+    String.raw`^([-\u2212]?)(${money})?([-\u2212]?)(\d[\d.,\s'\u2019]*?)(\s?(?:\p{Sc}|%|[A-Z]{3}))?(?:\s?/[-=])?$`,
     'u',
   ).exec(text.replace(/^\((.+)\)$/, '-$1'));
   if (!parts) return [];

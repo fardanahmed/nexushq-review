@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { PDFDocument, PDFName, PDFRadioGroup, StandardFonts } from 'pdf-lib';
+import { degrees, PDFDocument, PDFName, PDFRadioGroup, StandardFonts, type PDFFont } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { readForms } from '../src/lib/forms.ts';
 import { tableCsv, toRows, toTables } from '../src/lib/table.ts';
@@ -239,6 +239,47 @@ test('the columns follow the form from top to bottom and page by page, not the o
   assert.equal(tableCsv(only(forms)).split('\r\n')[0], `\uFEFFFile,${order.join(',')}`);
 });
 
+test('on a turned page the columns follow what a reader sees, and the places too', async () => {
+  // Where a reader sees them, from the left and from the top.
+  const seen: [string, number, number][] = [
+    ['first', 60, 60],
+    ['second', 400, 60],
+    ['third', 60, 160],
+    ['fourth', 400, 160],
+    ['fifth', 60, 260],
+  ];
+  for (const turn of [0, 90, 180, 270]) {
+    const [width, height] = turn % 180 ? [842, 595] : [595, 842];
+    const pdf = await PDFDocument.create();
+    const page = pdf.addPage([595, 842]);
+    page.setRotation(degrees(turn));
+    for (const [name, x, y] of seen) {
+      const [w, h] = [150, 20];
+      const at = {
+        0: { x, y: 842 - y - h, width: w, height: h },
+        90: { x: y, y: x, width: h, height: w },
+        180: { x: 595 - x - w, y, width: w, height: h },
+        270: { x: 595 - y - h, y: 842 - x - w, width: h, height: w },
+      }[turn]!;
+      pdf
+        .getForm()
+        .createTextField(name)
+        .addToPage(page, { ...at, borderWidth: 0 });
+    }
+    const { forms } = await read({ 'a.pdf': new Uint8Array(await pdf.save()) });
+    assert.deepEqual(
+      only(forms).columns,
+      seen.map(([name]) => name),
+      `turned by ${turn}`,
+    );
+    forms[0]!.fields.forEach(({ box }, i) => {
+      const [, x, y] = seen[i]!;
+      const off = Math.abs(box!.x * width - x) + Math.abs(box!.y * height - y) + Math.abs(box!.w * width - 150);
+      assert.ok(off < 1, `turned by ${turn}: ${JSON.stringify(box)}`);
+    });
+  }
+});
+
 test('a file that the disk does not give back does not stop the others', async () => {
   const good = await makeForm({ name: 'Ana' });
   const gone = { name: 'gone.pdf', arrayBuffer: () => Promise.reject(new DOMException('', 'NotReadableError')) };
@@ -305,8 +346,7 @@ test('what the page shows can have two meanings itself, then there is a second q
 });
 
 test('a person can type the answer, or say that nothing belongs there', async () => {
-  const forms = await stack({ date: ['24/03/2026', 'tomorrow', '30/02/2026'], name: ['Ana', '', ''] });
-  assert.deepEqual(questions(forms), []);
+  const forms = await stack({ name: ['Ana', '', ''] });
   const dates = await stack({ date: ['24/03/2026', '25/03/2026', 'tomorrow', '30/02/2026'] });
   assert.deepEqual(questions(dates), [
     "This can't be read as a date: tomorrow",
@@ -396,6 +436,346 @@ test('a field that nobody can see', async () => {
   assert.deepEqual(questions(await stack({ partner: ['v2', 'v2'] }, (i) => hide(i, 0, 1))), []);
 });
 
+/** Several forms in one file, as people join them before they look for a tool. */
+async function join(parts: Uint8Array[], rename?: (name: string, part: number) => string) {
+  const all = await PDFDocument.create();
+  for (const [part, bytes] of parts.entries()) {
+    const one = await PDFDocument.load(bytes);
+    if (rename)
+      for (const field of one.getForm().getFields()) field.acroField.setPartialName(rename(field.getName(), part));
+    for (const page of await all.copyPages(one, one.getPageIndices())) all.addPage(page);
+  }
+  return new Uint8Array(await all.save());
+}
+/** What PyMuPDF does: the names of the first form stay, the others get a number. */
+const numbered = (name: string, part: number) => (part ? `${name} [${part * 10 + 9}]` : name);
+
+test('several forms joined into one file: a row for each', async () => {
+  const people = [
+    ['Ana', '900'],
+    ['Ben', '901'],
+    ['Cy', '900'],
+  ];
+  const parts = await Promise.all(
+    people.map(([name, total]) => makeForm({ name: name!, total: total!, ok: name === 'Ben' })),
+  );
+  for (const rename of [undefined, numbered]) {
+    const { forms, problems } = await read({
+      'all.pdf': await join(parts, rename),
+      'dora.pdf': await makeForm({ name: 'Dora', total: '7', ok: true }),
+    });
+    assert.deepEqual(problems, []);
+    assert.deepEqual(questions(forms), []);
+    assert.deepEqual(
+      only(forms).rows.map(({ file, cells }) => [file, ...cells.map(({ value }) => value)]),
+      [
+        ['all.pdf, page 1', 'Ana', '900', 'No'],
+        ['all.pdf, page 2', 'Ben', '901', 'Yes'],
+        ['all.pdf, page 3', 'Cy', '900', 'No'],
+        ['dora.pdf', 'Dora', '7', 'Yes'],
+      ],
+    );
+  }
+  // Two pages each.
+  const long = async (name: string) =>
+    makeForm(
+      { name },
+      { change: (pdf) => pdf.getForm().createTextField('city').addToPage(pdf.addPage(), { x: 50, y: 50 }) },
+    );
+  const { forms } = await read({ 'all.pdf': await join([await long('Ana'), await long('Ben')]) });
+  assert.deepEqual(only(forms).columns, ['name', 'city']);
+  assert.deepEqual(
+    only(forms).rows.map(({ file }) => file),
+    ['all.pdf, pages 1 to 2', 'all.pdf, pages 3 to 4'],
+  );
+});
+
+test('different forms joined into one file: a plain sentence', async () => {
+  const other = { name: 'Ben', street: 'Mill Lane' };
+  for (const rename of [undefined, numbered]) {
+    const parts = [
+      await makeForm({ name: 'Ana', total: '9' }),
+      await makeForm({ name: 'Cy', total: '8' }),
+      await makeForm(other),
+    ];
+    const { forms, problems } = await read({ 'all.pdf': await join(parts, rename) });
+    assert.deepEqual(forms, []);
+    assert.deepEqual(problems, [
+      { file: 'all.pdf', says: 'This file holds several forms joined together. Add the single files instead.' },
+    ]);
+  }
+});
+
+test('a form that repeats a field on purpose stays one form', async () => {
+  // The name of the applicant on every page, and a choice whose boxes are on two pages.
+  const again = (pdf: PDFDocument) => {
+    const form = pdf.getForm();
+    const page = pdf.addPage();
+    form.getTextField('name').addToPage(page, { x: 50, y: 700 });
+    const size = form.createRadioGroup('size');
+    size.addOptionToPage('Small', pdf.getPage(0), { x: 50, y: 50 });
+    size.addOptionToPage('Large', page, { x: 50, y: 50 });
+    size.select('Large');
+    size.acroField.dict.set(PDFName.of('Ff'), pdf.context.obj(0));
+  };
+  const { forms } = await read({ 'a.pdf': await makeForm({ name: 'Ana' }, { change: again }) });
+  assert.deepEqual(
+    only(forms).rows.map(({ file, cells }) => [file, ...cells.map(({ value }) => value)]),
+    [['a.pdf', 'Ana', 'Large']],
+  );
+  // A form can number its own fields.
+  const own = await read({ 'b.pdf': await makeForm({ child: 'Ana', 'child [2]': 'Ben', 'child [3]': '' }) });
+  assert.deepEqual(only(own.forms).columns, ['child', 'child [2]', 'child [3]']);
+});
+
+// The names of the columns.
+
+type Print = [text: string, x: number, y: number, upwards?: boolean];
+/** Fields without a real name on a page with printed words. Places are from the left and from the top. */
+async function printed(words: Print[], fields: Record<string, [x: number, y: number, w?: number]>, turn: 0 | 90 = 0) {
+  const pdf = await PDFDocument.create();
+  const font: PDFFont = await pdf.embedFont(StandardFonts.Helvetica);
+  const page = pdf.addPage([595, 842]);
+  for (const [text, x, y, upwards] of words)
+    page.drawText(text, {
+      ...(turn ? { x: y, y: x } : { x, y: 842 - y }),
+      size: 10,
+      font,
+      rotate: degrees(turn || upwards ? 90 : 0),
+    });
+  for (const [name, [x, y, w = 200]] of Object.entries(fields)) {
+    const h = w < 20 ? w : 16;
+    const at = turn ? { x: y - h, y: x, width: h, height: w } : { x, y: 842 - y, width: w, height: h };
+    const field = w < 20 ? pdf.getForm().createCheckBox(name) : pdf.getForm().createTextField(name);
+    field.addToPage(page, { ...at, borderWidth: 0 });
+  }
+  page.setRotation(degrees(turn));
+  const { forms } = await read({ 'a.pdf': new Uint8Array(await pdf.save()) });
+  return only(forms);
+}
+
+test('a field without a real name takes the words printed left of it or directly above', async () => {
+  const table = await printed(
+    [
+      ['1. Name of applicant:', 50, 100],
+      ['Total asked (in euros)', 50, 130],
+      ['Street and number', 50, 180],
+      ['Describe the project. Two', 50, 230],
+      ['sentences are enough.', 50, 241],
+    ],
+    {
+      Text1: [200, 104],
+      undefined_2: [200, 134],
+      'form[0].page[0].f1_03[0]': [50, 200],
+      'Field 4': [50, 262],
+      email: [50, 300],
+    },
+  );
+  assert.deepEqual(table.columns, [
+    'Name of applicant',
+    'Total asked',
+    'Street and number',
+    'Describe the project',
+    'email',
+  ]);
+  // The form's own name is still there.
+  assert.deepEqual(table.names, ['Text1', 'undefined_2', 'form[0].page[0].f1_03[0]', 'Field 4', 'email']);
+});
+
+test('a tick box takes the words to its right, if they are clearly the nearest', async () => {
+  const row = 104;
+  const table = await printed(
+    [
+      ['Choir', 66, 100],
+      ['Theatre', 150, 100],
+      ['Garden', 50, 130],
+      ['Kitchen', 120, 130],
+      ['Yes', 66, 160],
+      ['No', 116, 160],
+    ],
+    // Box before the word, twice. Word before the box, then a box in the middle of two words. Then yes and no.
+    {
+      Box1: [50, row, 10],
+      Box2: [134, row, 10],
+      Box3: [88, 134, 10],
+      Box4: [102, 134, 10],
+      c1: [50, 164, 10],
+      c2: [100, 164, 10],
+    },
+  );
+  assert.deepEqual(table.columns, ['Choir', 'Theatre', 'Garden', 'Kitchen', 'c1', 'c2']);
+  const between = await printed(
+    [
+      ['Left', 50, 100],
+      ['Right', 92, 100],
+    ],
+    { Box1: [74, 104, 10] },
+  );
+  assert.deepEqual(between.columns, ['Box1']);
+});
+
+test('when the words are not clearly for this field, it keeps its own name', async () => {
+  // One label over two fields, two boxes with the same words, a whole paragraph, words behind another field.
+  const table = await printed(
+    [
+      ['Social security number', 50, 100],
+      ['Other', 66, 150],
+      ['Other', 266, 150],
+      ...[0, 1, 2, 3].map((n): Print => ['A long paragraph that explains something', 50, 200 + n * 11]),
+      ['Rate', 50, 300],
+    ],
+    {
+      f1: [50, 120, 40],
+      f2: [100, 120, 60],
+      c1: [50, 154, 10],
+      c2: [250, 154, 10],
+      f3: [260, 225, 100],
+      f4: [80, 304, 40],
+      f5: [130, 304, 40],
+    },
+  );
+  assert.deepEqual(table.columns, ['f1', 'f2', 'c1', 'c2', 'f3', 'Rate', 'f5']);
+  // Rows that stand close together are not one label of several lines.
+  const rows = await printed(
+    [
+      ['First name', 50, 100],
+      ['Last name', 50, 112],
+      ['Town', 50, 124],
+    ],
+    { t1: [120, 101], t2: [120, 113], t3: [120, 125] },
+  );
+  assert.deepEqual(rows.columns, ['First name', 'Last name', 'Town']);
+});
+
+test('two rows that stand close together stay two rows, and a tall field starts its row', async () => {
+  // Rows of 14 points, as on the W-9. Written into the file from the last to the first.
+  const rows = Array.from({ length: 12 }, (_, n) => 100 + n * 14);
+  const ticks = rows.flatMap((y, n) => [[`b${n}`, [200, y, 8]] as const, [`a${n}`, [50, y + 1, 8]] as const]);
+  const close = await printed([], Object.fromEntries(ticks.reverse()) as Record<string, [number, number, number]>);
+  assert.deepEqual(
+    close.names,
+    rows.flatMap((_, n) => [`a${n}`, `b${n}`]),
+  );
+  const pdf = await PDFDocument.create();
+  const page = pdf.addPage([595, 842]);
+  const add = (name: string, x: number, top: number, height: number) =>
+    pdf
+      .getForm()
+      .createTextField(name)
+      .addToPage(page, { x, y: 842 - top - height, width: 150, height, borderWidth: 0 });
+  add('Town', 50, 200, 16);
+  add('Mobile', 300, 130, 16);
+  add('Phone', 300, 100, 16);
+  add('Address', 50, 100, 60);
+  const { forms } = await read({ 'a.pdf': new Uint8Array(await pdf.save()) });
+  assert.deepEqual(only(forms).names, ['Address', 'Phone', 'Mobile', 'Town']);
+});
+
+test('mistakes that real forms led to', async () => {
+  // The words above belong to the line above, this field has its own below it.
+  const below = await printed(
+    [
+      ['Signature of representative', 50, 100],
+      ['Title', 50, 133],
+    ],
+    { f1: [50, 120] },
+  );
+  assert.deepEqual(below.columns, ['f1']);
+  // Below is the name of the next field: then the words above are the name.
+  const next = await printed(
+    [
+      ['Town', 50, 100],
+      ['Country', 50, 133],
+    ],
+    { f1: [50, 120], f2: [50, 154] },
+  );
+  assert.deepEqual(next.columns, ['Town', 'Country']);
+  // The rest of a sentence, and a number that stands far from its words.
+  const rest = await printed(
+    [
+      ['you filed that return, check here', 50, 100],
+      ['4a', 50, 150],
+      ['Mailing address', 80, 150],
+    ],
+    { f1: [240, 104], f2: [50, 170] },
+  );
+  assert.deepEqual(rest.columns, ['f1', 'Mailing address']);
+  // Words of another column, close by.
+  const near = await printed(
+    [
+      ['Exemption from Foreign Tax', 60, 100],
+      ['Compliance Act', 60, 111],
+      ['a long line of the text next to it', 205, 100],
+    ],
+    { f1: [150, 115, 40] },
+  );
+  assert.deepEqual(near.columns, ['Exemption from Foreign Tax Compliance Act']);
+});
+
+test('names on a turned page, long instructions, and the words beside a choice', async () => {
+  const turned = await printed(
+    [
+      ['Town', 50, 100],
+      ['Choir', 316, 100],
+    ],
+    { f1: [100, 104], c1: [300, 104, 10] },
+    90,
+  );
+  assert.deepEqual(turned.columns, ['Town', 'Choir']);
+  // Words that run up the margin start above the field and are no name for it.
+  const margin = await printed([['Office use only', 50, 100, true]], { f1: [50, 120] });
+  assert.deepEqual(margin.columns, ['f1']);
+  // Words further away than a quarter of the page.
+  const far = await printed([['Remarks', 50, 100]], { f1: [300, 104] });
+  assert.deepEqual(far.columns, ['f1']);
+  // The box between a number and its words, words about as near on both sides, and a single letter.
+  const ticks = await printed(
+    [
+      ['1', 50, 100],
+      ['Income tax', 75, 100],
+      ['Lunch', 50, 130],
+      ['Dinner', 101, 130],
+      ['A', 65, 160],
+    ],
+    { c1: [62, 101, 8], c2: [86, 131, 8], c3: [50, 161, 8] },
+  );
+  assert.deepEqual(ticks.columns, ['Income tax', 'c2', 'c3']);
+  // Four lines above a field are instructions, however short the first sentence is.
+  const lines = [
+    'Please read this. It explains what',
+    'to write here, and what you should',
+    'leave out, and who will read it',
+    'when you have sent it to us.',
+  ];
+  const long = await printed(
+    lines.map((line, n): Print => [line, 50, 100 + n * 11]),
+    { f1: [50, 154] },
+  );
+  assert.deepEqual(long.columns, ['f1']);
+  // The second line starts under the words and not under the number.
+  const two = await printed(
+    [
+      ['8b', 50, 100],
+      ['Write the number of', 85, 100],
+      ['members', 85, 111],
+    ],
+    { f1: [220, 115, 60] },
+  );
+  assert.deepEqual(two.columns, ['Write the number of members']);
+  // Small and Large are two answers to one question, and none of them is its name.
+  const pdf = await PDFDocument.create();
+  const page = pdf.addPage([595, 842]);
+  const group = pdf.getForm().createRadioGroup('Check Box1');
+  ['Small', 'Large'].forEach((size, n) => {
+    page.drawText(size, { x: 66 + n * 100, y: 700, size: 10 });
+    group.addOptionToPage(size, page, { x: 50 + n * 100, y: 698, width: 10, height: 10 });
+  });
+  group.select('Large');
+  group.acroField.dict.set(PDFName.of('Ff'), pdf.context.obj(0));
+  const { forms } = await read({ 'a.pdf': new Uint8Array(await pdf.save()) });
+  assert.deepEqual([only(forms).columns, column(forms)], [['Check Box1'], ['Large']]);
+});
+
 test('two kinds of forms get two tables, and it says so', async () => {
   const { forms } = await read({
     'a.pdf': await makeForm({ name: 'Ana', city: 'Rome' }),
@@ -420,6 +800,49 @@ test('two kinds of forms get two tables, and it says so', async () => {
   );
 });
 
+test('dates as people write them', async () => {
+  const written = [
+    '3rd April 2026',
+    'April 21st, 2026',
+    '1st of May 2026',
+    '2026/04/03',
+    'Fri 3 April 2026',
+    'Friday, 24/04/2026',
+  ];
+  const forms = await stack({ date: written });
+  assert.deepEqual(questions(forms), []);
+  assert.deepEqual(column(forms), ['2026-04-03', '2026-04-21', '2026-05-01', '2026-04-03', '2026-04-03', '2026-04-24']);
+  // The weekday can settle it: 3 April is a Friday, 4 March is not.
+  assert.deepEqual(column(await stack({ date: ['Fri 03/04/2026'] })), ['2026-04-03']);
+  // And a weekday that doesn't fit is something to look at.
+  const wrong = await stack({ date: ['Mon 3 April 2026'] });
+  assert.deepEqual(questions(wrong), ['Mon 3 April 2026: that day is a Friday.']);
+  assert.deepEqual(
+    only(wrong).doubts[0]!.choices.map(({ value }) => value),
+    ['2026-04-03', 'Mon 3 April 2026'],
+  );
+});
+
+test('a column is one thing: what does not fit is said, never mixed in without a word', async () => {
+  const months = await stack({ date: ['3 avril 2026', '12. Mai 2026', '24/03/2026'] });
+  assert.deepEqual(questions(months), [
+    "This can't be read as a date: 3 avril 2026",
+    "This can't be read as a date: 12. Mai 2026",
+  ]);
+  // Two of five are amounts: a column of remarks, and it stays as it was written.
+  const words = ['1,500 USD', '$1,200.00', '2,000 per year', 'approx. 900', 'ask me'];
+  assert.deepEqual([questions(await stack({ x: words })), column(await stack({ x: words }))], [[], words]);
+  // Those who wrote that there is nothing don't decide what the column is.
+  const none = await stack({ total: ['1,500.00', 'N/A', 'n/a', '-', '2,000.00'] });
+  assert.deepEqual(questions(none).length, 3);
+  assert.deepEqual([column(none)[0], column(none)[4]], ['1500.00', '2000.00']);
+});
+
+test('amounts in Pakistan and India', async () => {
+  const forms = await stack({ total: ['Rs. 1,500/-', 'Rs 2,400', '1,00,000.00', '950/-'] });
+  assert.deepEqual([questions(forms), column(forms)], [[], ['Rs. 1500', 'Rs 2400', '100000.00', '950']]);
+});
+
 test('codes that only look like a date or an amount', async () => {
   for (const code of ['12-05-26', '00417', '300 123 456', '+92 300 1234567', '192.168.1.1', '4111111111111111'])
     assert.deepEqual(
@@ -428,6 +851,12 @@ test('codes that only look like a date or an amount', async () => {
       code,
     );
   assert.deepEqual(column(await stack({ code: ['417', '00418'] })), ['417', '00418']);
+  const phones = ['555.123.456', '555.987.654', '0300.123.456'];
+  assert.deepEqual([questions(await stack({ code: phones })), column(await stack({ code: phones }))], [[], phones]);
+  // One zero too many does not turn a column of amounts into codes.
+  assert.deepEqual(questions(await stack({ total: ['1,050.00', '2,400.00', '0500.00'] })), [
+    "This can't be read as an amount: 0500.00",
+  ]);
   // Codes have one length, amounts don't.
   assert.deepEqual(column(await stack({ code: ['123.456.789', '987.654.321'] })), ['123.456.789', '987.654.321']);
   assert.deepEqual(column(await stack({ total: ['1.234.567', '1.234'] })), ['1234567', '1234']);
@@ -441,10 +870,24 @@ test('the public form W-9', async () => {
   assert.equal(table.columns.length, 23);
   assert.equal(table.gaps.length, 15);
   assert.deepEqual(table.doubts, []);
-  assert.ok(
-    table.columns[0]!.endsWith('f1_01[0]') && table.columns.at(-1)!.endsWith('f1_15[0]'),
-    table.columns.join('\n'),
-  );
+  assert.ok(table.names[0]!.endsWith('f1_01[0]') && table.names.at(-1)!.endsWith('f1_15[0]'));
+  // Compared with the printed form by eye: these 13 are right. The other ten are not clear and keep the form's own names.
+  const named = table.columns.map((name, i) => [table.names[i]!.split('.').at(-1), name] as const);
+  assert.deepEqual(Object.fromEntries(named.filter(([own, name]) => !name.endsWith(own!))), {
+    'f1_01[0]': 'Name of entity/individual',
+    'f1_02[0]': 'Business name/disregarded entity name, if different from above',
+    'c1_1[0]': 'Individual/sole proprietor',
+    'c1_1[1]': 'C corporation',
+    'c1_1[2]': 'S corporation',
+    'c1_1[3]': 'Partnership',
+    'c1_1[4]': 'Trust/estate',
+    'f1_05[0]': 'Exempt payee code',
+    'f1_06[0]': 'Exemption from Foreign Account Tax Compliance Act',
+    'f1_07[0]': 'Address',
+    'f1_08[0]': 'City, state, and ZIP code',
+    'f1_09[0]': 'Requester’s name and address',
+    'f1_10[0]': 'List account number(s) here',
+  });
 });
 
 // What comes out.
