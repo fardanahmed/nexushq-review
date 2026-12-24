@@ -17,7 +17,8 @@ export function Lens({ picture, box }: { picture: Picture; box: Box }) {
         style={{
           height: `${100 / h}%`,
           transform: `translate(${-x * 100}%, ${-y * 100}%)`,
-          transformOrigin: `${(x + w / 2) * 100}% ${(y + h / 2) * 100}%`,
+          // Where the middle of the part stands after the shift. Around it the picture grows under the mouse.
+          transformOrigin: `${(w / 2) * 100}% ${(h / 2) * 100}%`,
         }}
       />
     </span>

@@ -137,6 +137,23 @@ async function lowest(page: Page, counter: Page) {
   );
 }
 
+test('under the mouse the handwriting grows where it stands', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready.then(() => {})); // The typeface moves the lines when it comes.
+  const lens = (await page.locator('.band .lens').boundingBox())!;
+  /** How wide the page is drawn, and which place of it lies in the middle of the cut-out. */
+  const seen = async () => {
+    const { x, y, width, height } = (await page.locator('.band .lens img').boundingBox())!;
+    return { width, x: (lens.x + lens.width / 2 - x) / width, y: (lens.y + lens.height / 2 - y) / height };
+  };
+  const before = await seen();
+  await page.locator('.band p').first().hover();
+  await expect.poll(async () => (await seen()).width / before.width).toBeCloseTo(1.04, 3);
+  const after = await seen();
+  expect(after.x).toBeCloseTo(before.x, 3);
+  expect(after.y).toBeCloseTo(before.y, 3);
+});
+
 test('all text can be read on what is really behind it', async ({ page, context }) => {
   const counter = await context.newPage();
   for (const [width, height] of [
