@@ -263,6 +263,7 @@ test('with the keyboard only, from the first screen to the end', async ({ page }
 });
 
 test('no answer looks preferred, on the first screen and in the desk', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // Or a button that the mouse has just left is still fading.
   const looks = () =>
     page.locator('.hero .answers button, .card .answers button').evaluateAll((buttons) =>
       (buttons as HTMLElement[]).map((button) => {
@@ -276,7 +277,8 @@ test('no answer looks preferred, on the first screen and in the desk', async ({ 
   const same = async (count: number) => {
     await page.mouse.move(0, 0);
     await expect(page.locator('.hero .answers button, .card .answers button')).toHaveCount(count);
-    expect(new Set(await looks()).size).toBe(1);
+    const [first, ...others] = await looks();
+    expect(others).toEqual(others.map(() => first));
   };
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
