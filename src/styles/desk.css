@@ -3,20 +3,25 @@
   /* The one main button of a page. Answers are all alike: nobody is pushed towards one. */
   --main: #22304f;
   --on-main: #fff;
-  --ground: #fff;
+  --ground: #f0f7ef;
+  /* Two soft round spots on the ground, so that the glass has something to bend. */
+  --leaf: #c3e3ab;
+  --sea: #a3dccf;
   --paper: #fff;
-  /* The left half of the first screen, and whatever the pointer is on. */
-  --tint: #f1f3f7;
+  /* Whatever the pointer is on. */
+  --tint: #e6f1ea;
   --ink: #22304f;
-  --soft: #55617a;
-  --line: #d5dae4;
-  --edge: #76829a;
+  --soft: #46516b;
+  --line: #c9d8d0;
+  --edge: #66728a;
   /* Only ever a fill with ink on it, never text. */
   --doubt: #ffb000;
   --doubt-soft: #fff3d1;
   --doubt-line: #a86400;
   --bad: #b3261e;
   --round: 10px;
+  /* The space at the sides. On a very wide screen the content stays together. */
+  --side: max(clamp(1rem, 4vw, 3.5rem), (100vw - 112rem) / 2);
   /* `only`: some phones darken light pages by themselves. */
   color-scheme: only light;
 }
@@ -45,6 +50,8 @@
   box-sizing: border-box;
 }
 html {
+  /* Here as well as on the body: with it on the body alone the spots make the page wider. */
+  overflow-x: clip;
   background: var(--ground);
   color: var(--ink);
   font:
@@ -55,8 +62,44 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
   margin: 0;
   overflow-wrap: anywhere;
+}
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+/* Behind text they would be in the way: on every other page they only look in from the right edge. */
+body::before {
+  width: clamp(16rem, 34vw, 38rem);
+  right: -11rem;
+  top: -7rem;
+  background: radial-gradient(closest-side, var(--leaf) 92%, transparent);
+}
+body::after {
+  width: clamp(12rem, 24vw, 26rem);
+  right: clamp(-16rem, -15vw, -10.5rem);
+  top: 34rem;
+  background: radial-gradient(closest-side, var(--sea) 92%, transparent);
+}
+body:has(.hero)::before {
+  width: clamp(20rem, 46vw, 52rem);
+  right: clamp(-12rem, -9vw, -5rem);
+  /* On a phone it begins under the headline. */
+  top: clamp(1rem, 14rem - 15vw, 10rem);
+}
+body:has(.hero)::after {
+  width: clamp(15rem, 34vw, 38rem);
+  right: auto;
+  left: clamp(-6rem, 26vw, 34rem);
+  top: 27rem;
 }
 h1,
 h2,
@@ -101,9 +144,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 0 1.5rem;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  padding: 0.25rem clamp(1rem, 4vw, 3.5rem);
+  padding: 0.25rem var(--side);
 }
 header a {
   display: inline-block;
@@ -140,7 +181,7 @@ nav [aria-current] {
 main:not(.wide) {
   max-width: 82rem;
   margin: auto;
-  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 4rem;
+  padding: 1.5rem var(--side) 4rem;
 }
 main:not(.wide) > :is(p, ul) {
   max-width: 44rem;
@@ -242,69 +283,104 @@ main:not(:has(.desk)) ::file-selector-button {
 }
 .lens img {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
   max-width: none;
 }
 
-/* First screen: the amber question first, then the sentence. The rest is small. */
+/* First screen: the value in doubt first, then the sentence. The rest is small. The form is 1100 x 1418 dots. */
 .hero {
-  /* As wide as the window has room for, so that the answers stay on the first screen. */
-  --sheet: min(46rem, 100vw - 2rem, max(18rem, (100svh - 25rem) / 0.57));
+  --sheet: min(40rem, 100vw - 2rem, max(16rem, (100svh - 29rem) / 0.539));
+  --frame: clamp(16px, 1.4vw, 20px);
   display: grid;
   grid-template-columns: 100%;
   justify-items: center;
 }
 .hero h1 {
   font-size: clamp(1.35rem, 3.2vw, 2rem);
-  line-height: 1.15;
+  line-height: 1.13;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-align: center;
   margin: 0;
-  padding: 1.25rem 1rem;
+  padding: 1rem 1rem 1.25rem;
 }
 .hero h1 span {
   display: block;
 }
 .document {
-  overflow: hidden;
-  /* Down to just under the marked date, which stands at two fifths of the page. */
-  height: calc(var(--sheet) * 0.57);
-  padding-inline: 1rem;
-}
-.document .sheet {
   width: var(--sheet);
-  border: 1px solid var(--line);
+  filter: drop-shadow(0 1rem 1.5rem color-mix(in srgb, var(--ink) 22%, transparent));
 }
+/* On a phone the form ends between two lines, under the marked date. Below that lies its empty foot, and on it the glass. */
+.document .sheet {
+  clip-path: inset(0 0 58.2% 0);
+  margin-bottom: calc(var(--sheet) * 1.289 * -0.582);
+}
+.document::after {
+  content: '';
+  display: block;
+  /* In px: with large letters more of the form would come into the foot. */
+  height: 72px;
+  background: url('/forms/delivery-note.webp') bottom / 100% auto;
+}
+/* The review card: the one piece of glass. */
 .band {
   position: relative;
-  width: min(100%, var(--sheet) + 4rem);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  align-items: center;
-  justify-content: center;
+  width: min(100% - 1rem, var(--sheet) + 3rem);
+  margin-top: -68px;
+  display: grid;
+  gap: 0.75rem;
   padding: 1rem;
-  background: var(--doubt);
+  border: 1.5px solid rgb(255 255 255 / 0.9);
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.3) 55%, rgb(255 255 255 / 0.5));
+  -webkit-backdrop-filter: blur(9px) saturate(1.4);
+  backdrop-filter: blur(9px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1.75rem 3rem -1.25rem color-mix(in srgb, var(--ink) 45%, transparent);
 }
 .band p {
   margin: 0;
-  flex-basis: 100%;
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
 }
 .band p span {
   display: inline-block;
 }
+/* Amber around the value in doubt, and the paper stays white. */
 .band .lens {
-  flex: 0 1 17rem;
+  width: calc(100% - 2 * var(--frame));
+  margin: var(--frame);
+  border: 0;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 var(--frame) var(--doubt),
+    0 0 0 calc(var(--frame) + 1.5px) var(--doubt-line);
 }
+/* Three alike, in thirds. With large letters one under the other. */
 .band .answers {
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+}
+.band .answers button {
+  padding-inline: 4px;
+  text-wrap: balance;
+}
+/* On a phone all three take two lines, not only the longest. */
+@media (max-width: 29.99rem) {
+  .band .answers button {
+    padding-inline: max(4px, 50% - 2.6rem);
+    line-height: 1.25;
+  }
 }
 .works {
   margin: 0;
   max-width: 46rem;
-  padding: 1.25rem 1rem 2rem;
+  padding: 1.5rem 1rem 2rem;
   color: var(--soft);
   font-size: 0.95rem;
   text-align: center;
@@ -312,60 +388,69 @@ main:not(:has(.desk)) ::file-selector-button {
 
 @media (min-width: 60rem) {
   .hero {
-    --sheet: min(36rem, 50vw - 4rem);
-    min-height: calc(100svh - 3.5rem);
-    grid-template: minmax(24rem, 1fr) auto minmax(8rem, auto) / 1fr 1fr;
+    --sheet: min(46rem, 42vw, max(32rem, (100svh - 8rem) / 1.289));
+    /* The paper is wider on the left than the picture of it, so the glass can lie there without covering a word. */
+    --margin: calc(var(--sheet) * 0.11);
+    grid-template: auto auto 1fr / minmax(0, 1fr) calc(var(--sheet) + var(--margin));
     justify-items: stretch;
-    background: linear-gradient(90deg, var(--tint) 50%, transparent 50%);
+    align-items: start;
+    min-height: calc(100svh - 3.5rem);
+    padding-inline: var(--side);
   }
   .hero h1,
   .works {
     text-align: left;
-    padding-inline: clamp(1rem, 4vw, 3.5rem);
+    padding-inline: 0 2rem;
   }
   .hero h1 {
-    font-size: clamp(2rem, 4.4vw - 1rem, 3rem);
-    padding-block: clamp(1.25rem, 7vh, 4.5rem) 2rem;
+    font-size: clamp(2rem, 3.35vw, 3.75rem);
+    padding-block: clamp(0.75rem, 5svh, 4rem) clamp(1rem, 4svh, 2.25rem);
   }
   .works {
-    grid-area: 3 / 1;
     align-self: end;
-    padding-block: 1.5rem 2rem;
   }
   .document {
     grid-area: 1 / 2 / 4 / 3;
-    height: 0;
-    min-height: 100%;
-    padding: 2rem 2rem 0;
+    width: auto;
+    padding: 2rem 0;
   }
   .document .sheet {
-    margin: auto;
+    margin: 0 0 0 var(--margin);
+    clip-path: none;
+  }
+  /* The empty left edge of the picture, turned over, so that the shade goes on. */
+  .document .sheet::before {
+    content: '';
+    position: absolute;
+    /* One dot over the picture, or a seam shows. */
+    inset: 0 calc(100% - 1px) 0 calc(var(--margin) * -1);
+    background: url('/forms/delivery-note.webp') left / auto 100%;
+    background-size: calc(var(--margin) / 0.065) 100%;
+    transform: scaleX(-1);
+  }
+  .document::after {
+    content: none;
   }
   .band {
-    grid-area: 2 / 1 / 3 / 3;
     width: auto;
-    margin-left: 22%;
-    display: grid;
-    grid-template-columns: 13rem minmax(12rem, 22rem) 1fr;
-    padding: 1.1rem clamp(1rem, 4vw, 3.5rem) 1.1rem 1.6rem;
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.16);
+    margin: 0 calc((var(--margin) + var(--sheet) * 0.06) * -1) 0 0;
+    gap: 1.25rem;
+    padding: 1.75rem 2rem 2rem;
+    border-radius: 28px;
   }
   .band p {
     text-align: left;
+    font-size: 1.5rem;
   }
   .band .lens {
-    max-width: none;
+    max-height: max(7rem, 100svh - 32rem);
   }
   .band .answers {
-    justify-content: flex-end;
+    gap: 0.75rem;
   }
-}
-
-/* No room for three answers in a row: under each other, all as wide as the widest. */
-@media (min-width: 60rem) and (max-width: 88rem) {
-  .band .answers {
-    display: grid;
-    justify-self: end;
+  .band .answers button {
+    min-height: 3.5rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -374,7 +459,7 @@ main:not(:has(.desk)) ::file-selector-button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 0.5rem 3rem;
-  padding: 2rem clamp(1rem, 4vw, 3.5rem) 3rem;
+  padding: 2rem var(--side) 3rem;
   border-top: 1px solid var(--line);
   color: var(--soft);
 }
@@ -391,7 +476,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 0 1.5rem;
-  padding: 0.5rem clamp(1rem, 4vw, 3.5rem);
+  padding: 0.5rem var(--side);
   border-top: 1px solid var(--line);
   color: var(--soft);
 }
@@ -403,44 +488,10 @@ footer a {
   padding-block: 0.65rem;
 }
 
-/* The one piece of glass: the lens over the value in doubt. A rim, a highlight from the top left, a warm edge from the band. No blur, so a cheap phone does no work. */
-.band .lens {
-  border: 2px solid rgb(255 255 255 / 0.92);
-  border-radius: 18px;
-  box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.9),
-    0 0 0 1px color-mix(in srgb, var(--doubt-line) 35%, transparent),
-    0 10px 26px color-mix(in srgb, var(--doubt-line) 45%, transparent);
-}
-.band .lens::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 36%),
-    linear-gradient(315deg, color-mix(in srgb, var(--doubt) 20%, transparent), transparent 42%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.55),
-    inset 0 -10px 16px rgb(255 255 255 / 0.3);
-}
 /* Motion answers the hand: hover lifts, a press sets down. Nothing moves on scroll. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .band .lens {
-    transition:
-      translate 0.16s,
-      box-shadow 0.16s;
-  }
   .band .lens img {
     transition: scale 0.2s;
-  }
-  .band:hover .lens {
-    translate: 0 -3px;
-    box-shadow:
-      inset 0 2px 0 rgb(255 255 255 / 0.9),
-      0 0 0 1px color-mix(in srgb, var(--doubt-line) 35%, transparent),
-      0 16px 34px color-mix(in srgb, var(--doubt-line) 55%, transparent);
   }
   .band:hover .lens img {
     scale: 1.04;
@@ -460,12 +511,11 @@ footer a {
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .band .lens {
+  .band {
+    background: var(--paper);
     border-color: var(--ink);
-    box-shadow: none;
-  }
-  .band .lens::after {
-    content: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -473,11 +523,11 @@ footer a {
 .opened h1 {
   font-size: clamp(1rem, 2.4vw, 1.25rem);
   margin: 0;
-  padding: 1rem clamp(1rem, 4vw, 3.5rem) 0;
+  padding: 1rem var(--side) 0;
 }
 .intro,
 .opened .desk {
-  padding-inline: clamp(1rem, 4vw, 3.5rem);
+  padding-inline: var(--side);
 }
 .intro {
   display: flex;
@@ -567,10 +617,16 @@ legend {
 .fields h2:first-child {
   margin-top: 0;
 }
+/* What people work with lies on paper, not on the spots. */
 .fields ol {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0.9rem;
+  background: var(--paper);
+  border-radius: var(--round);
+}
+.fields li:first-child > .field {
+  border-top: 0;
 }
 .field {
   display: grid;
@@ -586,7 +642,7 @@ legend {
   padding: 0.6rem 0.25rem;
 }
 .field:hover {
-  background: var(--paper);
+  background: var(--tint);
 }
 .name {
   color: var(--soft);
@@ -613,6 +669,12 @@ legend {
   color: var(--ink);
   text-decoration: underline dotted 2px;
   text-underline-offset: 0.25em;
+}
+.fields li .card {
+  margin-inline: -0.9rem;
+}
+.fields li:first-child .card {
+  margin-top: 0;
 }
 .card {
   background: var(--paper);
