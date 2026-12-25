@@ -45,6 +45,7 @@ pnpm test:browser   # needs the build, and: pnpm exec playwright install chromiu
 | `src/components/ReviewDesk.tsx` | The desk. Give it a `reading` and pictures, `onChange` tells what people did. |
 | `src/styles/desk.css`           | All colours are named at the top. Amber means doubt and nothing else.         |
 | `FACTS.md`                      | What the readers really say, with the exact places                            |
+| `measure/boxes/`                | Where four PDF libraries say a word is, on turned and cropped pages           |
 
 ## What it does not do
 
