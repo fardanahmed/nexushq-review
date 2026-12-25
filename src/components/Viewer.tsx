@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { drawPdf, MAX_PAGES } from '../lib/pdf.ts';
-import { CannotRead, read, type Reading } from '../lib/readers/index.ts';
+import { CannotRead, read, type Reading, type Size } from '../lib/readers/index.ts';
 import type { Job } from '../lib/review.ts';
 import type { Picture } from './Lens.tsx';
 import { ReviewDesk } from './ReviewDesk.tsx';
@@ -29,6 +29,15 @@ async function isPicture(file: File) {
   );
 }
 
+/** The number of the first page that is not turned or cut like the one the reader saw, or 0. 3 % is for rounding. */
+const otherShape = (pages: Size[], pictures: Picture[]) =>
+  1 +
+  pages.findIndex(({ width, height }, i) => {
+    const picture = pictures[i];
+    if (!picture || !width || !height) return false;
+    return Math.abs((width * picture.height) / (height * picture.width) - 1) > 0.03;
+  });
+
 /** Opens the answer of a reader, and the page it belongs to. Both stay in this tab. */
 export function Viewer() {
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -39,6 +48,7 @@ export function Viewer() {
   const [over, setOver] = useState(false);
   const job = useRef<Job>(null);
   const saved = useRef(0);
+  const odd = answer ? otherShape(answer.reading.pages, pictures) : 0;
   const unsaved = () => (job.current?.log.length ?? 0) > saved.current;
 
   useEffect(() => {
@@ -130,6 +140,12 @@ export function Viewer() {
             {problem}
           </p>
         ))}
+        {odd > 0 && (
+          <p className="problem">
+            Page {odd} has another shape than the page your reader saw, so the marks can be in the wrong place. Add the
+            very file it read.
+          </p>
+        )}
       </div>
       <p role="status">
         {busy ? 'Opening.' : !answer && pictures.length ? 'The page is here. Now add the JSON of your reader.' : ''}
