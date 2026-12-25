@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const server = await preview({ root: '.', server: { port: 4190 }, logLevel: 'error' });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(`http://localhost:${server.port}/`);
+await page.goto(`http://localhost:${server.port}/review-desk/`);
 await page.waitForFunction(() => window.ready);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: 'public/og.png' });

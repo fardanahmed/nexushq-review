@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const SITE = 'https://www.nexushq.tech';
+const SITE = 'https://fardanahmed.github.io/review-desk';
 const pages = ['/', '/viewer/', '/threshold/'];
 
 for (const path of pages) {
   test(`what search engines and chats read: ${path}`, async ({ page, request }) => {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     const meta = (name: string) =>
       page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', SITE + path);
@@ -27,47 +26,27 @@ for (const path of pages) {
 }
 
 test('who made it, and the code: on the first page only', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const links = page.getByRole('contentinfo').getByRole('link');
   expect(await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([
-    ['Code on GitHub', 'https://github.com/fardanahmed/nexushq-review'],
+    ['Code on GitHub', 'https://github.com/fardanahmed/review-desk'],
     ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
   ]);
   for (const path of ['/viewer/', '/threshold/', '/404.html']) {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     await expect(page.locator('footer'), path).toHaveCount(0);
   }
 });
 
-test('robots.txt leads to the sitemap, the sitemap to every page and to nothing else', async ({ request }) => {
+test('the sitemap leads to every page and to nothing else', async ({ request }) => {
   const text = async (path: string) => (await request.get(path)).text();
   const places = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
-  const index = /^Sitemap: (.+)$/m.exec(await text('/robots.txt'))![1]!.trim();
-  expect(index).toBe(`${SITE}/sitemap-index.xml`);
-  const [first] = places(await text(new URL(index).pathname));
+  const [first] = places(await text('./sitemap-index.xml'));
   expect(places(await text(new URL(first!).pathname)).sort()).toEqual(pages.map((path) => SITE + path).sort());
 });
 
 test('a missing page is not for search engines', async ({ page }) => {
-  await page.goto('/404.html');
+  await page.goto('./404.html');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
-});
-
-test('the test address stays out of Google, the real one does not', () => {
-  const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8'));
-  // Nobody may show the desk inside their own page and catch the clicks.
-  expect(
-    JSON.stringify(headers.find((rule: { source: string; has?: unknown }) => rule.source === '/(.*)' && !rule.has)),
-  ).toContain('{"key":"X-Frame-Options","value":"DENY"}');
-  const robots = headers.filter((rule: { headers: { key: string }[] }) =>
-    rule.headers.some((h) => h.key === 'X-Robots-Tag'),
-  );
-  expect(robots).toEqual([
-    {
-      source: '/(.*)',
-      has: [{ type: 'host', value: { suf: '.vercel.app' } }],
-      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-    },
-  ]);
 });
