@@ -9,7 +9,7 @@ export * from './shape.ts';
 
 /** Finds out which reader wrote this, and turns it into fields. `picture` is the size of the page picture, if there is one. */
 export function read(source: string, picture?: Size): Reading {
-  const text = source.replace(/^\uFEFF/, '').trim();
+  const text = source.trim();
   if (!text) throw new CannotRead('This file is empty.');
   if (/^level\tpage_num\t/.test(text)) return readTesseractTable(text);
   let json: Json;

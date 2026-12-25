@@ -111,13 +111,7 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
         <Lens picture={form.picture} box={{ ...box, w: box.w / 2 }} />
         <div className="answers">
           {bothDates(field.value)!.map((date) => (
-            <button
-              key={date}
-              type="button"
-
-              data-answer={date}
-              onClick={() => press(date)}
-            >
+            <button key={date} type="button" data-answer={date} onClick={() => press(date)}>
               {date}
             </button>
           ))}

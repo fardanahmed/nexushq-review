@@ -1,5 +1,4 @@
 import { useState } from 'react';
-
 import { byKind, caution, parsePairs, table, type Pair } from '../lib/threshold.ts';
 
 const percent = (share: number) => `${Math.round(share * 100)} %`;

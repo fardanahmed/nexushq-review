@@ -85,6 +85,13 @@ test('pairs as people paste them', () => {
     skipped: [3, 4, 5, 6],
   });
   assert.deepEqual(pairs('0.9 %, wrong'), [[0.9 / 100, false]]);
+  // Percent without the sign.
+  assert.deepEqual(pairs('93, right\n1, wrong'), [
+    [0.93, true],
+    [0.01, false],
+  ]);
+  // The first line is no heading when it has a number.
+  assert.deepEqual(parsePairs('0.9 maybe').skipped, [1]);
   assert.deepEqual(parsePairs(''), { pairs: [], skipped: [] });
 });
 

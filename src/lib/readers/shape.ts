@@ -22,7 +22,6 @@ export type Reading = {
 export class CannotRead extends Error {}
 
 // What comes in was made by another program: anything can be missing, or of another kind.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Json = any;
 
 export const list = (value: Json): Json[] =>

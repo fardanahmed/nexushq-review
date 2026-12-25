@@ -145,6 +145,7 @@ test('what leaves the desk: no value for a field that still waits', () => {
   // Marked for two people: waits, also when the reader is sure and one person has agreed.
   assert.deepEqual(rows([], [receiver!.id])[1], ['Receiver', null, 'waits for a person']);
   assert.deepEqual(rows(log, [receiver!.id])[1], ['Receiver', null, 'waits for a person']);
+  assert.deepEqual(results(job(log, [receiver!.id]))[1]!.checked_by, []);
   const both = [...log, say(receiver!, 'Sam Rehman', 'Ben', '2026-12-24T11:00:00.000Z')];
   assert.deepEqual(results(job(both, [receiver!.id]))[1]!.checked_by, ['Ann', 'Ben']);
   assert.equal(results(job(both, [receiver!.id]))[1]!.checked_at, '2026-12-24T11:00:00.000Z');
@@ -181,6 +182,13 @@ test('CSV: quotes, line breaks, and nothing that a spreadsheet would run', () =>
   assert.equal(csv('+44 20 7946 0958'), "Parcels,,'+44 20 7946 0958");
   assert.equal(csv('-12.50'), 'Parcels,,-12.50');
   assert.equal(csv('@x'), "Parcels,,'@x");
+  // The name of a field comes from the file, as it is.
+  const named = (name: string) =>
+    toCsv({ ...job([]), reading: read(JSON.stringify({ [name]: '1' })) }).split('\r\n')[1]!;
+  assert.match(named('\t=1+1'), /^'\t=1\+1,/);
+  assert.match(named('a\rb'), /^"a\rb",/);
+  const both = [say(parcels, '24', 'Ann'), say(parcels, '24', 'Bo')];
+  assert.match(toCsv(job(both, [parcels.id])), /,Ann and Bo,/);
   assert.ok(
     toCsv(job([])).startsWith(
       '\uFEFFname,kind,value,state,asked_because,read,confidence,checked_by,checked_at,page\r\nParcels,,,waits for a person,doubt,29,0.54,,,1\r\n',
@@ -234,7 +242,7 @@ test('an impossible value goes to a person, however sure the reader is', () => {
   no('time', '09:90', '24:00', '0940', 'al', '9:4');
   yes('amount', '1,791.93', '612.00', '-0.50', '1.791,93', '1 791,93', "1'791.93", 'PKR 65.00', '$140.00', '612,00 €');
   no('amount', '1.234,567,89', '734.490', '612', '612.0', '6l2.00', '12,34.56', '1,791,93', 'al', '09:40');
-  yes('code', 'CZ-97993', 'PO-7731', '2026-0193', 'R 88-1403', 'BA13 4QZ', '5512');
+  yes('code', ' CZ-97993 ', 'CZ-97993', 'PO-7731', '2026-0193', 'R 88-1403', 'BA13 4QZ', '5512');
   no('code', '5512 |', 'Be =0193 :', 'CZ-9799]', 'cz-97993', 'CZ-', 'ABC', '-12');
   yes('number', '41', '-12.50', '1,234.50', '1 234,50', "1'234");
   no('number', 'al', '4l', '1,', '62.5 kg', '1..2');
@@ -247,6 +255,8 @@ test('an impossible value goes to a person, however sure the reader is', () => {
     '11/27/2026',
     '2026-02-28',
     '29/02/2028',
+    '29/02/00',
+    '29 Feb',
     '29.2.24',
     '9 Jan 2027',
     '1 Dec',
