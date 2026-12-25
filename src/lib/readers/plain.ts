@@ -3,7 +3,7 @@ import { boxAround, CannotRead, list, reading, share, words, type Json, type Rea
 /** Groups and lists are taken apart, so that nothing is left out: "Address, City", "Item 1, Price". */
 const apart = (name: string, value: Json): [string, Json][] => {
   const inside = value && typeof value === 'object' ? Object.entries(value) : [];
-  if (!inside.length) return [[name, typeof value === 'object' ? null : value]];
+  if (!inside.length) return [[name, value]];
   return inside.flatMap(([key, part]) =>
     apart(Array.isArray(value) ? `${name} ${Number(key) + 1}` : `${name}, ${key}`, part),
   );

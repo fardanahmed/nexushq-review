@@ -247,7 +247,6 @@ export function ReviewDesk({
     return (
       <form
         className={`card ${{ doubt: 'doubt', 'spot check': 'spotted', 'two people': '' }[asked(f, job) ?? 'two people']}`}
-
         onSubmit={(event) => {
           event.preventDefault();
           answer(f, typed);

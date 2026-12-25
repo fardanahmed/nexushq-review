@@ -156,6 +156,24 @@ test('Azure: key-value pairs, the points of the SDK, and marks', () => {
     ],
   );
   at(sdk.fields[0]!, 0, 0, 0.1, 0.05);
+  // Older answers say boundingBox, and each page has a size of its own.
+  const second = json({
+    analyzeResult: {
+      pages: [...pages, { pageNumber: 2, width: 500, height: 1000 }],
+      documents: [
+        {
+          fields: {
+            Total: {
+              content: '9',
+              boundingRegions: [{ pageNumber: 2, boundingBox: [50, 100, 100, 100, 100, 200, 50, 200] }],
+            },
+          },
+        },
+      ],
+    },
+  });
+  assert.equal(second.fields[0]!.page, 2);
+  at(second.fields[0]!, 0.1, 0.1, 0.1, 0.1);
 });
 
 test('Google: the outer value says 100 %, the part that was read says 1 %', () => {
@@ -233,6 +251,14 @@ test('Google: zeros are left out, places count whole characters, boxes come in p
     ],
   });
   assert.deepEqual([box.fields[0]!.name, box.fields[0]!.value], ['Agree', 'Not selected']);
+  // Nothing written there: the place of the question. A value that is only worked out: its text.
+  const corner = { normalizedVertices: [{}, { x: 0.5, y: 0.25 }] };
+  const asked = { textAnchor: { content: 'Phone' }, boundingPoly: corner };
+  at(json({ pages: [{ formFields: [{ fieldName: asked }] }] }).fields[0]!, 0, 0, 0.5, 0.25);
+  assert.equal(
+    json({ entities: [{ type: 'due', normalizedValue: { text: '2026-12-16' } }] }).fields[0]!.value,
+    '2026-12-16',
+  );
 });
 
 test('Tesseract: the words of the delivery note, with and without the size of the picture', () => {
@@ -255,6 +281,22 @@ test('Tesseract: the words of the delivery note, with and without the size of th
   const small = read(source, { width: 1100, height: 1418 });
   assert.ok(small.fields.every((f) => f.box === null));
   assert.match(small.note!, /the very picture that it read/);
+  // Too narrow or too low is enough. So it is for the one list of words of older versions.
+  for (const size of [
+    { width: 1100, height: 2320 },
+    { width: 1800, height: 1000 },
+  ])
+    assert.ok(read(source, size).note, `${size.width} x ${size.height}`);
+  const old = { words: [{ text: 'old', confidence: 50, bbox: { x0: 10, y0: 10, x1: 90, y1: 20 } }] };
+  assert.ok(read(JSON.stringify(old), { width: 50, height: 50 }).note);
+  // Each page of the table has a size of its own.
+  const two = [
+    'level page_num block_num line_num word_num left top width height conf text',
+    '1 1 0 0 0 0 0 100 100 -1 ',
+    '1 2 0 0 0 0 0 200 400 -1 ',
+    '5 2 1 1 1 20 40 20 40 90 there',
+  ];
+  at(read(two.join('\n').replaceAll(' ', '\t')).fields[0]!, 0.1, 0.1, 0.1, 0.1);
   assert.equal(
     json({ jobId: 'a', data: { words: [{ text: 'old', confidence: 50, bbox: {} }] } }).fields[0]!.name,
     'Word 1',
@@ -302,6 +344,16 @@ test('plain JSON: our own shape, and the flat one that language models write', (
   says({ fields: [] }, /no fields/);
 });
 
+test('a box over the edge by a hair is cut, one without a size is none', () => {
+  const box = (x: number, y: number, w: number, h: number) =>
+    json({ fields: [{ name: 'Total :', value: '1', box: { x, y, w, h } }] }).fields[0]!;
+  assert.deepEqual(box(-0.01, -0.01, 0.51, 0.51).box, { x: 0, y: 0, w: 0.5, h: 0.5 });
+  assert.deepEqual(box(0.5, 0.5, 0.51, 0.51).box, { x: 0.5, y: 0.5, w: 0.5, h: 0.5 });
+  assert.equal(box(0, 0, 1, 1).name, 'Total');
+  assert.throws(() => box(0.1, 0.1, 0, 0.1), CannotRead);
+  assert.throws(() => box(0.1, 0.1, 0.1, 0), CannotRead);
+});
+
 test('what is not given stays not given, whatever comes instead', () => {
   for (const confidence of [undefined, null, '97', -1, 101, Number.NaN, {}]) {
     const Blocks = [
@@ -325,6 +377,7 @@ test('a wrong file gets a plain sentence', () => {
   says({ a: { b: 1 } }, /do not know this format/);
   says({ Blocks: [{ BlockType: 'LINE', Text: 'a' }] }, /AnalyzeDocument with the feature FORMS/);
   says({ ExpenseDocuments: [] }, /invoices or identity cards/);
+  says({ IdentityDocuments: [] }, /invoices or identity cards/);
   says(sample('azure-old.json'), /old format of Azure/);
   says({ status: 'running' }, /not finished.*"running"/);
   says({ analyzeResult: { pages: [] } }, /from Azure, but it has no fields/);
@@ -365,6 +418,10 @@ test('a field that was not found is there, empty and without a number, in all fi
     assert.equal(all.length, reading.fields.length + 1);
     assert.deepEqual([all.at(-1)!.name, all.at(-1)!.value, all.at(-1)!.confidence], ['Discount', '', null]);
   }
+});
+
+test('a file with the mark of UTF-8 at its start opens', () => {
+  assert.equal(read('\uFEFF{"Total": "1"}').fields[0]!.value, '1');
 });
 
 test('flat JSON: groups and lists are taken apart, nothing is left out', () => {
