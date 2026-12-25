@@ -326,7 +326,7 @@ main:not(:has(.desk)) ::file-selector-button {
   border-radius: 8px;
   box-shadow:
     0 0 0 var(--frame) var(--doubt-soft),
-    0 0 0 calc(var(--frame) + 1.5px) var(--doubt-line);
+    0 0 0 calc(var(--frame) + 3px) var(--ink);
 }
 /* Three alike, in thirds. With large letters one under the other. */
 .band .answers {
@@ -464,6 +464,12 @@ footer a {
 
 /* Motion answers the hand: hover lifts, a press sets down. Nothing moves on scroll. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .band .lens img {
+    transition: scale 0.2s;
+  }
+  .band:hover .lens img {
+    scale: 1.04;
+  }
   .band .answers button {
     transition:
       translate 0.12s,

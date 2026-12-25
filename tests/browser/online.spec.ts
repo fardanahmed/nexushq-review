@@ -31,6 +31,7 @@ test('who made it, and the code: on the first page only', async ({ page }) => {
   expect(await links.evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]))).toEqual([
     ['Code on GitHub', 'https://github.com/fardanahmed/review-desk'],
     ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
+    ['Privacy', 'https://fardanahmed.github.io/privacy/'],
   ]);
   for (const path of ['/viewer/', '/threshold/', '/404.html']) {
     await page.goto(`.${path}`);
