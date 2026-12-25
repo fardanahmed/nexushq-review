@@ -337,11 +337,11 @@ main:not(:has(.desk)) ::file-selector-button {
   padding-inline: 4px;
   text-wrap: balance;
 }
-/* The one loud colour sits on the two answers. "Can't read it" stays plain. */
-.band .answers button:not(:last-child) {
+/* The one loud colour sits on the answers. All three look alike: none is preferred. */
+.band .answers button {
   background: var(--doubt);
 }
-.band .answers button:not(:last-child):hover {
+.band .answers button:hover {
   background: #ffc847;
 }
 /* On a phone all three take two lines, not only the longest. */
