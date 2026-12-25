@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { degrees, PDFDocument, PDFName, PDFRadioGroup, StandardFonts, type PDFFont } from 'pdf-lib';
+import { degrees, PDFDict, PDFDocument, PDFName, PDFRadioGroup, StandardFonts, type PDFFont } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { readForms } from '../src/lib/forms.ts';
 import { tableCsv, toRows, toTables } from '../src/lib/table.ts';
@@ -401,6 +401,20 @@ test('a field on two places is one column, and both places have to show it', asy
   const { forms } = await read({ 'a.pdf': await makeForm({ ref: 'R-2281' }, { change: twice }) });
   assert.deepEqual([only(forms).columns, column(forms), questions(forms)], [['ref'], ['R-2281'], []]);
   assert.equal(forms[0]!.fields[0]!.shown.length, 2);
+  // The first place was drawn again after a change, the second was forgotten: that is where somebody has to look.
+  const late = (pdf: PDFDocument) => {
+    twice(pdf);
+    const field = pdf.getForm().getTextField('ref');
+    const [first, second] = field.acroField.getWidgets();
+    const before = first!.dict.lookup(PDFName.of('AP'), PDFDict).clone();
+    field.setText('R-9');
+    pdf.getForm().updateFieldAppearances();
+    second!.dict.set(PDFName.of('AP'), before);
+  };
+  const other = await read({ 'a.pdf': await makeForm({ ref: 'R-2281' }, { change: late }) });
+  const [doubt] = only(other.forms).doubts;
+  assert.deepEqual([doubt!.says, doubt!.at.page], ['The field says R-9, the page shows R-2281.', 2]);
+  assert.equal(doubt!.form.from.name, 'a.pdf');
 });
 
 test('several boxes with one name are one answer', async () => {
@@ -449,6 +463,39 @@ async function join(parts: Uint8Array[], rename?: (name: string, part: number) =
 }
 /** What PyMuPDF does: the names of the first form stay, the others get a number. */
 const numbered = (name: string, part: number) => (part ? `${name} [${part * 10 + 9}]` : name);
+
+test('it says how many files are done, and after a stop the rows it has stay', async () => {
+  const bytes = await makeForm({ name: 'Ana' }, { change: (pdf) => void [1, 2, 3].map(() => pdf.addPage()) });
+  const files = ['1.pdf', '2.pdf', 'x.jpg', '4.pdf', '5.pdf'].map((name) => ({
+    name,
+    arrayBuffer: async () => (name === 'x.jpg' ? new ArrayBuffer(9) : bytes.slice().buffer),
+  }));
+  const engine = open as Parameters<typeof readForms>[1];
+  const all: number[] = [];
+  await readForms(files, engine, { done: (n) => all.push(n) });
+  assert.deepEqual(all, [1, 2, 3, 4, 5]);
+
+  const between = new AbortController();
+  const half = await readForms(files, engine, { done: (n) => n === 3 && between.abort(), signal: between.signal });
+  assert.deepEqual([half.forms.length, half.problems.map(({ file }) => file)], [2, ['x.jpg']]);
+  assert.equal(only(half.forms).rows.length, 2);
+
+  // Inside the second file: it is neither a row nor a problem, and nobody waits for its last page.
+  const inside = new AbortController();
+  let pages = 0;
+  const slow = (async (data: ArrayBuffer) => {
+    const task = await open(data);
+    const { getPage } = await task.promise;
+    (await task.promise).getPage = function (n: number) {
+      if (++pages === 6) inside.abort();
+      return getPage.call(this, n);
+    };
+    return task;
+  }) as Parameters<typeof readForms>[1];
+  const told: number[] = [];
+  const cut = await readForms(files, slow, { done: (n) => told.push(n), signal: inside.signal });
+  assert.deepEqual([cut.forms.length, cut.problems, told, pages], [1, [], [1], 6]);
+});
 
 test('several forms joined into one file: a row for each', async () => {
   const people = [
@@ -504,6 +551,83 @@ test('different forms joined into one file: a plain sentence', async () => {
       { file: 'all.pdf', says: 'This file holds several forms joined together. Add the single files instead.' },
     ]);
   }
+});
+
+/** One page for each week, with the same names on each: what a program writes that makes page after page. */
+const weeks = (hours: string[], says: (n: number) => string, first?: Uint8Array) =>
+  Promise.all(
+    hours.map((mon, n) =>
+      makeForm(
+        { who: 'Ana', mon, late: n === 1 },
+        { change: (pdf) => pdf.getPage(0).drawText(says(n + 1), { x: 50, y: 60, size: 10 }) },
+      ),
+    ),
+  ).then((parts) => join(first ? [first, ...parts] : parts));
+
+test('a time sheet with a page for each week is one form, if it can be told from joined ones', async () => {
+  // Names of their own on every page: nothing to doubt.
+  const own = await makeForm(
+    { 'Mon 1': '8' },
+    {
+      change: (pdf) => {
+        for (const n of [2, 3]) {
+          const field = pdf.getForm().createTextField(`Mon ${n}`);
+          field.setText(String(n));
+          field.addToPage(pdf.addPage(), { x: 50, y: 50 });
+        }
+      },
+    },
+  );
+  assert.deepEqual(only((await read({ 'a.pdf': own })).forms).columns, ['Mon 1', 'Mon 2', 'Mon 3']);
+  // The same names again, and the pages count: Week 1, Week 2, or Page 2 of 4 behind a page with something else.
+  const row = (table: ReturnType<typeof only>) => [
+    table.columns,
+    ...table.rows.map(({ cells }) => cells.map(({ value }) => value)),
+  ];
+  const week = await read({ 'a.pdf': await weeks(['8', '7', '8'], (n) => `Hours, week ${n}`) });
+  assert.deepEqual(row(only(week.forms)), [
+    ['who', 'mon', 'late', 'who (2)', 'mon (2)', 'late (2)', 'who (3)', 'mon (3)', 'late (3)'],
+    ['Ana', '8', 'No', 'Ana', '7', 'Yes', 'Ana', '8', 'No'],
+  ]);
+  const cover = await makeForm({ firm: 'Mill' });
+  for (const says of [(n: number) => `Page ${n + 1}/3`, (n: number) => `Week ${n}`]) {
+    const { forms } = await read({ 'a.pdf': await weeks(['8', '7'], says, cover) });
+    assert.deepEqual(only(forms).columns, ['firm', 'who', 'mon', 'late', 'who (2)', 'mon (2)', 'late (2)']);
+  }
+  // Joined forms start again on each page, whatever else is printed on them. And without a number nobody can tell.
+  for (const says of ['Page 1 of 1', 'Hours'])
+    assert.equal((await read({ 'a.pdf': await weeks(['8', '7', '8'], () => says) })).forms.length, 3, says);
+});
+
+test('a name that comes twice with two answers is two columns, and no reason to refuse the file', async () => {
+  // Three lines of an order that a web page wrote, all called the same.
+  const lines = await makeForm(
+    { qty: '3', b: '5', c: '4', sum: '12' },
+    {
+      change: (pdf) => {
+        for (const name of ['b', 'c']) pdf.getForm().getTextField(name).acroField.setPartialName('qty');
+        // The file has them from the last to the first, the page doesn't.
+        const { node } = pdf.getPage(0);
+        node.set(PDFName.of('Annots'), pdf.context.obj(node.Annots()!.asArray().reverse()));
+      },
+    },
+  );
+  const table = only((await read({ 'a.pdf': lines })).forms);
+  assert.deepEqual(
+    [table.columns, table.rows[0]!.cells.map(({ value }) => value)],
+    [
+      ['qty', 'qty (2)', 'qty (3)', 'sum'],
+      ['3', '5', '4', '12'],
+    ],
+  );
+  assert.deepEqual(table.doubts, []);
+  // An application and a declaration, both with a date.
+  const both = await join([
+    await makeForm({ name: 'Ana', date: '24/03/2026' }),
+    await makeForm({ place: 'Rome', date: '25/03/2026' }),
+  ]);
+  const { forms, problems } = await read({ 'a.pdf': both });
+  assert.deepEqual([problems, only(forms).columns], [[], ['name', 'date', 'place', 'date (2)']]);
 });
 
 test('a form that repeats a field on purpose stays one form', async () => {
@@ -832,10 +956,26 @@ test('a column is one thing: what does not fit is said, never mixed in without a
   // Two of five are amounts: a column of remarks, and it stays as it was written.
   const words = ['1,500 USD', '$1,200.00', '2,000 per year', 'approx. 900', 'ask me'];
   assert.deepEqual([questions(await stack({ x: words })), column(await stack({ x: words }))], [[], words]);
-  // Those who wrote that there is nothing don't decide what the column is.
-  const none = await stack({ total: ['1,500.00', 'N/A', 'n/a', '-', '2,000.00'] });
-  assert.deepEqual(questions(none).length, 3);
-  assert.deepEqual([column(none)[0], column(none)[4]], ['1500.00', '2000.00']);
+});
+
+test('N/A between amounts or dates is an answer: no question, it stays, and it is listed with the empty ones', async () => {
+  const at = (forms: Parameters<typeof toTables>[0]) =>
+    only(forms).gaps.map(({ at }) => at.map(({ form }) => form.file[0]).join(''));
+  const total = ['1,500.00', 'N/A', 'n/a', '-', '2,000.00', '', 'nil', 'None', 'n.a.'];
+  const forms = await stack({ total });
+  assert.deepEqual([questions(forms), at(forms)], [[], ['2346789']]);
+  assert.deepEqual(column(forms), ['1500.00', ...total.slice(1, 4), '2000.00', ...total.slice(5)]);
+  assert.match(tableCsv(only(forms)), /^2\.pdf,N\/A\r$[^]*^4\.pdf,-\r$/m);
+  const dates = await stack({ date: ['24/03/2026', 'N/A', '03/04/2026'] });
+  assert.deepEqual([questions(dates), at(dates)], [[], ['2']]);
+  // In a column of words it is a word like the others: Allergies, none.
+  assert.deepEqual(at(await stack({ allergies: ['none', 'nuts', ''] })), ['3']);
+  // Somebody has looked at it, or the page shows something else.
+  const [gap] = only(dates).gaps;
+  gap!.at[0]!.field.answer = { value: 'N/A', is: 'text' };
+  assert.deepEqual([questions(dates), at(dates)], [[], []]);
+  const other = await stack({ total: ['7.50', 'N/A'] }, (i) => (i ? { behind: { total: '8.50' } } : {}));
+  assert.deepEqual([questions(other), at(other)], [['The field says 8.50, the page shows N/A.'], []]);
 });
 
 test('amounts in Pakistan and India', async () => {
@@ -918,7 +1058,7 @@ test('CSV: no formulas, and a cell that waits is empty and says why', async () =
 
 test('xlsx: numbers and dates are real ones, codes and formulas are text', async () => {
   const forms = await stack({ ...Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, [v]])), odd: ['x'] });
-  forms[0]!.fields.at(-1)!.value = forms[0]!.fields.at(-1)!.shown[0] = wild.odd;
+  forms[0]!.fields.at(-1)!.value = forms[0]!.fields.at(-1)!.shown[0]!.text = wild.odd;
   const file = Buffer.from(xlsx([{ name: 'Forms', rows: toRows(only(forms)) }])).toString();
   const text = (value: string) => `<is><t xml:space="preserve">${value}</t></is>`;
   for (const value of ['00417', '4111111111111111', '@SUM(1)', '=HYPERLINK(&#34;http://x.example&#34;)'])

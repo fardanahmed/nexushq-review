@@ -10,8 +10,17 @@ type Way = 'day' | 'month' | ',' | '.';
 type Reading = { value: string; is: 'date' | 'number'; says: string; way?: Way; weekday?: string };
 export type Choice = NonNullable<FormField['answer']> & { says: string };
 /** A question for a person. To answer it, put a choice, or what the person typed, into `field.answer`. */
-export type Doubt = { form: Form; field: FormField; row: number; column: string; says: string; choices: Choice[] };
-/** A column that is empty in some of the forms, or in all of them. */
+export type Doubt = {
+  form: Form;
+  field: FormField;
+  /** Where to look: the place that doesn't fit, when the field is in several. */
+  at: Pick<FormField, 'page' | 'box'>;
+  row: number;
+  column: string;
+  says: string;
+  choices: Choice[];
+};
+/** A column that is empty in some of the forms, or in all of them. N/A between amounts or dates is as good as empty. */
 export type Gap = { column: string; at: { form: Form; field: FormField }[] };
 /** `names` are the form's own names for the columns. */
 export type Table = {
@@ -45,13 +54,13 @@ function toTable(forms: Form[]): Table {
   first.forEach(({ name }, c) => {
     const column = columns[c]!;
     const fields = forms.map((form) => form.fields.find((field) => field.name === name)!);
-    judge(fields).forEach(({ cell, doubt }, r) => {
+    const at: Gap['at'] = [];
+    judge(fields).forEach(({ cell, doubt, none }, r) => {
+      const [form, field] = [forms[r]!, fields[r]!];
       rows[r]!.cells.push(cell);
-      if (doubt) doubts.push({ form: forms[r]!, field: fields[r]!, row: r, column, ...doubt });
+      if (doubt) doubts.push({ form, field, row: r, column, ...doubt });
+      if ((none || !field.value) && !field.answer && !field.hidden) at.push({ form, field });
     });
-    const at = forms
-      .map((form, r) => ({ form, field: fields[r]! }))
-      .filter(({ field }) => !field.value && !field.answer && !field.hidden);
     if (at.length) gaps.push({ column, at });
   });
   // Empty in one form of a hundred is a slip, empty in all of them is a field that nobody needs.
@@ -59,7 +68,10 @@ function toTable(forms: Form[]): Table {
   return { columns, names, rows, doubts, gaps };
 }
 
-type Verdict = { cell: Cell; doubt?: Pick<Doubt, 'says' | 'choices'> };
+type Verdict = { cell: Cell; doubt?: Pick<Doubt, 'says' | 'choices' | 'at'>; none?: boolean };
+
+/** What people write into a field when there is nothing to say. */
+const nothing = (text: string) => /^(n[/.]?a\.?|none|nil|[-\u2013\u2014]+)$/i.test(text);
 
 /** Looks at the whole column first, and asks only about what it can't settle. */
 function judge(fields: FormField[]): Verdict[] {
@@ -77,9 +89,7 @@ function judge(fields: FormField[]): Verdict[] {
   const ways = new Set(sure.flatMap(({ way }) => way ?? []));
   const places = ({ value }: Reading) => /\d\.(\d+)/.exec(value)?.[1]!.length;
   // Those who wrote that there is nothing to say don't tell what the column is for.
-  const filled = seen.filter(
-    ({ field, text }) => text && !field.answer?.is && !/^(n\/?a|none|nil|[-\u2013\u2014]+)$/i.test(text),
-  );
+  const filled = seen.filter(({ field, text }) => text && !field.answer?.is && !nothing(text));
   const half = (of: typeof filled) => of.length > 0 && of.length * 2 >= filled.length;
   const isDate = ({ field, readings }: (typeof filled)[0]) => (field.format ?? readings[0])?.is === 'date';
   // 3 avril 2026 is a date for people. It counts, so that it doesn't stand between real dates without a word.
@@ -106,16 +116,18 @@ function judge(fields: FormField[]): Verdict[] {
   return seen.map(({ field, text, readings }): Verdict => {
     const { answer, value } = field;
     if (answer?.is) return { cell: { value: answer.value, is: answer.is } };
-    const ask = (says: string, choices: Choice[]) => ({
+    const ask = (says: string, choices: Choice[], at: Doubt['at'] = field) => ({
       cell: { value: text, is: 'open' as const },
-      doubt: { says, choices },
+      doubt: { says, choices, at },
     });
     if (!answer && value) {
-      const other = [...new Set(field.shown.filter((shown) => !same(field, shown)))];
+      const wrong = field.shown.filter((shown) => !same(field, shown.text));
+      const other = [...new Set(wrong.map(({ text }) => text))];
       if (other.length)
         return ask(
           `The field says ${value}, the page shows ${other.map((shown) => shown || 'nothing').join(' and ')}.`,
           [value, ...other].map(asWritten),
+          wrong[0],
         );
       // A field that nobody can see in any of the forms is a note of the program that made them.
       if (field.hidden && visible)
@@ -131,6 +143,7 @@ function judge(fields: FormField[]): Verdict[] {
       if (!first.weekday) return { cell: { value: first.value, is: first.is } };
       return ask(`${text}: that day is a ${first.weekday}.`, [first, { value: text, is: 'text', says: text }]);
     }
+    if (kind && nothing(text)) return { cell: { value: text, is: 'text' }, none: true };
     if (kind)
       return ask(`This can't be read as ${kind === 'date' ? 'a date' : 'an amount'}: ${text}`, [
         { value: text, is: 'text', says: text },
@@ -158,7 +171,7 @@ function read(text: string, { format, shown }: Pick<FormField, 'format' | 'shown
   const all = amounts(text);
   if (all.length < 2 || format?.is !== 'number') return all;
   // The form wrote it on the page in its own way, and that settles it.
-  const fits = all.filter(({ value }) => shown.some((page) => rounded(size(value), page, format.sign)));
+  const fits = all.filter(({ value }) => shown.some((page) => rounded(size(value), page.text, format.sign)));
   return fits.length ? fits.slice(0, 1) : all.filter(({ way }) => way === format.sign);
 }
 

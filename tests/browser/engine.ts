@@ -14,7 +14,7 @@ export async function serveEngine(page: Page) {
     build: {
       write: false,
       rollupOptions: {
-        input: ['src/lib/forms.ts', 'src/lib/table.ts', 'src/lib/xlsx.ts'],
+        input: ['src/lib/forms.ts', 'src/lib/table.ts', 'src/lib/xlsx.ts', 'src/lib/pdf.ts'],
         preserveEntrySignatures: 'strict',
         output: { entryFileNames: '[name].js', chunkFileNames: '[name].js', dir: 'engine' },
       },

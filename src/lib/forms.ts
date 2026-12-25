@@ -13,8 +13,8 @@ export type FormField = {
   label?: string;
   /** What is stored in the file. */
   value: string;
-  /** What the page shows in that place, once for each place. Empty when the file doesn't say. */
-  shown: string[];
+  /** What the page shows, once for each place of the field. Empty when the file doesn't say. */
+  shown: { text: string; page: number; box: Box | null }[];
   /** The field is there, and nobody can see it on the page. */
   hidden: boolean;
   /** A tick box always says something: "No" is an answer and not a gap. */
@@ -26,22 +26,33 @@ export type FormField = {
   /** What a person said about this field. Without `is` it is read like any other value. */
   answer?: { value: string; is?: Cell['is'] };
 };
-export type Form = { file: string; fields: FormField[] };
+/** `file` is the name for people, `from` is the file itself. Several forms can come from one file. */
+export type Form = { file: string; from: Input; fields: FormField[] };
 /** A file that can't go into the table, and why, in one or two sentences for the person who dropped it. */
 export type Problem = { file: string; says: string };
 type Input = Pick<File, 'name' | 'arrayBuffer'>;
 
-/** Reads one file after the other, so that a hundred of them are never in memory together. One bad file stops nobody. */
-export async function readForms(files: Input[], open = openPdf): Promise<{ forms: Form[]; problems: Problem[] }> {
+/**
+ * Reads one file after the other, so that a hundred of them are never in memory together. One bad file stops nobody.
+ * `done` hears after each file how many are read. After a stop by `signal` the files that were read stay.
+ */
+export async function readForms(
+  files: Input[],
+  open = openPdf,
+  { done, signal }: { done?: (files: number) => void; signal?: AbortSignal } = {},
+): Promise<{ forms: Form[]; problems: Problem[] }> {
   const forms: Form[] = [];
   const problems: Problem[] = [];
-  for (const file of files) {
+  for (const [i, file] of files.entries()) {
     try {
-      const parts = await readForm(await file.arrayBuffer(), open);
-      for (const { pages, fields } of parts) forms.push({ file: file.name + (parts.length > 1 ? pages : ''), fields });
+      const parts = await readForm(await file.arrayBuffer(), open, signal);
+      for (const { pages, fields } of parts)
+        forms.push({ file: file.name + (parts.length > 1 ? pages : ''), from: file, fields });
     } catch (error) {
+      if (signal?.aborted) break;
       problems.push({ file: file.name, says: whatWentWrong(error) });
     }
+    done?.(i + 1);
   }
   return { forms, problems };
 }
@@ -62,13 +73,18 @@ type Widget = any;
 type Place = FormField & { on?: string };
 
 /** The forms in a file: nearly always one. */
-async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<{ pages: string; fields: FormField[] }[]> {
+async function readForm(
+  bytes: ArrayBuffer,
+  open: typeof openPdf,
+  signal?: AbortSignal,
+): Promise<{ pages: string; fields: FormField[] }[]> {
   const task = await open(bytes);
   try {
     const pdf = await task.promise;
     const pages: Place[][] = [];
     let text = false;
     for (let n = 1; n <= pdf.numPages; n++) {
+      signal?.throwIfAborted();
       const page = await pdf.getPage(n);
       const view = page.getViewport({ scale: 1 });
       const widgets = ((await page.getAnnotations()) as Widget[]).filter(({ subtype }) => subtype === 'Widget');
@@ -107,8 +123,16 @@ async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<{ pag
     }
     // A file can tell the program that opens it to draw every field again. PDF.js gives no text for the page then, for
     // none of the fields. So one field with text is the proof that an empty place on the page is really empty.
-    const drawn = pages.flat().some(({ shown }) => shown.some(Boolean));
-    const parts = split(pages);
+    const drawn = pages.flat().some(({ shown }) => shown.some(({ text }) => text));
+    const parts = await split(pages, async (n) => {
+      const { items } = await (await pdf.getPage(n)).getTextContent();
+      return (
+        items
+          .map((item) => ('str' in item ? item.str : ''))
+          .join(' ')
+          .match(/[\p{L}\p{N}]+/gu) ?? []
+      );
+    });
     return parts.map((part, i) => {
       const [from, to] = [i * part.length + 1, (i + 1) * part.length];
       const fields = inOrder(together(part.flat()));
@@ -122,23 +146,36 @@ async function readForm(bytes: ArrayBuffer, open: typeof openPdf): Promise<{ pag
 
 /**
  * People join filled forms into one file before they look for a tool. The fields come again then, either with the same
- * name and another value, which one form can't have, or with a number behind the name: "Applicant [19]".
+ * name and another value, or with a number behind the name: "Applicant [19]". A program that writes a time sheet page
+ * after page makes the same thing, and only the numbers printed on its pages tell the two apart.
  */
-function split(pages: Place[][]): Place[][][] {
+async function split(pages: Place[][], print: (page: number) => Promise<string[]>): Promise<Place[][][]> {
   const base = (name: string) => name.replace(/ \[\d+\]$/, '');
   const keys = pages.map((page) => JSON.stringify([...new Set(page.map(({ name }) => base(name)))].sort()));
-  const values = new Map<string, string>();
-  const other = pages.flat().some(({ name, value, on }) => {
-    // Of a choice, each box says only whether it is the one.
-    if (on !== undefined) return false;
-    const first = values.get(name) ?? value;
-    values.set(name, first);
-    return first !== value;
-  });
-  // Every field of a page is there on an earlier page, and all of them have got a number.
-  const copy = (page: Place[], n: number) =>
-    page.length > 0 && keys.indexOf(keys[n]!) < n && page.every(({ name }) => name !== base(name));
-  if (!other && !pages.some(copy)) return [pages];
+  const again = (n: number) => pages[n]!.length > 0 && keys.indexOf(keys[n]!) < n;
+  // Of a choice, each box says only whether it is the one.
+  const texts = Map.groupBy(
+    pages.flat().filter(({ on }) => on === undefined),
+    ({ name }) => name,
+  );
+  const differ = new Set(
+    [...texts].flatMap(([name, all]) => (all.some(({ value }) => value !== all[0]!.value) ? name : [])),
+  );
+  const numbered = pages.some((page, n) => again(n) && page.every(({ name }) => name !== base(name)));
+  const other = pages.some((page, n) => again(n) && page.some(({ name }) => differ.has(name)));
+
+  if (!numbered && (!other || (await countOn(keys, print)))) {
+    // The second answer under a name is a column of its own: "Mon (2)".
+    const last = new Map<string, { page: number; count: number }>();
+    const own = (place: Place, page: number) => {
+      if (!other && !differ.has(place.name)) return place;
+      const { page: before, count } = last.get(place.name) ?? { page: -1, count: 0 };
+      const now = place.on === undefined || page !== before ? count + 1 : count;
+      last.set(place.name, { page, count: now });
+      return now > 1 ? { ...place, name: `${place.name} (${now})` } : place;
+    };
+    return [pages.map((page, n) => inOrder(page).map((place) => own(place, n)))];
+  }
   const length = keys.findIndex(
     (_, n) => n > 0 && keys.length % n === 0 && keys.every((key, i) => key === keys[i % n]),
   );
@@ -148,6 +185,18 @@ function split(pages: Place[][]): Place[][][] {
       .slice(i * length, (i + 1) * length)
       .map((page) => page.map((field) => ({ ...field, name: base(field.name) }))),
   );
+}
+
+/** Whether pages with the same fields print 1, 2, 3 in the same place, or their number in the file. Joined ones don't. */
+async function countOn(keys: string[], print: (page: number) => Promise<string[]>): Promise<boolean> {
+  for (const same of Map.groupBy(keys.keys(), (n) => keys[n]!).values()) {
+    if (same.length < 2) continue;
+    const words = await Promise.all(same.map((n) => print(n + 1)));
+    const counts = (number: (turn: number) => number) =>
+      words[0]!.some((_, i) => words.every((page, turn) => page[i] === String(number(turn))));
+    if (counts((turn) => turn + 1) || counts((turn) => same[turn]! + 1)) return true;
+  }
+  return false;
 }
 
 /** The same field in a second place is one column, and every place has to show it. */
@@ -179,10 +228,10 @@ function together(places: Place[]): FormField[] {
  * Down the page and from left to right, as people read. One row is what starts, or has its middle, at the same height:
  * a tick box beside a taller field, and the first of three fields beside a large one.
  */
-function inOrder(fields: FormField[]): FormField[] {
+function inOrder<T extends FormField>(fields: T[]): T[] {
   // A field that can't be seen on the page comes last.
   const place = ({ box }: FormField) => box ?? { x: 0, y: 2, w: 0, h: 0 };
-  const rows: FormField[][] = [];
+  const rows: T[][] = [];
   for (const field of fields.sort((a, b) => a.page - b.page || place(a).y - place(b).y)) {
     const first = rows.at(-1)?.[0];
     const [a, b] = [place(first ?? field), place(field)];
@@ -206,7 +255,7 @@ function fieldOf(a: Widget, page: number, place: Rect, view: Size): FormField {
     title: tidy(a.alternativeText ?? ''),
     value: valueOf(a),
     // shortcut: text fields only, PDF.js does not say what the page shows for a list, draw the page when that matters
-    shown: a.fieldType === 'Tx' && a.hasAppearance ? [tidy((a.textContent ?? []).join('\n'))] : [],
+    shown: a.fieldType === 'Tx' && a.hasAppearance ? [{ text: tidy((a.textContent ?? []).join('\n')), page, box }] : [],
     // 2 and 32 are "hidden" and "no view" in the PDF standard. Others make the field so small that nobody sees it.
     hidden: !box || !!(a.annotationFlags & (2 | 32)),
     tick: !!a.checkBox,

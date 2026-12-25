@@ -1,5 +1,7 @@
-import type { PDFWorker } from 'pdfjs-dist';
-import type { Picture } from '../components/Lens.tsx';
+import type { PDFPageProxy, PDFWorker } from 'pdfjs-dist';
+
+/** A page as an image of its own, for the viewer. */
+type Picture = { src: string; width: number; height: number };
 
 // shortcut: the first 20 pages, draw a page when it is needed when somebody brings longer ones
 export const MAX_PAGES = 20;
@@ -17,20 +19,47 @@ export async function openPdf(bytes: ArrayBuffer) {
   return pdfjs.getDocument({ data: bytes, worker, useWasm: false, wasmUrl: files, cMapUrl: `${files}cmaps/` });
 }
 
+/** Sharp enough to read, and small enough for the canvas of a phone. */
+async function draw(page: PDFPageProxy): Promise<HTMLCanvasElement> {
+  const one = page.getViewport({ scale: 1 });
+  const view = page.getViewport({ scale: Math.min(1600 / one.width, Math.sqrt(12e6 / (one.width * one.height))) });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(view.width);
+  canvas.height = Math.ceil(view.height);
+  await page.render({ canvas, viewport: view }).promise;
+  return canvas;
+}
+
+/**
+ * One page, for somebody who looks at a question: `drawPage(doubt.form.from, doubt.at.page, signal)`, and `doubt.at.box`
+ * is the place on it. Stop the signal when they go on: that ends the drawing, or empties the canvas. It is a canvas and
+ * no image, because the browser keeps hundreds of MB of images that nobody sees any more.
+ */
+export async function drawPage(
+  file: Pick<File, 'arrayBuffer'>,
+  page: number,
+  signal: AbortSignal,
+): Promise<HTMLCanvasElement> {
+  const task = await openPdf(await file.arrayBuffer());
+  try {
+    signal.throwIfAborted();
+    // A file that is closed while it opens never answers, so the stop has to be an answer itself.
+    const stopped = new Promise<never>((_, no) => signal.addEventListener('abort', () => no(signal.reason)));
+    const canvas = await Promise.race([task.promise.then((pdf) => pdf.getPage(page)).then(draw), stopped]);
+    signal.addEventListener('abort', () => (canvas.width = canvas.height = 0));
+    return canvas;
+  } finally {
+    await task.destroy();
+  }
+}
+
 /** Draws the pages of a PDF. */
 export async function drawPdf(bytes: ArrayBuffer): Promise<{ pictures: Picture[]; count: number }> {
   const task = await openPdf(bytes);
   const pdf = await task.promise;
   const pictures: Picture[] = [];
   for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
-    const page = await pdf.getPage(n);
-    const one = page.getViewport({ scale: 1 });
-    // Sharp enough to read, and small enough for the canvas of a phone.
-    const view = page.getViewport({ scale: Math.min(1600 / one.width, Math.sqrt(12e6 / (one.width * one.height))) });
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.ceil(view.width);
-    canvas.height = Math.ceil(view.height);
-    await page.render({ canvas, viewport: view }).promise;
+    const canvas = await draw(await pdf.getPage(n));
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/webp', 0.85));
     if (!blob) throw new Error('The page could not be drawn.');
     pictures.push({ src: URL.createObjectURL(blob), width: canvas.width, height: canvas.height });

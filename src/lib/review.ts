@@ -255,10 +255,10 @@ export const toJson = (job: Job) =>
     2,
   );
 
-/** A spreadsheet runs cells that start with = + - or @. What stands on a page must not do that, plain numbers may stay. */
+/** A spreadsheet runs cells that start with = + - or @. What stands on a page must not do that, plain numbers and a single dash may stay. */
 export const cell = (value: unknown) => {
   let text = Array.isArray(value) ? value.join(' and ') : String(value ?? '');
-  if (/^[=+\-@\t\r]/.test(text) && !/^[+-]?\d+([.,]\d+)?$/.test(text)) text = `'${text}`;
+  if (/^[=+\-@\t\r]/.test(text) && !/^([+-]?\d+([.,]\d+)?|-)$/.test(text)) text = `'${text}`;
   return /[",\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 
