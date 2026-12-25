@@ -6,6 +6,6 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4180', ...devices['Desktop Chrome'], trace: 'retain-on-failure' },
-  webServer: { command: 'npm run preview', url: 'http://localhost:4180/', reuseExistingServer: false },
+  use: { baseURL: 'http://localhost:4180/review-desk/', ...devices['Desktop Chrome'], trace: 'retain-on-failure' },
+  webServer: { command: 'npm run preview', url: 'http://localhost:4180/review-desk/', reuseExistingServer: false },
 });

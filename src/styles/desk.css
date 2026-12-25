@@ -4,9 +4,6 @@
   --main: #22304f;
   --on-main: #fff;
   --ground: #f0f7ef;
-  /* Two soft round spots on the ground, so that the glass has something to bend. */
-  --leaf: #c3e3ab;
-  --sea: #a3dccf;
   --paper: #fff;
   /* Whatever the pointer is on. */
   --tint: #e6f1ea;
@@ -28,7 +25,7 @@
 
 /* Atkinson Hyperlegible Next was made so that letters are not taken for one another. Until it is there, Arial in the same measures, so nothing jumps. */
 @font-face {
-  font-family: 'NexusHQ fallback';
+  font-family: 'Atkinson fallback';
   font-weight: 200 500;
   src: local('Arial'), local('ArialMT'), local('Liberation Sans');
   size-adjust: 99.6%;
@@ -37,7 +34,7 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'NexusHQ fallback';
+  font-family: 'Atkinson fallback';
   font-weight: 600 800;
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
   size-adjust: 100.1%;
@@ -50,56 +47,19 @@
   box-sizing: border-box;
 }
 html {
-  /* Here as well as on the body: with it on the body alone the spots make the page wider. */
-  overflow-x: clip;
   background: var(--ground);
   color: var(--ink);
   font:
     100%/1.5 'Atkinson Hyperlegible Next Variable',
-    'NexusHQ fallback',
+    'Atkinson fallback',
     system-ui,
     sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 body {
-  position: relative;
-  isolation: isolate;
   overflow-x: clip;
   margin: 0;
   overflow-wrap: anywhere;
-}
-body::before,
-body::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  aspect-ratio: 1;
-}
-/* Behind text they would be in the way: on every other page they only look in from the right edge. */
-body::before {
-  width: clamp(16rem, 34vw, 38rem);
-  right: -11rem;
-  top: -7rem;
-  background: radial-gradient(closest-side, var(--leaf) 92%, transparent);
-}
-body::after {
-  width: clamp(12rem, 24vw, 26rem);
-  right: clamp(-16rem, -15vw, -10.5rem);
-  top: 34rem;
-  background: radial-gradient(closest-side, var(--sea) 92%, transparent);
-}
-body:has(.hero)::before {
-  width: clamp(20rem, 46vw, 52rem);
-  right: clamp(-12rem, -9vw, -5rem);
-  /* On a phone it begins under the headline. */
-  top: clamp(1rem, 14rem - 15vw, 10rem);
-}
-body:has(.hero)::after {
-  width: clamp(15rem, 34vw, 38rem);
-  right: auto;
-  left: clamp(-6rem, 26vw, 34rem);
-  top: 27rem;
 }
 h1,
 h2,
@@ -173,6 +133,16 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
+}
+/* Name and links in one row, down to 360 px. */
+@media (max-width: 29.99rem) {
+  header,
+  nav {
+    column-gap: 0.8rem;
+  }
+  .brand {
+    font-size: 1.05rem;
+  }
 }
 nav [aria-current] {
   font-weight: 700;

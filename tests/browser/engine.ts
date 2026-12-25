@@ -4,11 +4,12 @@ import type { Page } from '@playwright/test';
 type Built = { output: { fileName: string; code?: string }[] };
 
 /** No page uses the form reader yet. This packs it as a page would, and serves it from the same address. */
-export async function serveEngine(page: Page) {
+export async function serveEngine(page: Page, baseURL: string) {
   const astro = createRequire(createRequire(import.meta.url).resolve('astro/package.json'));
   const { build } = (await import(`file://${astro.resolve('vite')}`)) as { build: (options: object) => Promise<Built> };
   const built = await build({
     configFile: false,
+    base: new URL(baseURL).pathname,
     logLevel: 'error',
     publicDir: false,
     build: {

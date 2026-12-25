@@ -26,7 +26,7 @@ test('the mark is on the date, and the glass lies on the paper but on no writing
     [1920, 1080],
   ] as const) {
     await page.setViewportSize({ width, height });
-    await page.goto('/');
+    await page.goto('./');
     const at = `${width} x ${height}`;
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const [glass, picture, paper, mark] = [
@@ -138,7 +138,7 @@ async function lowest(page: Page, counter: Page) {
 }
 
 test('under the mouse the handwriting grows where it stands', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => document.fonts.ready.then(() => {})); // The typeface moves the lines when it comes.
   const lens = (await page.locator('.band .lens').boundingBox())!;
   /** How wide the page is drawn, and which place of it lies in the middle of the cut-out. */
@@ -180,11 +180,11 @@ test('all text can be read on what is really behind it', async ({ page, context 
       expect(low, `${name} at ${width}`).toEqual([]);
     };
     for (const path of ['/', '/viewer/', '/threshold/']) {
-      await page.goto(path);
+      await page.goto(`.${path}`);
       await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
       await check(path);
     }
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForFunction(() => window.ready);
     await page.getByRole('button', { name: '3 April 2026' }).click();
     await page.locator('.settings summary').click();

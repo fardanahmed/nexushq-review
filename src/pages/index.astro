@@ -12,16 +12,16 @@ const forms: Form[] = demo.forms.map(({ id, title, pages, fields }) => ({
   pages,
   fields: fields.map((field, i) => ({ ...field, id: `f${i + 1}` })),
   kinds: Object.fromEntries(fields.flatMap(({ name }, i) => (kinds[name] ? [[`f${i + 1}`, kinds[name]]] : []))),
-  picture: { src: `/forms/${id}.webp`, ...pages[0]! },
+  picture: { src: `${import.meta.env.BASE_URL}forms/${id}.webp`, ...pages[0]! },
 }));
 ---
 
 <Page
-  title="NexusHQ: a review desk for documents that software has read"
+  title="Review Desk: human review for Textract, Azure and Google OCR"
   description="Your AI reads the document. A person checks only what it wasn't sure about. Works with the output of Textract, Azure Document Intelligence, Google Document AI and Tesseract."
   wide
 >
-  <script is:inline src="/early.js"></script>
+  <script is:inline src={`${import.meta.env.BASE_URL}early.js`}></script>
   <Home client:load forms={forms} field="Delivered on" />
   <section class="more">
     <div>

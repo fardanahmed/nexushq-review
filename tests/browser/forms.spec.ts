@@ -10,8 +10,8 @@ test('a stack of forms becomes one table in the browser, and nothing leaves it',
   page.on('pageerror', (error) => problems.push(error.message));
   const asked: string[] = [];
   page.on('request', (request) => asked.push(`${request.method()} ${request.url()}`));
-  await serveEngine(page);
-  await page.goto('/');
+  await serveEngine(page, baseURL!);
+  await page.goto('./');
 
   const order = (name: string, date: string, total: string, behind = {}) => makeForm({ name, date, total }, { behind });
   const files = Object.entries({
@@ -24,7 +24,7 @@ test('a stack of forms becomes one table in the browser, and nothing leaves it',
   }).map(([name, bytes]) => ({ name, bytes: Buffer.from(bytes).toString('base64') }));
 
   const got = await page.evaluate(async (files) => {
-    const at = (name: string) => import(`${location.origin}/engine/${name}.js`);
+    const at = (name: string) => import(`${location.href}engine/${name}.js`);
     const [{ readForms }, { toTables, toRows, tableCsv }, { xlsx }] = await Promise.all(
       ['forms', 'table', 'xlsx'].map(at),
     );
@@ -52,9 +52,10 @@ test('a stack of forms becomes one table in the browser, and nothing leaves it',
 
 test('the picture for a question shows the place of the field, also on a turned page, and is given back', async ({
   page,
+  baseURL,
 }) => {
-  await serveEngine(page);
-  await page.goto('/');
+  await serveEngine(page, baseURL!);
+  await page.goto('./');
   const turned = (turn: number) =>
     makeForm(
       { name: 'Ana', total: '7' },
@@ -70,7 +71,7 @@ test('the picture for a question shows the place of the field, also on a turned 
   const files = await Promise.all([0, 90, 180, 270].map(turned));
   const got = await page.evaluate(
     async (files) => {
-      const at = (name: string) => import(`${location.origin}/engine/${name}.js`);
+      const at = (name: string) => import(`${location.href}engine/${name}.js`);
       const [{ readForms }, { toTables }, { drawPage }] = await Promise.all(['forms', 'table', 'pdf'].map(at));
       const stack = files.map(
         (bytes, i) => new File([Uint8Array.from(atob(bytes), (letter) => letter.charCodeAt(0))], `${i}.pdf`),

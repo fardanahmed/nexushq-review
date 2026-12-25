@@ -3,7 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.nexushq.tech',
+  site: 'https://fardanahmed.github.io',
+  base: '/review-desk/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [react(), sitemap()],
