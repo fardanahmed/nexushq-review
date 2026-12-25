@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { chromium, expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const sample = (name: string) => `tests/samples/${name}`;
@@ -92,13 +92,15 @@ test('Tesseract gives places in pixels: they are shown when the picture comes, a
   await expect(page.locator('.record li')).toHaveText(first);
 });
 
-test('a PDF is drawn in the browser, and each page shows its own fields', async ({ page, context }) => {
-  const maker = await context.newPage();
+test('a PDF is drawn in the browser, and each page shows its own fields', async ({ page }) => {
+  // Only Chromium can make a PDF.
+  const browser = await chromium.launch();
+  const maker = await browser.newPage();
   await maker.setContent(
     '<h1 style="font:60px Arial">Page one</h1><h1 style="font:60px Arial;break-before:page">Page two</h1>',
   );
   const pdf = await maker.pdf({ format: 'A4' });
-  await maker.close();
+  await browser.close();
   const box = { x: 0.05, y: 0.05, w: 0.4, h: 0.08 };
   const result = {
     pages: [{}, {}],
