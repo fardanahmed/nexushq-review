@@ -28,7 +28,7 @@ pnpm install
 pnpm dev            # http://localhost:4321/review-desk/
 pnpm test           # readers, limit, review
 pnpm build
-pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium
+pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium firefox webkit
 ```
 
 `node scripts/pictures.mjs` makes the picture above and the PNG icon again, from the built page.
