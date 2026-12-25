@@ -23,7 +23,7 @@ export async function fits(page: Page, width: number) {
     expect(faults, where).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);
   };
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForFunction(() => window.ready);
   await check('first screen');
   await page.getByRole('button', { name: '3 April 2026' }).click();
@@ -33,7 +33,7 @@ export async function fits(page: Page, width: number) {
   await page.getByRole('button', { name: /^Delivered on/ }).click();
   await check('date');
   for (const path of ['/viewer/', '/threshold/', '/404.html']) {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     await check(path);
   }
 }

@@ -1,4 +1,4 @@
-# NexusHQ review desk
+# Review Desk
 
 ![A delivery note with one marked date. The question under it: not sure, 03/04/2026, which date is it?](public/og.png)
 
@@ -6,7 +6,7 @@ Your AI reads the document. A person checks only what it wasn't sure about.
 
 A page that opens the answer of a document reader (Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain JSON) beside the page it came from. It asks a person only for the fields that need one, keeps a record of every answer, and gives the result back as JSON or CSV. It runs in the browser: no server, no account, nothing is uploaded.
 
-Try it: https://nexushq-review.vercel.app
+Try it: https://fardanahmed.github.io/review-desk/
 
 ## Who is asked for what
 
@@ -25,7 +25,7 @@ A field that still waits is in the download without a value.
 
 ```
 pnpm install
-pnpm dev            # http://localhost:4321
+pnpm dev            # http://localhost:4321/review-desk/
 pnpm test           # readers, limit, review
 pnpm build
 pnpm test:browser   # needs the build, and: pnpm exec playwright install chromium

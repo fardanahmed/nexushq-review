@@ -9,7 +9,7 @@ for (const width of [320, 390, 1440]) {
     await fits(page, width);
     expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('32px');
     // Under the marked date lies the empty foot of the form. Its lowest writing ends at 0.74 of the height.
-    await page.goto('/');
+    await page.goto('./');
     const foot = await page.evaluate(() => {
       const height = parseFloat(getComputedStyle(document.querySelector('.document')!, '::after').height);
       return (height || 0) / document.querySelector('.sheet img')!.clientHeight;

@@ -9,7 +9,7 @@ const input = (page: Page) => page.getByLabel('What does it say?');
 const record = (page: Page) => page.locator('.record li');
 
 async function open(page: Page, answer = '3 April 2026') {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForFunction(() => window.ready);
   await button(page, answer).click();
   await expect(page.getByRole('region', { name: 'Review desk' })).toBeVisible();
@@ -20,8 +20,8 @@ async function download(page: Page, name: string) {
 }
 
 test('the first answer opens the desk, and "back" leads where the visitor came from', async ({ page }) => {
-  await page.goto('/threshold/');
-  await page.getByRole('link', { name: 'NexusHQ' }).click();
+  await page.goto('./threshold/');
+  await page.getByRole('link', { name: 'Review Desk' }).click();
   await page.waitForFunction(() => window.ready);
   await button(page, '4 March 2026').click();
   await expect(record(page)).toHaveText([
@@ -43,7 +43,7 @@ test('a press before the script is there is not lost', async ({ page }) => {
   let go = () => {};
   const wait = new Promise<void>((done) => (go = done));
   await page.route('**/_astro/*.js', async (route) => (await wait, route.continue()));
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto('./', { waitUntil: 'commit' });
   await button(page, '3 April 2026').click();
   await expect(page.getByRole('region', { name: 'Review desk' })).toHaveCount(0);
   go();
@@ -239,7 +239,7 @@ test('choosing a field shows its place, on the page and in the list', async ({ p
 });
 
 test('with the keyboard only, from the first screen to the end', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForFunction(() => window.ready);
   const tabTo = async (name: string) => {
     for (let n = 0; n < 15; n++) {
@@ -282,7 +282,7 @@ test('no answer looks preferred, on the first screen and in the desk', async ({ 
   };
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
+    await page.goto('./');
     await same(3);
   }
   await open(page);
@@ -312,7 +312,7 @@ test('light for everyone, also when the computer is set to dark', async ({ page,
     }, picture);
   };
   for (const path of ['/', '/viewer/', '/threshold/']) {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     expect(await dark(), path).toBeLessThan(0.05);
   }
   await open(page);
@@ -328,7 +328,7 @@ test('the first screen: the marked field, the question and the answers, without 
     [360, 740],
   ] as const) {
     await page.setViewportSize({ width, height });
-    await page.goto('/');
+    await page.goto('./');
     for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
       await expect(button(page, name), `${name} at ${width}`).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.mark'), `the marked field at ${width}`).toBeInViewport({ ratio: 1 });
@@ -337,14 +337,14 @@ test('the first screen: the marked field, the question and the answers, without 
 
 test('the typeface is one file from our own address, and the header is one row on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/');
+  await page.goto('./');
   const own = new URL(page.url()).origin;
   await page.waitForLoadState('networkidle');
   const asked = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
   expect(asked.filter((url) => url.includes('.woff2'))).toHaveLength(1);
   expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"'))).toBe(true);
-  const brand = (await page.getByRole('link', { name: 'NexusHQ' }).boundingBox())!;
+  const brand = (await page.getByRole('link', { name: 'Review Desk' }).boundingBox())!;
   const last = (await page.getByRole('link', { name: 'Find your limit' }).first().boundingBox())!;
   expect(Math.abs(brand.y + brand.height / 2 - last.y - last.height / 2)).toBeLessThan(4);
 });
@@ -354,7 +354,7 @@ test('on a phone: the answers are on the first screen, the page stays on top, no
 }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForFunction(() => window.ready);
   for (const name of ['3 April 2026', '4 March 2026', "Can't read it"])
     await expect(button(page, name)).toBeInViewport({ ratio: 1 });
@@ -387,7 +387,7 @@ test('no fault that axe can find', async ({ page }) => {
     ).toEqual([]);
   };
   for (const path of ['/', '/viewer/', '/threshold/', '/404.html']) {
-    await page.goto(path);
+    await page.goto(`.${path}`);
     await check(path);
   }
   await open(page);
@@ -401,13 +401,13 @@ test('no fault that axe can find', async ({ page }) => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the pages say what they are', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       "Your AI reads the document. A person checks only what it wasn't sure about.",
     );
-    await page.goto('/viewer/');
+    await page.goto('./viewer/');
     await expect(page.locator('noscript p')).toBeVisible();
-    await page.goto('/threshold/');
+    await page.goto('./threshold/');
     await expect(page.getByRole('row', { name: '80 % 28 of 54 (52 %) 4 of 26 (15 %)' })).toBeVisible();
   });
 });

@@ -1,60 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro",
-  "buildCommand": "pnpm run build",
-  "trailingSlash": true,
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
   "redirects": [
-    { "source": "/app/", "destination": "https://till-paid.vercel.app/app/", "permanent": true },
-    { "source": "/book/:slug/", "destination": "https://till-paid.vercel.app/book/:slug/", "permanent": true },
-    { "source": "/booking/:token/", "destination": "https://till-paid.vercel.app/booking/:token/", "permanent": true },
-    {
-      "source": "/booking-page-without-stripe/",
-      "destination": "https://till-paid.vercel.app/booking-page-without-stripe/",
-      "permanent": true
-    },
-    {
-      "source": "/calendly-alternative/",
-      "destination": "https://till-paid.vercel.app/calendly-alternative/",
-      "permanent": true
-    },
-    { "source": "/forgot/", "destination": "https://till-paid.vercel.app/forgot/", "permanent": true },
-    { "source": "/guides/:name/", "destination": "https://till-paid.vercel.app/guides/:name/", "permanent": true },
-    { "source": "/login/", "destination": "https://till-paid.vercel.app/login/", "permanent": true },
-    { "source": "/signup/", "destination": "https://till-paid.vercel.app/signup/", "permanent": true },
-    { "source": "/start/", "destination": "https://till-paid.vercel.app/start/", "permanent": true },
-    { "source": "/try/", "destination": "https://till-paid.vercel.app/try/", "permanent": true },
-    {
-      "source": "/tuition-fee-receipt/",
-      "destination": "https://till-paid.vercel.app/tuition-fee-receipt/",
-      "permanent": true
-    },
-    {
-      "source": "/tuition-fee-record.csv",
-      "destination": "https://till-paid.vercel.app/tuition-fee-record.csv",
-      "permanent": true
-    },
-    { "source": "/about/", "destination": "https://till-paid.vercel.app/about/", "permanent": false },
-    { "source": "/contact/", "destination": "https://till-paid.vercel.app/contact/", "permanent": false },
-    { "source": "/privacy/", "destination": "https://till-paid.vercel.app/privacy/", "permanent": false },
-    { "source": "/terms/", "destination": "https://till-paid.vercel.app/terms/", "permanent": false }
-  ],
-  "headers": [
-    {
-      "source": "/_astro/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
     {
       "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": { "suf": ".vercel.app" } }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "destination": "https://fardanahmed.github.io/review-desk/$1",
+      "permanent": true
     }
   ]
 }

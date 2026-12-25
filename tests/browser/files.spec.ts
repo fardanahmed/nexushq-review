@@ -13,7 +13,7 @@ const problems = (page: Page) => page.locator('.problem');
 const desk = (page: Page) => page.getByRole('region', { name: 'Review desk' });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/viewer/');
+  await page.goto('./viewer/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 });
 
@@ -234,7 +234,7 @@ test('the official samples open', async ({ page }) => {
 });
 
 test('the threshold page counts what is pasted, and says which lines it did not understand', async ({ page }) => {
-  await page.goto('/threshold/');
+  await page.goto('./threshold/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.getByText('54 fields, 26 wrong.')).toBeVisible();
   await page.getByLabel(/Your fields/).fill('sure,result\n95 %, right\n85 %, wrong\nabc 5\n40 %, wrong');
@@ -246,7 +246,7 @@ test('the threshold page counts what is pasted, and says which lines it did not 
 });
 
 test('the threshold page works out each kind for itself, when there is enough of it', async ({ page }) => {
-  await page.goto('/threshold/');
+  await page.goto('./threshold/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.getByText('Too few for a limit of their own:')).toContainText('code (');
   await expect(page.getByRole('table')).toHaveCount(1);
