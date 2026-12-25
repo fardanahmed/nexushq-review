@@ -173,6 +173,24 @@ test('a page that was there first stays for the result, and goes when another re
   await expect(page.locator('.sheet img')).toHaveCount(0);
 });
 
+test('a page turned or cut in another way than the one the reader saw is pointed out', async ({ page }) => {
+  const scan = { name: 'scan.webp', mimeType: 'image/webp', buffer: readFileSync('public/forms/survey.webp') };
+  const openAs = (width: number, height: number) =>
+    choose(page, [
+      scan,
+      text('one.json', { pages: [{ width, height }], fields: [{ name: 'A', value: '1', page: 1 }] }),
+    ]);
+  await openAs(8.5, 11);
+  await expect(page.locator('.sheet img')).toBeVisible();
+  await expect(problems(page)).toHaveCount(0);
+  await openAs(11, 8.5);
+  await expect(problems(page)).toContainText('Page 1 has another shape than the page your reader saw');
+  await openAs(8.5, 11);
+  await expect(problems(page)).toHaveCount(0);
+  await openAs(595, 842);
+  await expect(problems(page)).toContainText('Page 1 has another shape');
+});
+
 test('two results at once: the last one is opened, and it says so', async ({ page }) => {
   await choose(page, [text('a.json', { A: '1' }), text('b.json', { B: '2' })]);
   await expect(problems(page)).toHaveText('a.json was not opened: one result at a time.');
