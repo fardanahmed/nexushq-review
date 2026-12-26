@@ -10,5 +10,8 @@
 | `google-invoice.json` | googleapis/python-documentai-toolbox, `tests/unit/resources/0/toolbox_invoice_test-0.json` | Apache 2.0 |
 | `google-form.json` | googleapis/python-documentai-toolbox, `tests/unit/resources/form_parser/pretrained-form-parser-v1.0-2020-09-23_full-output.json` | Apache 2.0 |
 | `tesseract.json`, `tesseract.tsv` | our own: what Tesseract read on the made-up delivery note, `scripts/make-forms.mjs` | |
+| `fw9.pdf` | irs.gov/pub/irs-pdf/fw9.pdf, the empty form W-9 of March 2024, the whole file | public domain, a work of the US government |
+| `grants/` | our own: six made-up grant applications, `scripts/make-grants.mjs` | |
+| `locked.pdf` | our own: a made-up order form with a password | |
 
 The people and companies in them are made up by those who published them.
