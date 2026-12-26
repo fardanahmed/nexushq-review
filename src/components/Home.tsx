@@ -122,8 +122,10 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
         </div>
       </div>
       <p className="works">
+        Press an answer to try it. No sign-up, no upload.
+        <br />
         Works with the output of Amazon Textract, Azure Document Intelligence, Google Document AI, Tesseract, or plain
-        JSON. No sign-up. Nothing is uploaded.
+        JSON.
       </p>
     </div>
   );

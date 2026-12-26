@@ -57,10 +57,11 @@ test('below the first screen: the pictures show what the desk takes in and gives
   // Every example of who is asked is a field of this form, with its own number.
   const examples = await page.locator('.who li > span:last-child').allTextContents();
   expect(examples).toHaveLength(4);
+  expect(examples.filter((text) => /\d\s% sure/.test(text))).toHaveLength(2);
   for (const text of examples) {
     const field = demo.find(({ name, value }) => text.trim().startsWith(value) && text.includes(`${name}: `));
     expect(field, text).toBeDefined();
-    const sure = text.match(/(\d+) % sure/);
+    const sure = text.match(/(\d+)\s% sure/);
     if (sure) expect(+sure[1]!, text).toBe(Math.round(field!.confidence * 100));
   }
   await expect(page.locator('.missed h2')).toHaveText('The software was 89 % sure of 29. The paper says 24.');

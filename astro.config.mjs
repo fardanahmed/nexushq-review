@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   devToolbar: { enabled: false },
   security: {
-    // "Nothing is uploaded" is a rule here and not only a sentence: the browser refuses every other address.
+    // "No upload" is a rule here and not only a sentence: the browser refuses every other address.
     csp: {
       directives: [
         "default-src 'none'",
