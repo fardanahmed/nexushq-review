@@ -32,6 +32,7 @@ test('who made it, and the code: on the first page only', async ({ page }) => {
     ['Code on GitHub', 'https://github.com/fardanahmed/review-desk'],
     ['Fardan Ahmed Khan', 'https://fardanahmed.github.io/'],
     ['Privacy', 'https://fardanahmed.github.io/privacy/'],
+    ['Write to me', 'https://fardanahmed.github.io/#contact'],
   ]);
   for (const path of ['/viewer/', '/threshold/', '/404.html']) {
     await page.goto(`.${path}`);

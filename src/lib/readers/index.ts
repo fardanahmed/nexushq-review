@@ -16,7 +16,7 @@ export function read(source: string, picture?: Size): Reading {
   try {
     json = JSON.parse(text);
   } catch {
-    throw new CannotRead('This is not JSON. Save the answer of the reader as it came, without anything around it.');
+    throw new CannotRead('This is not JSON. Save the answer of the software as it came, without anything around it.');
   }
   if (!json || typeof json !== 'object') throw new CannotRead('There are no fields in this file.');
   const first = Array.isArray(json) ? json[0] : json;

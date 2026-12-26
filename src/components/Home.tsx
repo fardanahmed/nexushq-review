@@ -60,7 +60,8 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
           </label>
           <p>
             The form is made up. {form.reader} really read it, and the numbers are its own.
-            {first && ' Spot checks are picked at random. This one was picked by us, to show what they are for.'}
+            {first &&
+              ' In real use, spot checks are picked at random. Here, this one was chosen to show what they are for.'}
           </p>
         </div>
         <ReviewDesk

@@ -167,7 +167,7 @@ test('answers that are not downloaded are not lost by accident', async ({ page }
 test('a page that was there first stays for the result, and goes when another result comes', async ({ page }) => {
   // Without a type, as some systems give it: the first bytes say what it is.
   await choose(page, { name: 'scan', mimeType: '', buffer: readFileSync('public/forms/survey.webp') });
-  await expect(page.getByText('Now add the JSON of your reader.')).toBeVisible();
+  await expect(page.getByText('Now add the JSON of your software.')).toBeVisible();
   await choose(page, text('one.json', { A: '1' }));
   await expect(page.locator('.sheet img')).toBeVisible();
   await choose(page, text('two.json', { B: '2' }));
@@ -186,7 +186,7 @@ test('a page turned or cut in another way than the one the reader saw is pointed
   await expect(page.locator('.sheet img')).toBeVisible();
   await expect(problems(page)).toHaveCount(0);
   await openAs(11, 8.5);
-  await expect(problems(page)).toContainText('Page 1 has another shape than the page your reader saw');
+  await expect(problems(page)).toContainText('Page 1 has another shape than the page your software saw');
   await openAs(8.5, 11);
   await expect(problems(page)).toHaveCount(0);
   await openAs(595, 842);
