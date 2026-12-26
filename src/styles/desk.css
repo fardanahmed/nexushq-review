@@ -457,11 +457,11 @@ main:not(:has(.desk)) ::file-selector-button {
   padding: 0 0.35em;
   background: var(--doubt-soft);
   color: inherit;
-  /* Only below: with an edge all around it looks like a button. */
-  box-shadow: 0 2px 0 var(--doubt-line);
+  /* At the side: all around it looks like a button, below like a link. */
+  box-shadow: -3px 0 0 var(--doubt-line);
 }
 .more pre mark {
-  margin-inline: 0.15em;
+  margin-inline: 0.35em 0.1em;
 }
 .missed {
   /* Over the shadow of the paper on the first screen. */
@@ -484,8 +484,10 @@ main:not(:has(.desk)) ::file-selector-button {
   height: auto;
   border: 1px solid var(--line);
 }
-.pair b {
+.pair s {
   display: block;
+  font-weight: 700;
+  text-decoration: line-through 0.05em var(--doubt-line);
   font-size: clamp(4.5rem, 12vw, 10rem);
   line-height: 0.76;
   letter-spacing: -0.03em;
@@ -548,16 +550,23 @@ main:not(:has(.desk)) ::file-selector-button {
   border-bottom: 1px solid var(--line);
 }
 .who mark {
-  margin-right: 0.25em;
+  margin-inline: 3px 0.25em;
   font-weight: 700;
 }
 .who mark.sure {
   background: var(--tint);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: -3px 0 0 var(--ink);
 }
 .more .offer {
   margin: 2.5rem 0 clamp(2.5rem, 7vw, 4.5rem);
   font-size: 1.2rem;
+}
+@media (max-width: 29.99rem) {
+  /* So that a date with its time stays on one line. */
+  .more pre {
+    padding-inline: 0.8rem;
+    font-size: 0.8rem;
+  }
 }
 @media (min-width: 45rem) {
   .who li {

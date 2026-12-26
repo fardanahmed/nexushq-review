@@ -255,7 +255,7 @@ test('another form starts from the beginning', async ({ page }) => {
   await page.getByLabel(/^Form/).selectOption('Visitor survey');
   await expect(page.getByText('Nothing yet.')).toBeVisible();
   await expect(page.locator('.intro')).toContainText('The form is made up.');
-  await expect(page.locator('.intro')).not.toContainText('chosen for the demo');
+  await expect(page.locator('.intro')).not.toContainText('this one was chosen');
   await expect(button(page, /^Age al/)).toBeVisible();
 });
 
