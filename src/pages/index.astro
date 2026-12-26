@@ -21,8 +21,8 @@ const after = {
   value: '3 April 2026',
   state: 'corrected',
   read: '03/04/2026',
-  confidence: 0.84,
-  checked_by: ['Person 1'],
+  confidence: 0.84,  checked_by: ['Person 1'],
+  checked_at: '2026-12-26T09:30:00.000Z',
 };
 const marked = (record: object) =>
   JSON.stringify(record, null, 2)
@@ -40,23 +40,22 @@ const marked = (record: object) =>
   <section class="more missed">
     <div class="pair">
       <figure>
+        <figcaption>The paper says</figcaption>
         <img src={`${pictures}parcels.webp`} width="528" height="424" alt="The field Parcels on the paper: 24" loading="lazy" />
-        <figcaption>On the paper</figcaption>
       </figure>
       <figure>
+        <figcaption>The software read</figcaption>
         <b>29</b>
-        <figcaption>From the software</figcaption>
       </figure>
     </div>
     <div>
       <h2>The software was 89 % sure of 29. The paper says 24.</h2>
       <p>
         In this demo, 1 in 5 of the fields the software was sure about goes to a person anyway. That is a spot check. Spot
-        checks are picked at random. This one was picked by hand, to show what they are for.
+        checks are picked at random. This one was chosen for the demo, to show what they are for.
       </p>
       <p>
-        When the software is sure and still wrong, the limit may be too low, or the pages look different from before, for
-        example from another scanner. <a href={`${import.meta.env.BASE_URL}threshold/`}>Find the limit that fits your files</a>
+        When the software is sure and still wrong, the pages may look different from before, for example from another scanner. Or your limit is too low: the number from which nobody looks. <a href={`${import.meta.env.BASE_URL}threshold/`}>Find the limit that fits your files</a>
       </p>
     </div>
   </section>
@@ -89,7 +88,7 @@ const marked = (record: object) =>
     </div>
   </section>
   <section class="more who">
-    <h2>Who is asked for what</h2>
+    <h2>Which fields go to a person</h2>
     <div>
       <p>A field goes to a person when</p>
       <ul>
@@ -99,7 +98,7 @@ const marked = (record: object) =>
         </li>
         <li>
           <span>the value can't be right for that kind of field,</span>
-          <span><mark>09:90</mark> Time: no time has 90 minutes</span>
+          <span><mark>09:90</mark> Time: no time has 90 minutes, the paper says 09:40</span>
         </li>
         <li>
           <span>it is a date that can be read both ways,</span>
@@ -107,7 +106,7 @@ const marked = (record: object) =>
         </li>
         <li>
           <span>it is a spot check, picked at random from the fields the software was sure about.</span>
-          <span><mark class="spot">29</mark> Parcels: 89 % sure, the paper says 24</span>
+          <span><mark class="sure">29</mark> Parcels: 89 % sure, the paper says 24</span>
         </li>
       </ul>
       <p>
@@ -117,7 +116,7 @@ const marked = (record: object) =>
     </div>
   </section>
   <section class="more now">
-    <h2>Why now</h2>
+    <h2>Why Review Desk</h2>
     <p>
       Amazon's service for human review now says: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
         >"Amazon SageMaker A2I is no longer open to new customers."</a
@@ -130,7 +129,7 @@ const marked = (record: object) =>
     </p>
     <p>If you used one of them, you need another way to let a person check. Review Desk is one.</p>
     <p class="offer">
-      Want this inside your own system? I can build it:{' '}
+      Want this inside your own system? I can build it. How it works, and what it costs:{' '}
       <a href="https://fardanahmed.github.io/paper-forms-to-data/">From paper form to checked data</a>
     </p>
   </section>

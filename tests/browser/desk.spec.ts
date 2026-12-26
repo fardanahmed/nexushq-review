@@ -49,7 +49,11 @@ test('below the first screen: the pictures show what the desk takes in and gives
   ).forms[0].fields;
   expect(demo.find(({ name }) => name === before.name)).toMatchObject(before);
   const given = JSON.parse(await download(page, 'Download JSON')).fields;
-  expect(given.find(({ name }: { name: string }) => name === after.name)).toMatchObject(after);
+  const { checked_at, ...rest } = after;
+  const out = given.find(({ name }: { name: string }) => name === after.name);
+  expect(out).toMatchObject(rest);
+  // Another time, in the same form.
+  expect(out.checked_at.replace(/\d/g, '0')).toBe(checked_at.replace(/\d/g, '0'));
   // Every example of who is asked is a field of this form, with its own number.
   const examples = await page.locator('.who li > span:last-child').allTextContents();
   expect(examples).toHaveLength(4);
@@ -251,7 +255,7 @@ test('another form starts from the beginning', async ({ page }) => {
   await page.getByLabel(/^Form/).selectOption('Visitor survey');
   await expect(page.getByText('Nothing yet.')).toBeVisible();
   await expect(page.locator('.intro')).toContainText('The form is made up.');
-  await expect(page.locator('.intro')).not.toContainText('picked by hand');
+  await expect(page.locator('.intro')).not.toContainText('chosen for the demo');
   await expect(button(page, /^Age al/)).toBeVisible();
 });
 
