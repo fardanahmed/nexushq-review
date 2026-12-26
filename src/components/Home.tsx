@@ -34,7 +34,7 @@ export function Home({ forms, field: name }: { forms: Form[]; field: string }) {
 
   const sentence = (
     <h1>
-      Your AI reads the document. <span>A person checks only what it wasn't sure about.</span>
+      Your AI reads the document. <span>A person checks what it wasn't sure about.</span>
     </h1>
   );
   if (start) {
