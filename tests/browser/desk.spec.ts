@@ -6,6 +6,7 @@ import { fits } from './fits.ts';
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' });
 const input = (page: Page) => page.getByLabel('What does it say?');
+const desk = (page: Page) => page.getByRole('region', { name: 'Review desk' });
 const record = (page: Page) => page.locator('.record li');
 
 async function open(page: Page, answer = '3 April 2026') {
@@ -39,6 +40,39 @@ test('"Can\'t read it" on the first screen is an answer too', async ({ page }) =
   await expect(record(page)).toHaveText([/Delivered on: can't be read/]);
 });
 
+test('below the first screen: the pictures show what the desk takes in and gives out', async ({ page }) => {
+  await open(page);
+  // The desk is open, and the lower part is still there.
+  const [before, after] = (await page.locator('.steps pre').allTextContents()).map((text) => JSON.parse(text));
+  const demo: { name: string; value: string; confidence: number }[] = JSON.parse(
+    readFileSync('src/demo/forms.json', 'utf8'),
+  ).forms[0].fields;
+  expect(demo.find(({ name }) => name === before.name)).toMatchObject(before);
+  const given = JSON.parse(await download(page, 'Download JSON')).fields;
+  expect(given.find(({ name }: { name: string }) => name === after.name)).toMatchObject(after);
+  // Every example of who is asked is a field of this form, with its own number.
+  const examples = await page.locator('.who li > span:last-child').allTextContents();
+  expect(examples).toHaveLength(4);
+  for (const text of examples) {
+    const field = demo.find(({ name, value }) => text.trim().startsWith(value) && text.includes(`${name}: `));
+    expect(field, text).toBeDefined();
+    const sure = text.match(/(\d+) % sure/);
+    if (sure) expect(+sure[1]!, text).toBe(Math.round(field!.confidence * 100));
+  }
+  await expect(page.locator('.missed h2')).toHaveText('The software was 89 % sure of 29. The paper says 24.');
+  // The strong amber is for the answers only.
+  const amber = await page.locator('.more').evaluateAll((all) => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.background = 'var(--doubt)';
+    const strong = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return all
+      .flatMap((part) => [...part.querySelectorAll('*')])
+      .filter((e) => getComputedStyle(e).backgroundColor === strong).length;
+  });
+  expect(amber).toBe(0);
+});
+
 test('a press before the script is there is not lost', async ({ page }) => {
   let go = () => {};
   const wait = new Promise<void>((done) => (go = done));
@@ -53,7 +87,7 @@ test('a press before the script is there is not lost', async ({ page }) => {
 test("accept, correct, can't read, spot check, and what is downloaded", async ({ page }) => {
   await open(page);
   await expect(page.getByRole('heading', { name: '5 fields need a person, 1 done' })).toBeVisible();
-  await expect(page.getByText('Not sure: the reader says 64 %.')).toBeVisible();
+  await expect(desk(page).getByText('The software was 64 % sure.', { exact: true })).toBeVisible();
   await expect(input(page)).toBeFocused();
 
   // Before anything is finished: what waits has no value in the file.
@@ -68,19 +102,19 @@ test("accept, correct, can't read, spot check, and what is downloaded", async ({
   await input(page).press('Enter');
   await expect(page.getByRole('status')).toHaveText('Receiver: accepted.');
   await expect(page.getByRole('heading', { level: 3 })).toHaveText('Parcels');
-  await expect(page.getByText('Spot check.', { exact: false }).first()).toBeVisible();
+  await expect(desk(page).locator('.why')).toHaveText('Spot check. The software was 89 % sure.');
   await expect(input(page)).toHaveValue('29');
   await page.keyboard.type('24');
   await expect(button(page, 'Save correction')).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toHaveText('Parcels: corrected to 24.');
   await expect(page.getByText('Spot checks: 1 looked at, 1 was wrong.')).toContainText(
-    'The reader was sure and still wrong',
+    'The software was sure and still wrong',
   );
 
   await expect(page.getByRole('heading', { level: 3 })).toHaveText('Signature');
   await button(page, "Can't read it").click();
-  await expect(page.getByText('Not sure: this is not a time.')).toBeVisible();
+  await expect(desk(page).getByText('This is not a time.', { exact: true })).toBeVisible();
   // The wrong guess of the reader is not shown as if it were the value.
   await expect(button(page, /^Signature no value/)).toBeVisible();
   await page.keyboard.type('09:40');
@@ -169,7 +203,7 @@ test('the limit, the spot checks and the kind of a field decide who is asked', a
   await button(page, /^Weight/).click();
   await page.getByText('Set up this field').click();
   await page.getByLabel('This field is').selectOption('number');
-  await expect(page.getByText('Not sure: this is not a number.')).toBeVisible();
+  await expect(desk(page).getByText('This is not a number.', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: '3 fields need a person, 1 done' })).toBeVisible();
 });
 
@@ -216,7 +250,8 @@ test('another form starts from the beginning', async ({ page }) => {
   await open(page);
   await page.getByLabel(/^Form/).selectOption('Visitor survey');
   await expect(page.getByText('Nothing yet.')).toBeVisible();
-  await expect(page.getByText('picked by us')).toHaveCount(0);
+  await expect(page.locator('.intro')).toContainText('The form is made up.');
+  await expect(page.locator('.intro')).not.toContainText('picked by hand');
   await expect(button(page, /^Age al/)).toBeVisible();
 });
 
@@ -345,7 +380,10 @@ test('the typeface is one file from our own address, and the header is one row o
   expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);
   expect(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"'))).toBe(true);
   const brand = (await page.getByRole('link', { name: 'Review Desk' }).boundingBox())!;
-  const last = (await page.getByRole('link', { name: 'Find your limit' }).first().boundingBox())!;
+  const last = (await page
+    .getByRole('link', { name: /^When to ask/ })
+    .first()
+    .boundingBox())!;
   expect(Math.abs(brand.y + brand.height / 2 - last.y - last.height / 2)).toBeLessThan(4);
 });
 

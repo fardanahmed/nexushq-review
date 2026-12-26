@@ -62,14 +62,14 @@ test('a date that can be read both ways is in doubt, however sure the reader is'
   ])
     assert.equal(bothDates(one), null, one);
   assert.deepEqual(doubts(delivered!, 0.9), ['day and month could be swapped']);
-  assert.deepEqual(doubts(delivered!, 1), ['the reader says 99 %', 'day and month could be swapped']);
+  assert.deepEqual(doubts(delivered!, 1), ['the software was 99 % sure', 'day and month could be swapped']);
 });
 
 test('doubt: below the limit, or no number at all', () => {
-  assert.deepEqual(doubts(parcels, 0.9), ['the reader says 54 %']);
+  assert.deepEqual(doubts(parcels, 0.9), ['the software was 54 % sure']);
   assert.deepEqual(doubts(parcels, 0.54), []);
   assert.deepEqual(doubts(receiver!, 0.9), []);
-  assert.deepEqual(doubts({ ...signature!, value: 'x' }, 0), ['the reader gives no number']);
+  assert.deepEqual(doubts({ ...signature!, value: 'x' }, 0), ['the software gave no number']);
   // Nothing there: a person types it, whatever number came with the nothing.
   assert.deepEqual(doubts(signature!, 0), ['not found']);
   assert.deepEqual(doubts({ ...signature!, value: ' ', confidence: 0.99 }, 0), ['not found']);

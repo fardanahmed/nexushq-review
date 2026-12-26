@@ -52,8 +52,8 @@ export function doubts(field: Field, limit: number, kind?: Kind): string[] {
   // Nobody found anything there. Whatever number comes with it, a person has to look.
   if (!field.value.trim()) return ['not found'];
   const reasons = [];
-  if (field.confidence === null) reasons.push('the reader gives no number');
-  else if (unsure(field, limit)) reasons.push(`the reader says ${percent(field.confidence)}`);
+  if (field.confidence === null) reasons.push('the software gave no number');
+  else if (unsure(field, limit)) reasons.push(`the software was ${percent(field.confidence)} sure`);
   if (kind && !possible(kind, field.value)) reasons.push(`this is not ${/^[ae]/.test(kind) ? 'an' : 'a'} ${kind}`);
   if (bothDates(field.value)) reasons.push('day and month could be swapped');
   return reasons;

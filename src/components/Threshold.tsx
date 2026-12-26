@@ -48,7 +48,7 @@ export function Threshold({ example }: { example: string }) {
     <div className="threshold">
       <div>
         <label htmlFor="pairs">
-          Your fields, one a line: how sure the reader was, right or wrong, and if you like the kind
+          Your fields, one a line: how sure the software was, right or wrong, and if you like the kind
         </label>
         <textarea
           id="pairs"

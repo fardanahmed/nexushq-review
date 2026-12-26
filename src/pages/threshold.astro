@@ -14,8 +14,8 @@ const example = given
 ---
 
 <Page
-  title="Find your limit: how sure is sure enough? | Review Desk"
-  description="Paste how sure your reader was and whether it was right. See for each limit how many fields a person checks, and how many wrong ones nobody sees."
+  title="When to ask a person: how sure is sure enough? | Review Desk"
+  description="Paste how sure your OCR software was and whether it was right. See for each limit how many fields a person checks, and how many wrong ones nobody sees."
 >
   <h1>How sure is sure enough?</h1>
   <p>
@@ -31,7 +31,7 @@ const example = given
   <Threshold client:load example={example} />
   <h2>One limit for each kind of field</h2>
   <p>
-    A reader's number depends on what it reads. Tesseract never gives more than 93.3 % to a word that is in none of its
+    The number depends on what the software reads. Tesseract never gives more than 93.3 % to a word that is in none of its
     lists, such as a code, however clean the page is: with a limit of 95 %, a person gets every code. The rule and the
     measurements are in <a href="https://github.com/fardanahmed/tesseract-confidence">Can you trust Tesseract's confidence?</a>{' '}
     So write the kind at the end of the line, such as <code>0.92, right, code</code>, and each kind is worked out for
@@ -39,7 +39,7 @@ const example = given
   </p>
   <h2>Look at a few of the sure ones too</h2>
   <p>
-    A limit only holds while the pages look the same. With another scanner, or darker pictures, a reader can be sure and
+    A limit only holds while the pages look the same. With another scanner, or darker pictures, the software can be sure and
     wrong, and then nobody is asked. In the same measurements, a word at 90 to 93 was right every time on the clean pages
     and 66 % of the time on the faded ones. So let a person also look at a small random share of the sure fields, for
     example 1 in 20: a spot check. When a spot check finds a mistake, the limit may be too low, or the pages have changed.

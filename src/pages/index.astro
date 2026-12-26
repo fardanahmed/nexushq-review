@@ -13,6 +13,21 @@ const forms: Form[] = demo.forms.map(({ id, title, pages, fields }) => ({
   kinds: Object.fromEntries(fields.flatMap(({ name }, i) => (kinds[name] ? [[`f${i + 1}`, kinds[name]]] : []))),
   picture: { src: `${import.meta.env.BASE_URL}forms/${id}.webp`, ...pages[0]! },
 }));
+const pictures = `${import.meta.env.BASE_URL}forms/`;
+// One field on its way through the desk. A test compares both with what the desk really takes in and gives out.
+const before = { name: 'Delivered on', value: '03/04/2026', confidence: 0.84 };
+const after = {
+  name: 'Delivered on',
+  value: '3 April 2026',
+  state: 'corrected',
+  read: '03/04/2026',
+  confidence: 0.84,
+  checked_by: ['Person 1'],
+};
+const marked = (record: object) =>
+  JSON.stringify(record, null, 2)
+    .replace(/\[\s+("[^"]+")\s+\]/, '[$1]')
+    .replace(/("value": )("[^"]+")/, '$1<mark>$2</mark>');
 ---
 
 <Page
@@ -22,47 +37,101 @@ const forms: Form[] = demo.forms.map(({ id, title, pages, fields }) => ({
 >
   <script is:inline src={`${import.meta.env.BASE_URL}early.js`}></script>
   <Home client:load forms={forms} field="Delivered on" />
-  <section class="more">
-    <div>
-      <h2>What goes in, and what comes out</h2>
-      <p>
-        In goes the answer of your reader, as it is: the JSON of Amazon Textract, Azure Document Intelligence, Google
-        Document AI or Tesseract, or a plain list of names and values. Add the picture or PDF of the page.
-      </p>
-      <p>
-        Out comes a JSON or CSV file: every field with its value, what the reader had read, how sure it was, who checked it
-        and when. A field that still waits for a person is in there without a value.
-      </p>
+  <section class="more missed">
+    <div class="pair">
+      <figure>
+        <img src={`${pictures}parcels.webp`} width="528" height="424" alt="The field Parcels on the paper: 24" loading="lazy" />
+        <figcaption>On the paper</figcaption>
+      </figure>
+      <figure>
+        <b>29</b>
+        <figcaption>From the software</figcaption>
+      </figure>
     </div>
     <div>
-      <h2>Who is asked for what</h2>
+      <h2>The software was 89 % sure of 29. The paper says 24.</h2>
+      <p>
+        In this demo, 1 in 5 of the fields the software was sure about goes to a person anyway. That is a spot check. Spot
+        checks are picked at random. This one was picked by hand, to show what they are for.
+      </p>
+      <p>
+        When the software is sure and still wrong, the limit may be too low, or the pages look different from before, for
+        example from another scanner. <a href={`${import.meta.env.BASE_URL}threshold/`}>Find the limit that fits your files</a>
+      </p>
+    </div>
+  </section>
+  <section class="more way">
+    <h2>What goes in, and what comes out</h2>
+    <div class="steps">
+      <div>
+        <pre set:html={marked(before)} />
+        <p>
+          <b>The software's file goes in.</b> As it is: the JSON of Amazon Textract, Azure Document Intelligence, Google
+          Document AI or Tesseract, or a plain list of names and values. Add the picture or PDF of the page.
+        </p>
+      </div>
+      <div>
+        <div class="asked">
+          <span class="scrap"><img src={`${pictures}delivered-on.webp`} width="960" height="266" alt="The field Delivered on, on the paper: 03/04/2026" loading="lazy" /></span>
+          <p><b>Which date is it?</b>
+            <span>Person 1 answers: 3 April 2026</span>
+          </p>
+        </div>
+        <p><b>A person answers.</b> The desk shows the place on the paper and asks one question.</p>
+      </div>
+      <div>
+        <pre set:html={marked(after)} />
+        <p>
+          <b>The checked file comes out.</b> JSON or CSV: every field with its value, what the software had read, how sure it
+          was, who checked it and when. A field that still waits for a person is in there without a value.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="more who">
+    <h2>Who is asked for what</h2>
+    <div>
       <p>A field goes to a person when</p>
       <ul>
-        <li>the reader is less sure than your limit, or gave no number,</li>
-        <li>nothing was found there,</li>
-        <li>the value can't be right for that kind of field: 09:90 is no time,</li>
-        <li>it is a date that can be read both ways, such as 03/04/2026,</li>
-        <li>you want two people to check it: then both have to give the same answer,</li>
-        <li>it is a spot check, picked at random from the fields the reader was sure about.</li>
+        <li>
+          <span>the software is less sure than your limit, or gave no number,</span>
+          <span><mark>Sam Rehman</mark> Receiver: 64 % sure, the limit is 80 %</span>
+        </li>
+        <li>
+          <span>the value can't be right for that kind of field,</span>
+          <span><mark>09:90</mark> Time: no time has 90 minutes</span>
+        </li>
+        <li>
+          <span>it is a date that can be read both ways,</span>
+          <span><mark>03/04/2026</mark> Delivered on: April or March</span>
+        </li>
+        <li>
+          <span>it is a spot check, picked at random from the fields the software was sure about.</span>
+          <span><mark class="spot">29</mark> Parcels: 89 % sure, the paper says 24</span>
+        </li>
       </ul>
-    </div>
-    <div>
-      <h2>Why now</h2>
       <p>
-        Amazon has a service for "human review of low-confidence predictions or random prediction samples". Its page now
-        says: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
-          >"Amazon SageMaker A2I is no longer open to new customers."</a
-        >
-      </p>
-      <p>
-        Google lists "Human in the Loop (HITL)" with the{' '}
-        <a href="https://docs.cloud.google.com/document-ai/docs/deprecation">deprecated features of Document AI</a>, dated
-        January 16, 2024.
-      </p>
-      <p>
-        Want this inside your own system?{' '}
-        <a href="https://fardanahmed.github.io/paper-forms-to-data/">From paper form to checked data</a>
+        It also goes to a person when nothing was found there. And when you want two people to check a field, both have to
+        give the same answer.
       </p>
     </div>
+  </section>
+  <section class="more now">
+    <h2>Why now</h2>
+    <p>
+      Amazon's service for human review now says: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+        >"Amazon SageMaker A2I is no longer open to new customers."</a
+      >
+    </p>
+    <p>
+      Google lists "Human in the Loop (HITL)" with the{' '}
+      <a href="https://docs.cloud.google.com/document-ai/docs/deprecation">deprecated features of Document AI</a>, dated
+      January 16, 2024.
+    </p>
+    <p>If you used one of them, you need another way to let a person check. Review Desk is one.</p>
+    <p class="offer">
+      Want this inside your own system? I can build it:{' '}
+      <a href="https://fardanahmed.github.io/paper-forms-to-data/">From paper form to checked data</a>
+    </p>
   </section>
 </Page>

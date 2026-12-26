@@ -213,7 +213,7 @@ export function ReviewDesk({
     const { status } = where(f);
     if (status === 'done') return rows.get(f.id)!.state;
     return {
-      open: asked(f, job) === 'spot check' ? 'spot check' : 'not checked yet',
+      open: 'not checked yet',
       second: 'waits for a second person',
       differ: 'answers differ',
     }[status];
@@ -230,7 +230,7 @@ export function ReviewDesk({
           <span className="name">{f.name}</span>
           <span className="value">{valueOf(f) || <i>{where(f).status === 'done' ? 'no value' : 'not found'}</i>}</span>
           <span className={`state ${where(f).status} ${asked(f, job) === 'spot check' ? 'spot' : ''}`}>
-            {needed.includes(f) ? stateOf(f) : `reader: ${percent(f.confidence!)}`}
+            {needed.includes(f) ? stateOf(f) : `software: ${percent(f.confidence!)}`}
           </span>
         </button>
       )}
@@ -260,9 +260,9 @@ export function ReviewDesk({
           {!f.value.trim()
             ? 'Not found. Type what it says.'
             : reasons.length
-              ? `Not sure: ${reasons.join(', and ')}.`
-              : f.confidence !== null && `The reader says ${percent(f.confidence)}.`}
-          {!f.box && f.value.trim() && ' The reader does not say where it stands.'}
+              ? `${reasons.join(', and ').replace(/^./, (letter) => letter.toUpperCase())}.`
+              : f.confidence !== null && `The software was ${percent(f.confidence)} sure.`}
+          {!f.box && f.value.trim() && ' The software does not say where it stands.'}
         </p>
         {status === 'done' && (
           <p className="state done">
@@ -463,7 +463,7 @@ export function ReviewDesk({
           <p className="spots">
             Spot checks: {spots.looked_at} looked at, {spots.wrong} {spots.wrong === 1 ? 'was' : 'were'} wrong.
             {spots.wrong > 0 &&
-              ' The reader was sure and still wrong: the limit may be too low, or the pages look different from before, for example from another scanner.'}
+              ' The software was sure and still wrong: the limit may be too low, or the pages look different from before, for example from another scanner.'}
           </p>
         )}
         <h2>

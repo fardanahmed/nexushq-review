@@ -131,7 +131,7 @@ export function Viewer() {
         <p>
           {answer
             ? `Open: ${answer.name}${pictures.length ? '' : '. Add the picture or PDF of the page to see where each field stands.'}`
-            : 'Or drop them here: the JSON of your reader, and the picture or PDF of the page.'}
+            : 'Or drop them here: the JSON of your software, and the picture or PDF of the page.'}
         </p>
       </div>
       <div role="alert">
@@ -142,13 +142,13 @@ export function Viewer() {
         ))}
         {odd > 0 && (
           <p className="problem">
-            Page {odd} has another shape than the page your reader saw, so the marks can be in the wrong place. Add the
-            very file it read.
+            Page {odd} has another shape than the page your software saw, so the marks can be in the wrong place. Add
+            the very file it read.
           </p>
         )}
       </div>
       <p role="status">
-        {busy ? 'Opening.' : !answer && pictures.length ? 'The page is here. Now add the JSON of your reader.' : ''}
+        {busy ? 'Opening.' : !answer && pictures.length ? 'The page is here. Now add the JSON of your software.' : ''}
       </p>
       {answer && (
         <>
