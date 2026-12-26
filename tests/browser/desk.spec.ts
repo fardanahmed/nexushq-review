@@ -446,7 +446,7 @@ test.describe('without JavaScript', () => {
   test('the pages say what they are', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      "Your AI reads the document. A person checks only what it wasn't sure about.",
+      "Your AI reads the document. A person checks what it wasn't sure about.",
     );
     await page.goto('./viewer/');
     await expect(page.locator('noscript p')).toBeVisible();
